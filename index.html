@@ -492,15 +492,15 @@
               </button>
               <span class="text-stone-300">|</span>
               <button id="restore-default-btn" type="button" class="text-xs font-semibold text-stone-500 hover:text-stone-800 underline">
-            Restaurar padrão
-          </button>
-          <span class="text-stone-300">|</span>
-          <button id="clear-list-admin-btn" type="button" class="text-xs font-semibold text-red-600 hover:text-red-700 underline">
-            Limpar lista
-          </button>
-        </div>
-      </div>
-      <textarea
+                Restaurar padrão
+              </button>
+              <span class="text-stone-300">|</span>
+              <button id="clear-list-admin-btn" type="button" class="text-xs font-semibold text-red-600 hover:text-red-700 underline">
+                Limpar lista
+              </button>
+            </div>
+          </div>
+          <textarea
             id="whatsapp-raw-input"
             rows="11"
             placeholder="Cole aqui a lista completa do WhatsApp..."
@@ -518,8 +518,8 @@
           <button id="copy-raw-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-300 text-xs font-semibold transition-colors">
             📋 Copiar Lista Completa
           </button>
-          <button id="download-html-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-ochre-400 text-xs font-bold shadow-sm transition-colors" title="Baixa o arquivo index.html já atualizado para publicar sem banco de dados">
-            💾 Baixar index.html Atualizado
+          <button id="download-html-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-ochre-400 text-xs font-bold shadow-sm transition-colors" title="Baixa o arquivo index.html já atualizado para publicar">
+            💾 Baixar index.html
           </button>
         </div>
         <div class="flex items-center gap-2 ml-auto">
@@ -538,7 +538,7 @@
     // =========================================================================
     // 1. BASE DE DADOS INICIAL (Eventos de Dezembro 2026 a Setembro 2027)
     // =========================================================================
-    const DATA_VERSION = '2026-12-16T18:36:00';
+    const DATA_VERSION = '2026-12-16T18:45:00';
     const INITIAL_EVENTS = [
       {
         id: 'ev-1',
@@ -1309,45 +1309,19 @@
         ``
       ].join('\n');
 
-      const grouped = new Map();
-      eventsList.forEach(ev => {
-        if (!grouped.has(ev.month)) grouped.set(ev.month, []);
-        grouped.get(ev.month).push(ev);
-      });
-
-      const sections = [];
-      grouped.forEach((monthEvents, monthName) => {
-        const blocks = monthEvents.map(formatEventToWhatsAppBlock).join('\n\n');
-        sections.push(`➖➖➖ \`${monthName}\` ➖➖➖\n\n${blocks}`);
-      });
-
-      const footer = [
-        ``,
-        `*-----------------------------------*`,
-        `*Dúvidas? Sugestões? Contate-me!*`,
-        `*instagram.com/feresjorge*`,
-        `*wa.me/5527995777297*`,
-        `*-----------------------------------*`
-      ].join('\n');
-
-      return `${header}\n${sections.join('\n\n')}\n${footer}`;
-    }
-
-    function generateWeeklySummaryText() {
-      const weeklyEvents = state.events.filter(isEventInTodayOrWeekend);
-      const listToUse = weeklyEvents.length > 0 ? weeklyEvents : state.events.slice(0, 6);
-      const siteUrl = window.location.href.startsWith('http') ? window.location.href : 'forrocapixaba.vercel.app';
-
-      const blocks = listToUse.map(formatEventToWhatsAppBlock).join('\n\n');
-      return [
-        `*🔥 Destaques do Forró Capixaba nesta semana!*`,
-        `\`\`\`(Última atualização em ${state.lastUpdated} por Jorge Feres)\`\`\``,
-        ``,
-        blocks,
-        ``,
-        `📲 *Veja a agenda completa e salve seu roteiro:*`,
-        `🔗 ${siteUrl}`
-      ].join('\n');
+    function inferIsoDatesFromText(dateText, monthName) {
+      const dateMatch = (dateText || '').match(/(\d{1,2})\/(\d{1,2})/);
+      if (!dateMatch) return { isoStart: '', isoEnd: '' };
+      const dd = String(dateMatch[1]).padStart(2, '0');
+      const mm = String(dateMatch[2]).padStart(2, '0');
+      const yearMatch = (monthName || '').match(/(20\d{2})/);
+      const yyyy = yearMatch ? yearMatch[1] : (Number(mm) === 12 ? '2026' : '2027');
+      const timeMatch = (dateText || '').match(/(\d{1,2})h(\d{2})?/);
+      const hh = timeMatch ? String(timeMatch[1]).padStart(2, '0') : '20';
+      const min = timeMatch && timeMatch[2] ? String(timeMatch[2]).padStart(2, '0') : '00';
+      const isoStart = `${yyyy}${mm}${dd}T${hh}${min}00`;
+      const isoEnd = `${yyyy}${mm}${dd}T235900`;
+      return { isoStart, isoEnd };
     }
 
     function parseWhatsAppTextToEvents(rawText) {
@@ -1356,8 +1330,29 @@
       let currentMonth = 'AGENDA ATUALIZADA';
       let currentEvent = null;
 
+      // Mapa dos eventos existentes para preservar IDs, isoStart e isoEnd
+      const existingPool = [...state.events, ...INITIAL_EVENTS];
+
       const pushCurrent = () => {
         if (currentEvent && currentEvent.title) {
+          const normTitle = normalizeText(currentEvent.title);
+          const normDate = normalizeText(currentEvent.dateText);
+          const matchedExisting = existingPool.find(
+            ex => normalizeText(ex.title) === normTitle && normalizeText(ex.dateText) === normDate
+          ) || existingPool.find(ex => normalizeText(ex.title) === normTitle);
+
+          if (matchedExisting) {
+            currentEvent.id = matchedExisting.id;
+            currentEvent.isoStart = matchedExisting.isoStart || currentEvent.isoStart;
+            currentEvent.isoEnd = matchedExisting.isoEnd || currentEvent.isoEnd;
+          }
+
+          if (!currentEvent.isoStart) {
+            const inferred = inferIsoDatesFromText(currentEvent.dateText, currentEvent.month);
+            currentEvent.isoStart = inferred.isoStart;
+            currentEvent.isoEnd = inferred.isoEnd;
+          }
+
           if (!currentEvent.id) {
             currentEvent.id = 'ev-custom-' + (parsedEvents.length + 1);
           }
@@ -1374,7 +1369,12 @@
           continue;
         }
 
-        if (line.startsWith('*`') || (line.startsWith('*') && line.includes('/') && !line.startsWith('⭐') && !line.startsWith('🌟'))) {
+        const isDateHeader =
+          line.startsWith('*`') ||
+          line.startsWith('`') ||
+          (line.startsWith('*') && /\b\d{1,2}\/\d{1,2}\b/.test(line) && !line.startsWith('⭐') && !line.startsWith('🌟'));
+
+        if (isDateHeader) {
           pushCurrent();
           const cleanDate = line.replace(/[*`]/g, '').trim();
           currentEvent = {
@@ -2622,7 +2622,8 @@
         state.lastUpdated = '16/12/26';
         rawTextarea.value = generateFullWhatsAppList(state.events);
         renderApp();
-        showToast('Agenda restaurada para a versão oficial padrão.', '🔄');
+        closeModal();
+        showToast('Lista original restaurada', '🔄');
       });
 
       document.getElementById('clear-list-admin-btn').addEventListener('click', () => {
@@ -2630,7 +2631,8 @@
         rawTextarea.value = '';
         saveState();
         renderApp();
-        showToast('Lista zerada. Você pode colar uma nova ou restaurar o padrão.', '🧹');
+        closeModal();
+        showToast('Lista apagada com sucesso', '🧹');
       });
 
       document.getElementById('copy-week-btn').addEventListener('click', () => {
