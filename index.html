@@ -538,7 +538,7 @@
     // =========================================================================
     // 1. BASE DE DADOS INICIAL (Eventos de Dezembro 2026 a Setembro 2027)
     // =========================================================================
-    const DATA_VERSION = '2026-12-16T18:45:00';
+    const DATA_VERSION = '2026-12-16T18:50:00';
     const INITIAL_EVENTS = [
       {
         id: 'ev-1',
@@ -1308,6 +1308,47 @@
         `*Link para este grupo de avisos:* _chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi_`,
         ``
       ].join('\n');
+
+      const grouped = new Map();
+      (eventsList || []).forEach(ev => {
+        const m = ev.month || 'AGENDA';
+        if (!grouped.has(m)) grouped.set(m, []);
+        grouped.get(m).push(ev);
+      });
+
+      const sections = [];
+      grouped.forEach((evList, monthName) => {
+        sections.push(`➖➖➖ \`${monthName}\` ➖➖➖\n` + evList.map(formatEventToWhatsAppBlock).join('\n\n'));
+      });
+
+      const footer = [
+        ``,
+        `*\`-----------------------------------\`*`,
+        `*\`Dúvidas? Sugestões? Contate-me!\`*`,
+        `*\`instagram.com/feresjorge\`*`,
+        `*\`wa.me/5527995777297\`*`,
+        `*\`-----------------------------------\`*`
+      ].join('\n');
+
+      return [header, sections.join('\n\n'), footer].filter(Boolean).join('\n');
+    }
+
+    function generateWeeklySummaryText() {
+      const weeklyEvents = state.events.filter(isEventInTodayOrWeekend);
+      const baseList = weeklyEvents.length > 0 ? weeklyEvents : state.events.slice(0, 6);
+      const header = [
+        `*🔥 Forró Capixaba — Desta Semana*`,
+        `\`\`\`(Atualizado em ${state.lastUpdated})\`\`\``,
+        ``
+      ].join('\n');
+      const body = baseList.map(formatEventToWhatsAppBlock).join('\n\n');
+      const footer = [
+        ``,
+        `📲 *Agenda completa e filtros:* ${window.location.href.split('#')[0]}`,
+        `💬 *Grupo de avisos:* chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi`
+      ].join('\n');
+      return [header, body, footer].join('\n');
+    }
 
     function inferIsoDatesFromText(dateText, monthName) {
       const dateMatch = (dateText || '').match(/(\d{1,2})\/(\d{1,2})/);
