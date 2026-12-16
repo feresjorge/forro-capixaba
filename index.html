@@ -538,7 +538,7 @@
     // =========================================================================
     // 1. BASE DE DADOS INICIAL (Eventos de Dezembro 2026 a Setembro 2027)
     // =========================================================================
-    const DATA_VERSION = '2026-12-16T18:07:00';
+    const DATA_VERSION = '2026-12-16T18:36:00';
     const INITIAL_EVENTS = [
       {
         id: 'ev-1',
@@ -1052,9 +1052,9 @@
         const savedDate = localStorage.getItem(STORAGE_UPDATED_KEY);
 
         // Só usa rascunho local se ele pertencer à mesma versão publicada; se você publicou uma nova versão, atualiza automático
-        if (savedEvents && savedVersion === DATA_VERSION) {
+        if (savedEvents !== null && savedVersion === DATA_VERSION) {
           const parsed = JSON.parse(savedEvents);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed)) {
             state.events = parsed;
             if (savedDate) state.lastUpdated = savedDate;
             syncFavoriteSnapshots();
