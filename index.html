@@ -91,9 +91,9 @@
     <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#DFB15B 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6 relative z-10">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
-        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div class="w-14 h-14 sm:w-[76px] sm:h-[76px] shrink-0 flex items-center justify-center">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 sm:gap-4 min-w-0">
+          <div class="w-14 h-14 sm:w-[76px] sm:h-[76px] shrink-0 flex items-center justify-center mt-0.5">
             <svg viewBox="10 6 172 146" class="w-full h-full drop-shadow-md" aria-label="Logo Forró Capixaba">
               <path d="M 168 140 H 156 C 148 140 144 136 138 128 C 132 120 125 117 115 116 C 106 115 97 109 88 107 C 79 105 69 109 60 115 C 51 121 46 130 40 137 C 34 143 24 140 23 133 C 22 128 26 121 31 113 L 96 20 C 98.5 16.5 101.5 16.5 104 20 L 168 127"
                     fill="none" stroke="#0B1826" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -116,22 +116,24 @@
             </h1>
             <div class="text-sand-200 text-xs sm:text-sm mt-1.5 space-y-0.5 leading-snug">
               <p>Compartilhando Pé de Serra desde 2017</p>
-              <p>Curadoria voluntária por <span class="text-ochre-400 font-semibold">Jorge Feres</span></p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p>Curadoria voluntária por <span class="text-ochre-400 font-semibold">Jorge Feres</span></p>
+                <button id="last-updated-btn" type="button" aria-expanded="false" aria-label="Ver data da última atualização" title="Última atualização da agenda"
+                  class="group inline-flex items-center bg-white/10 hover:bg-white/15 border border-white/15 p-1 rounded-lg text-[11px] text-sand-200/90 transition-all duration-300 active:scale-95">
+                  <svg class="w-3 h-3 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span id="last-updated-badge" class="overflow-hidden whitespace-nowrap max-w-0 opacity-0 group-hover:max-w-[300px] group-hover:opacity-100 group-hover:ml-1.5 transition-all duration-300 ease-out">Lista de eventos atualizada em 17/12/26 às 11:54</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="flex w-full sm:w-auto sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-          <button id="open-pwa-modal" type="button"
-             class="inline-flex items-center gap-1.5 bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-xs px-3 py-2 rounded-xl shadow-sm transition-transform active:scale-95">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span>Instalar App</span>
-          </button>
-          <div class="inline-flex items-center gap-1 bg-white/10 border border-white/10 px-2.5 py-1 rounded-lg text-[11px] text-sand-200/90 whitespace-nowrap" title="última atualização da agenda">
-            <svg class="w-3 h-3 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span id="last-updated-badge">17/12/26 às 11:54</span>
-          </div>
-        </div>
+        <!-- Botão Instalar App: apenas ícone no celular e expansível no hover no desktop -->
+        <button id="open-pwa-modal" type="button" aria-label="Instalar App" title="Instalar App"
+           class="group inline-flex items-center justify-center bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-xs p-2.5 rounded-xl shadow-sm transition-all duration-300 active:scale-95 shrink-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span class="hidden sm:inline-block overflow-hidden whitespace-nowrap max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-1.5 transition-all duration-300 ease-out">Instalar App</span>
+        </button>
       </div>
 
       <!-- Barra de Busca -->
@@ -507,7 +509,7 @@
         </div>
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
           <p class="font-bold text-forest-900 flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-forest-900 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg class="w-4 h-4 text-forest-900 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
             <span>No iPhone (Safari):</span>
           </p>
           <p class="text-xs leading-relaxed text-stone-600">
@@ -519,7 +521,7 @@
         </div>
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
           <p class="font-bold text-forest-900 flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-forest-900 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
             <span>No Android (Chrome):</span>
           </p>
           <p class="text-xs leading-relaxed text-stone-600">
@@ -1229,6 +1231,7 @@
     let adminTapTimer = null;
     let currentSuggestions = [];
     let highlightedSuggestionIndex = -1;
+    let lastUpdatedCollapseTimer = null;
 
     function buildSearchSuggestions(query) {
       const q = normalizeText(query);
@@ -1623,8 +1626,8 @@
     function updateLastUpdatedUI() {
       const badge = document.getElementById('last-updated-badge');
       if (badge) {
-        badge.textContent = state.lastUpdated;
-        badge.setAttribute('title', 'última atualização da agenda');
+        badge.textContent = `Lista de eventos atualizada em ${state.lastUpdated}`;
+        badge.setAttribute('title', 'Última atualização da agenda');
       }
 
       const versionMatch = String(DATA_VERSION || '').match(/v\d+(?:\.\d+)*/i);
@@ -2408,8 +2411,8 @@
 
       const cloneLastUpdated = clone.querySelector('#last-updated-badge');
       if (cloneLastUpdated) {
-        cloneLastUpdated.textContent = state.lastUpdated;
-        cloneLastUpdated.setAttribute('title', 'última atualização da agenda');
+        cloneLastUpdated.textContent = `Lista de eventos atualizada em ${state.lastUpdated}`;
+        cloneLastUpdated.setAttribute('title', 'Última atualização da agenda');
       }
       const cloneFooterVersion = clone.querySelector('#footer-app-version');
       if (cloneFooterVersion) {
@@ -2818,6 +2821,32 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
         toggleScrollTopBtn();
+      }
+
+      const lastUpdatedBtn = document.getElementById('last-updated-btn');
+      const lastUpdatedBadge = document.getElementById('last-updated-badge');
+      if (lastUpdatedBtn && lastUpdatedBadge) {
+        const setUpdatedExpanded = (expanded) => {
+          lastUpdatedBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          lastUpdatedBadge.classList.toggle('max-w-[300px]', expanded);
+          lastUpdatedBadge.classList.toggle('opacity-100', expanded);
+          lastUpdatedBadge.classList.toggle('ml-1.5', expanded);
+          lastUpdatedBadge.classList.toggle('max-w-0', !expanded);
+          lastUpdatedBadge.classList.toggle('opacity-0', !expanded);
+        };
+
+        lastUpdatedBtn.addEventListener('click', () => {
+          const isExpanded = lastUpdatedBtn.getAttribute('aria-expanded') === 'true';
+          clearTimeout(lastUpdatedCollapseTimer);
+          if (isExpanded) {
+            setUpdatedExpanded(false);
+          } else {
+            setUpdatedExpanded(true);
+            lastUpdatedCollapseTimer = setTimeout(() => {
+              setUpdatedExpanded(false);
+            }, 5000);
+          }
+        });
       }
     }
 
