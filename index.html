@@ -171,9 +171,10 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-terracotta-500 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-terracotta-500"></span>
           </span>
-          <div class="min-w-0">
-            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-ochre-400 leading-none">Radar de Bailes</p>
-            <p id="radar-pista-text" class="text-xs sm:text-sm text-white font-medium leading-snug mt-0.5"></p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+            <p class="text-[11px] uppercase tracking-wider font-bold text-ochre-400 leading-none shrink-0">Radar de Bailes</p>
+            <span class="hidden sm:inline text-white/30 text-xs leading-none">•</span>
+            <p id="radar-pista-text" class="text-xs sm:text-sm text-white/95 font-medium leading-snug"></p>
           </div>
         </div>
         <button id="radar-pista-btn" type="button" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">
@@ -187,27 +188,31 @@
   <div class="sticky top-0 z-30 bg-sand-50/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="category-filters">
-          <button data-filter="all" class="filter-pill active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-terracotta-500 text-white border border-transparent shadow-sm">
-            Todos
-          </button>
-          <button data-filter="weekend" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-ochre-400/25 text-forest-900 hover:bg-ochre-400/40 border border-ochre-500/40">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-            <span>Hoje / Semana</span>
-          </button>
-          <button data-filter="vitoria" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
-            Vitória
-          </button>
-          <button data-filter="vilavelha" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
-            Vila Velha
-          </button>
-          <button data-filter="serra" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
-            Serra
-          </button>
-          <button data-filter="festival" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg>
-            <span>Festival</span>
-          </button>
+        <div class="relative flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-6" id="category-filters">
+            <button data-filter="all" class="filter-pill active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-terracotta-500 text-white border border-transparent shadow-sm">
+              Todos
+            </button>
+            <button data-filter="weekend" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-ochre-400/25 text-forest-900 hover:bg-ochre-400/40 border border-ochre-500/40">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span>Hoje / Semana</span>
+            </button>
+            <button data-filter="vitoria" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
+              Vitória
+            </button>
+            <button data-filter="vilavelha" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
+              Vila Velha
+            </button>
+            <button data-filter="serra" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
+              Serra
+            </button>
+            <button data-filter="festival" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg>
+              <span>Festival</span>
+            </button>
+          </div>
+          <!-- Fade suave na borda direita para indicar rolagem horizontal -->
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
@@ -263,7 +268,7 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider mr-1 shrink-0">Início:</span>
           <button type="button" data-period="all" class="period-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-forest-900 text-white">Qualquer</button>
           <button type="button" data-period="dia" title="Início até 11h59" class="period-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Dia</button>
@@ -271,7 +276,7 @@
           <button type="button" data-period="noite" title="Início a partir das 18h" class="period-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Noite</button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider mr-1 shrink-0">Dia:</span>
           <button type="button" data-weekday="all" class="weekday-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-forest-900 text-white">Qualquer</button>
           <button type="button" data-weekday="quarta" class="weekday-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Qua</button>
@@ -282,7 +287,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:overflow-visible sm:flex-wrap" id="month-filters"></div>
+          <div class="flex flex-wrap items-center gap-1.5" id="month-filters"></div>
           <span id="events-counter" class="text-xs font-medium text-stone-500 shrink-0 hidden sm:inline">0 eventos</span>
         </div>
       </div>
@@ -1758,10 +1763,10 @@
       }).length;
 
       if (todayCount > 0) {
-        txt.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-terracotta-500 text-white font-bold text-[11px] mr-1 shadow-sm">${todayCount}</span>hoje <span class="opacity-50 mx-1">•</span> <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-ochre-400 text-forest-900 font-bold text-[11px] mr-1 shadow-sm">${weekCount}</span><span class="sm:hidden">sem.</span><span class="hidden sm:inline">nos próximos 7 dias</span>`;
+        txt.innerHTML = `<strong class="text-terracotta-500 font-bold">${todayCount}</strong> ${todayCount === 1 ? 'forró hoje' : 'forrós hoje'} <span class="opacity-50 mx-1">•</span> <strong class="text-ochre-400 font-bold">${weekCount}</strong> nos próximos 7 dias`;
         bar.classList.remove('hidden');
       } else if (weekCount > 0) {
-        txt.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-ochre-400 text-forest-900 font-bold text-[11px] mr-1 shadow-sm">${weekCount}</span><span class="sm:hidden">${weekCount === 1 ? 'baile na semana' : 'bailes na semana'}</span><span class="hidden sm:inline">${weekCount === 1 ? 'forró confirmado' : 'forrós confirmados'} nos próximos 7 dias</span>`;
+        txt.innerHTML = `<strong class="text-ochre-400 font-bold">${weekCount}</strong> ${weekCount === 1 ? 'forró confirmado' : 'forrós confirmados'} nos próximos 7 dias`;
         bar.classList.remove('hidden');
       } else {
         bar.classList.add('hidden');
@@ -2010,24 +2015,6 @@
             </div>
             <p class="font-display font-bold text-sm sm:text-base text-forest-900 truncate">${escapeHtml(ev.title)}</p>
             <p class="text-xs text-stone-500 truncate flex items-center gap-1">${SVG_ICONS.pin}<span>${escapeHtml(ev.venue)}</span></p>
-          </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderCompactRow(ev) {
-      const isFav = state.favorites.includes(ev.id);
-      const badge = getTemporalBadge(ev);
-      return `
-        <div id="card-${escapeHtml(ev.id)}" class="bg-white rounded-2xl border border-sand-200 p-3.5 flex items-center justify-between gap-3 hover:border-terracotta-500/50 transition-colors">
-          <div class="min-w-0 flex-1 space-y-0.5">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-terracotta-600">${formatDatePillHtml(ev.dateText)}</span>
-              ${badge ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
-            </div>
-            <p class="font-display font-bold text-sm sm:text-base text-forest-900 truncate">${escapeHtml(ev.title)}</p>
-            <p class="text-xs text-stone-500 truncate">📌 ${escapeHtml(ev.venue)}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" data-share-id="${escapeHtml(ev.id)}" class="share-ev-btn w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-sand-100 text-stone-500 hover:text-forest-900 border border-sand-200 transition-colors" title="Compartilhar evento">${SHARE_ICON_SVG}</button>
