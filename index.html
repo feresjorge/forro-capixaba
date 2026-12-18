@@ -1338,16 +1338,18 @@
       if (fallback && !alreadyTriedFallback) {
         imgEl.setAttribute('data-fallback-tried', '1');
         imgEl.src = fallback;
-        // Mantém preenchimento na largura do card e alinhamento pelo topo (igual ao flyer)
-        imgEl.classList.remove('object-center');
-        imgEl.classList.add('object-cover', 'object-top');
+        // Mantém a proporção da logo inteira e com respiro acima do fade inferior
+        imgEl.classList.remove('object-cover', 'object-top', 'group-hover:scale-[1.02]');
+        imgEl.classList.add('object-contain', 'object-center', 'p-4', 'pb-8', 'bg-white');
+        const container = imgEl.closest('.open-flyer-trigger');
+        if (container) {
+          container.classList.remove('bg-sand-100');
+          container.classList.add('bg-white');
+          container.setAttribute('data-flyer-src', fallback);
+          container.title = 'Logo do evento (flyer em breve)';
+        }
         const btn = imgEl.closest('article')?.querySelector('.flyer-footer-btn');
         if (btn) btn.remove();
-        const trigger = imgEl.closest('.open-flyer-trigger');
-        if (trigger) {
-          trigger.setAttribute('data-flyer-src', fallback);
-          trigger.title = 'Logo do evento (flyer em breve)';
-        }
         return;
       }
 
@@ -2092,9 +2094,9 @@
       const isUsingLogoOnly = !ev.image && Boolean(fallbackLogo);
       const flyerHtml = primaryImg
         ? `<div data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="${isUsingLogoOnly ? 'Logo do evento (flyer em breve)' : 'Clique para ver o flyer completo'}"
-            class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden bg-sand-100 relative cursor-pointer group">
+            class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden ${isUsingLogoOnly ? 'bg-white' : 'bg-sand-100'} relative cursor-pointer group">
             <img src="${escapeHtml(primaryImg)}" data-fallback-src="${escapeHtml(isUsingLogoOnly ? '' : fallbackLogo)}" alt="${isUsingLogoOnly ? 'Logo' : 'Flyer'} ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              class="w-full h-full ${isUsingLogoOnly ? 'object-contain object-center p-4 pb-8 bg-white' : 'object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]'}"
               onload="if(this.getAttribute('data-fallback-tried')!=='1' && !${isUsingLogoOnly}){this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden');}"
               onerror="handleFlyerError(this)">
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/35 to-transparent"></div>
