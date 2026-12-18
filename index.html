@@ -1338,9 +1338,9 @@
       if (fallback && !alreadyTriedFallback) {
         imgEl.setAttribute('data-fallback-tried', '1');
         imgEl.src = fallback;
-        // Mantém preenchimento na largura do card (igual ao flyer), com esmaecimento suave na base
-        imgEl.classList.remove('object-top');
-        imgEl.classList.add('object-cover', 'object-center');
+        // Mantém preenchimento na largura do card e alinhamento pelo topo (igual ao flyer)
+        imgEl.classList.remove('object-center');
+        imgEl.classList.add('object-cover', 'object-top');
         const btn = imgEl.closest('article')?.querySelector('.flyer-footer-btn');
         if (btn) btn.remove();
         const trigger = imgEl.closest('.open-flyer-trigger');
@@ -2094,7 +2094,7 @@
         ? `<div data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="${isUsingLogoOnly ? 'Logo do evento (flyer em breve)' : 'Clique para ver o flyer completo'}"
             class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden bg-sand-100 relative cursor-pointer group">
             <img src="${escapeHtml(primaryImg)}" data-fallback-src="${escapeHtml(isUsingLogoOnly ? '' : fallbackLogo)}" alt="${isUsingLogoOnly ? 'Logo' : 'Flyer'} ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="w-full h-full object-cover ${isUsingLogoOnly ? 'object-center' : 'object-top'} transition-transform duration-300 group-hover:scale-[1.02]"
+              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               onload="if(this.getAttribute('data-fallback-tried')!=='1' && !${isUsingLogoOnly}){this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden');}"
               onerror="handleFlyerError(this)">
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/35 to-transparent"></div>
