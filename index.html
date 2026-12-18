@@ -1298,93 +1298,88 @@
     const STORAGE_FAVORITES_KEY = 'forro_capixaba_favorites_v1';
     const STORAGE_FAVORITES_DATA_KEY = 'forro_capixaba_favorites_snapshot_v1';
 
-    let state = {
+    const state = {
       events: [],
+      lastUpdated: DEFAULT_LAST_UPDATED,
       favorites: [],
       favoriteSnapshots: {},
-      searchQuery: '',
+      onlyFavorites: false,
       activeCategory: 'all',
       activeMonth: 'all',
       activePrice: 'all',
       activePeriod: 'all',
       activeWeekday: 'all',
       onlyWorkshop: false,
-      viewMode: 'cards',
-      onlyFavorites: false,
       hidePast: true,
-      lastUpdated: DEFAULT_LAST_UPDATED
+      viewMode: 'cards',
+      searchQuery: ''
     };
 
-    let activeShareEventId = null;
-    let lastRenderedMonthsKey = '';
     let searchDebounceTimer = null;
+    let currentSuggestions = [];
+    let highlightedSuggestionIndex = -1;
+    let lastRenderedMonthsKey = '';
+    let activeShareEventId = null;
     let deferredInstallPrompt = null;
     let adminTapCount = 0;
     let adminTapTimer = null;
-    let currentSuggestions = [];
-    let highlightedSuggestionIndex = -1;
     let lastUpdatedCollapseTimer = null;
 
-    function trackGoal(path) {
+    function trackGoal(eventName) {
       try {
-        window.goatcounter?.count({ path, event: true });
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: eventName, title: eventName, event: true });
+        }
       } catch (e) {}
     }
 
-    function buildSearchSuggestions(query) {
-      const q = normalizeText(query);
-      if (!q || q.length < 2) return [];
+    // Mapa de logos padrão por evento/casa (usado automaticamente quando o flyer não existe em flyers/)
+    const FALLBACK_LOGOS = [
+      { match: /forrozada/i, src: 'logos/forrozada-boa.webp' },
+      { match: /forrodeck16|deck\s*16/i, src: 'logos/forro-deck-16.webp' },
+      { match: /forrodocanto|forro do canto/i, src: 'logos/forro-do-canto.webp' },
+      { match: /forrodocorreria|correria/i, src: 'logos/forro-do-correria.webp' },
+      { match: /forronamarina|marina/i, src: 'logos/forro-na-marina.webp' },
+      { match: /forrodopraia|praia/i, src: 'logos/forro-do-praia.webp' },
+      { match: /forrodocantinho|cantinho/i, src: 'logos/forro-do-cantinho.webp' },
+      { match: /oficialfenfit|bar forro/i, src: 'logos/bar-forro-itaunas.webp' },
+      { match: /buracodotatu|paraiso alucinado/i, src: 'logos/buraco-do-tatu.webp' }
+    ];
 
-      const results = [];
-      const seen = new Set();
-      const baseEvents = state.hidePast ? state.events.filter(ev => !isEventPast(ev)) : state.events;
-
-      baseEvents.forEach(ev => {
-        (ev.bands || []).forEach(band => {
-          const bNorm = normalizeText(band);
-          if (bNorm.includes(q) && !seen.has('band:' + bNorm)) {
-            seen.add('band:' + bNorm);
-            results.push({ type: 'band', label: band, sub: 'Banda / Atração', value: band, icon: SVG_ICONS.music });
-          }
-        });
-
-        if (ev.venue) {
-          const vNorm = normalizeText(ev.venue);
-          if (vNorm.includes(q) && !seen.has('venue:' + vNorm)) {
-            seen.add('venue:' + vNorm);
-            results.push({ type: 'venue', label: ev.venue, sub: 'Local / Casa', value: ev.venue, icon: SVG_ICONS.pin });
-          }
-        }
-
-        const tNorm = normalizeText(ev.title);
-        if (tNorm.includes(q) && !seen.has('event:' + ev.id)) {
-          seen.add('event:' + ev.id);
-          results.push({ type: 'event', label: ev.title, sub: ev.dateText, value: ev.title, icon: ev.type === 'festival' ? SVG_ICONS.festival : SVG_ICONS.star });
-        }
-      });
-
-      return results.slice(0, 8);
+    function getFallbackLogo(ev) {
+      if (ev && ev.fallbackImage) return ev.fallbackImage;
+      const hay = normalizeText([ev?.title, ev?.venue, ...(ev?.links || [])].join(' '));
+      const found = FALLBACK_LOGOS.find(item => item.match.test(hay));
+      return found ? found.src : '';
     }
 
-    function updateSuggestionHighlight() {
-      const box = document.getElementById('search-suggestions');
-      const input = document.getElementById('search-input');
-      if (!box || !input) return;
+    function handleFlyerError(imgEl) {
+      const fallback = imgEl.getAttribute('data-fallback-src');
+      const alreadyTriedFallback = imgEl.getAttribute('data-fallback-tried') === '1';
 
-      const buttons = box.querySelectorAll('[data-suggestion]');
-      buttons.forEach((btn, idx) => {
-        const isSelected = idx === highlightedSuggestionIndex;
-        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        btn.classList.toggle('bg-sand-100', isSelected);
-        if (isSelected) {
-          btn.scrollIntoView({ block: 'nearest' });
+      if (fallback && !alreadyTriedFallback) {
+        imgEl.setAttribute('data-fallback-tried', '1');
+        imgEl.src = fallback;
+        // Ajusta o enquadramento para logo (sem cortar as bordas)
+        imgEl.classList.remove('object-cover', 'object-top');
+        imgEl.classList.add('object-contain', 'p-6');
+        const btn = imgEl.closest('article')?.querySelector('.flyer-footer-btn');
+        if (btn) btn.remove();
+        const trigger = imgEl.closest('.open-flyer-trigger');
+        if (trigger) {
+          trigger.setAttribute('data-flyer-src', fallback);
+          trigger.title = 'Logo do evento (flyer em breve)';
         }
-      });
+        return;
+      }
 
-      if (highlightedSuggestionIndex >= 0 && buttons[highlightedSuggestionIndex]) {
-        input.setAttribute('aria-activedescendant', buttons[highlightedSuggestionIndex].id || '');
+      // Se a logo também não existir ou estiver apagada, remove o container da imagem e o botão de flyer
+      imgEl.closest('article')?.querySelector('.flyer-footer-btn')?.remove();
+      const trigger = imgEl.closest('.open-flyer-trigger');
+      if (trigger) {
+        trigger.remove();
       } else {
-        input.removeAttribute('aria-activedescendant');
+        imgEl.parentElement?.remove();
       }
     }
 
@@ -2030,13 +2025,16 @@
       const isFest = ev.type === 'festival';
       const isFree = isFreeEvent(ev);
       const reportUrl = buildReportWhatsAppUrl(ev);
-      const flyerHtml = ev.image
-        ? `<div data-flyer-src="${escapeHtml(ev.image)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="Clique para ver o flyer completo"
+      const fallbackLogo = getFallbackLogo(ev);
+      const primaryImg = ev.image || fallbackLogo;
+      const isUsingLogoOnly = !ev.image && Boolean(fallbackLogo);
+      const flyerHtml = primaryImg
+        ? `<div data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="${isUsingLogoOnly ? 'Logo do evento (flyer em breve)' : 'Clique para ver o flyer completo'}"
             class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden bg-sand-100 relative cursor-pointer group">
-            <img src="${escapeHtml(ev.image)}" alt="Flyer ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-              onload="this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden')"
-              onerror="this.closest('article')?.querySelector('.flyer-footer-btn')?.remove(); this.parentElement.remove()">
+            <img src="${escapeHtml(primaryImg)}" data-fallback-src="${escapeHtml(isUsingLogoOnly ? '' : fallbackLogo)}" alt="${isUsingLogoOnly ? 'Logo' : 'Flyer'} ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
+              class="w-full h-full ${isUsingLogoOnly ? 'object-contain p-6' : 'object-cover object-top'} transition-transform duration-300 group-hover:scale-[1.02]"
+              onload="if(this.getAttribute('data-fallback-tried')!=='1' && !${isUsingLogoOnly}){this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden');}"
+              onerror="handleFlyerError(this)">
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/35 to-transparent"></div>
           </div>`
         : '';
