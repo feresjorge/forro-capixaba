@@ -1973,10 +1973,13 @@
       const isFree = isFreeEvent(ev);
       const reportUrl = buildReportWhatsAppUrl(ev);
       const flyerHtml = ev.image
-        ? `<div class="w-full h-44 sm:h-48 overflow-hidden bg-sand-100 border-b border-sand-200 relative">
+        ? `<div class="w-full h-56 sm:h-64 overflow-hidden bg-sand-100 relative flex items-center justify-center">
+            <img src="${escapeHtml(ev.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async"
+              class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40 pointer-events-none select-none">
             <img src="${escapeHtml(ev.image)}" alt="Flyer ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="w-full h-full object-cover object-center"
+              class="relative z-10 max-w-full max-h-full w-auto h-full object-contain drop-shadow-sm"
               onerror="this.parentElement.remove()">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white via-white/40 to-transparent z-20"></div>
           </div>`
         : '';
 
