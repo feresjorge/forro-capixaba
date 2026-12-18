@@ -78,6 +78,12 @@
     </div>
   </div>
 
+  <!-- Badge Portalizado de Última Atualização (fora do header para evitar salto no mobile) -->
+  <div id="last-updated-badge" role="tooltip" title="Última atualização da agenda"
+    class="pointer-events-none hidden fixed z-50 w-fit max-w-[calc(100vw-2rem)] whitespace-nowrap bg-forest-900/95 text-sand-50 border border-white/20 shadow-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-center sm:text-left transition-opacity duration-150">
+    Lista de eventos atualizada em 17/12/26 às 11:54
+  </div>
+
   <!-- Botão Flutuante: Voltar ao Topo -->
   <button id="scroll-to-top-btn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-11 h-11 rounded-2xl bg-forest-900 hover:bg-forest-800 text-ochre-400 border border-forest-800 shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none active:scale-95">
@@ -116,12 +122,12 @@
             </h1>
             <div class="text-sand-200 text-xs sm:text-sm mt-1.5 space-y-0.5 leading-snug">
               <p>Compartilhando Pé de Serra desde 2017</p>
-              <div class="flex flex-wrap items-center gap-1.5">
+              <div class="relative flex flex-wrap items-center gap-1.5">
                 <p>Curadoria voluntária por <span class="text-ochre-400 font-semibold">Jorge Feres</span></p>
-                <button id="last-updated-btn" type="button" aria-expanded="false" aria-label="Ver data da última atualização" title="Última atualização da agenda"
-                  class="group inline-flex items-center bg-white/10 hover:bg-white/15 border border-white/15 p-1 rounded-lg text-[11px] text-sand-200/90 transition-all duration-300 active:scale-95">
+                <button id="last-updated-btn" type="button" aria-expanded="false" aria-label="Ver data da última atualização"
+                <button id="last-updated-btn" type="button" aria-expanded="false" aria-describedby="last-updated-badge" aria-label="Ver data da última atualização"
+                  class="group relative inline-flex items-center bg-white/10 hover:bg-white/15 border border-white/15 p-1 rounded-lg text-[11px] text-sand-200/90 transition-all duration-200 active:scale-95 shrink-0">
                   <svg class="w-3 h-3 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span id="last-updated-badge" class="overflow-hidden whitespace-nowrap max-w-0 opacity-0 group-hover:max-w-[300px] group-hover:opacity-100 group-hover:ml-1.5 transition-all duration-300 ease-out">Lista de eventos atualizada em 17/12/26 às 11:54</span>
                 </button>
               </div>
             </div>
@@ -129,7 +135,7 @@
         </div>
 
         <!-- Botão Instalar App: apenas ícone no celular e expansível no hover no desktop -->
-        <button id="open-pwa-modal" type="button" aria-label="Instalar App" title="Instalar App"
+        <button id="open-pwa-modal" type="button" aria-label="Instalar App"
            class="group inline-flex items-center justify-center bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-xs p-2.5 rounded-xl shadow-sm transition-all duration-300 active:scale-95 shrink-0">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           <span class="hidden sm:inline-block overflow-hidden whitespace-nowrap max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-1.5 transition-all duration-300 ease-out">Instalar App</span>
@@ -175,7 +181,7 @@
           </span>
           <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
             <p class="text-[11px] uppercase tracking-wider font-bold text-ochre-400 leading-none shrink-0">Radar de Bailes</p>
-            <span class="hidden sm:inline text-white/30 text-xs leading-none">•</span>
+            <span class="hidden sm:inline text-white/40 text-xs leading-none">•</span>
             <p id="radar-pista-text" class="text-xs sm:text-sm text-white/95 font-medium leading-snug"></p>
           </div>
         </div>
@@ -264,7 +270,7 @@
           <button type="button" data-price="free" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Gratuito</button>
           <button type="button" data-price="upto30" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Até R$30</button>
           <button type="button" data-price="festival" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Festival</button>
-          <button type="button" id="toggle-workshop-btn" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200 ml-auto transition-all">
+          <button type="button" id="toggle-workshop-btn" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200 sm:ml-auto transition-all">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             <span>Com Aulão</span>
           </button>
@@ -290,7 +296,12 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
           <div class="flex flex-wrap items-center gap-1.5" id="month-filters"></div>
-          <span id="events-counter" class="text-xs font-medium text-stone-500 shrink-0 hidden sm:inline">0 eventos</span>
+          <div class="flex items-center justify-end gap-3 shrink-0 w-full sm:w-auto">
+            <button type="button" id="clear-advanced-filters-btn" class="hidden text-xs font-bold text-terracotta-600 hover:text-terracotta-700 underline underline-offset-2 transition-colors">
+              Limpar filtros
+            </button>
+            <span id="events-counter" class="text-xs font-medium text-stone-500">0 eventos</span>
+          </div>
         </div>
       </div>
 
@@ -638,7 +649,8 @@
       "price": "Gratuito (sem entrada e sem couvert)",
       "tickets": "",
       "extras": [],
-      "links": ["instagram.com/winebeerjp"]
+      "links": ["instagram.com/winebeerjp"],
+      "image": "flyers/2026-12-17-forro-solidario-na-wine-ultimo-forro-do-ano.jpg"
     },
     {
       "id": "ev-2",
@@ -655,7 +667,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["🎂 VIP para aniversariante de dezembro no cadastro antecipado até 12/12: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2026-12-18-forrozada-boa-de-fim-de-ano.jpg"
     },
     {
       "id": "ev-2b",
@@ -672,7 +685,8 @@
       "price": "Gratuito",
       "tickets": "",
       "extras": ["⛱️ Traga sua cadeira de praia ou canga (em caso de chuva, o evento não acontecerá)"],
-      "links": ["instagram.com/mafua.forro"]
+      "links": ["instagram.com/mafua.forro"],
+      "image": "flyers/2026-12-19-sunset-parque-costeiro-feira-vale-comunidade.jpg"
     },
     {
       "id": "ev-3",
@@ -689,7 +703,8 @@
       "price": "",
       "tickets": "",
       "extras": ["🍀 Rifa R$10 (vale tattoo de R$300)"],
-      "links": ["instagram.com/forronobeco.vix"]
+      "links": ["instagram.com/forronobeco.vix"],
+      "image": "flyers/2026-12-19-projeto-forro-no-beco-edicao-confraternizacao-de-fim-de-ano.jpg"
     },
     {
       "id": "ev-3b",
@@ -706,7 +721,8 @@
       "price": "R$35 (aulão incluído; comidas e bebidas à parte)",
       "tickets": "",
       "extras": ["💬 Reservas: wa.me/5527999369873"],
-      "links": ["instagram.com/acasamae"]
+      "links": ["instagram.com/acasamae"],
+      "image": "flyers/2026-12-19-forro-na-casa-mae.jpg"
     },
     {
       "id": "ev-4",
@@ -723,7 +739,8 @@
       "price": "R$30 (1º lote antecipado via Pix: 27996457828 — enviar nome e comprovante no WhatsApp); R$35 na portaria até 23h (sem lista)",
       "tickets": "Venda de ingressos no link da bio e descontos no grupo de WhatsApp",
       "extras": ["🎁 Promoção: os 50 primeiros ganham 1 drink + brinde"],
-      "links": ["instagram.com/forrodocorreria"]
+      "links": ["instagram.com/forrodocorreria"],
+      "image": "flyers/2026-12-19-forro-do-correria-11-anos.jpg"
     },
     {
       "id": "ev-5",
@@ -740,7 +757,8 @@
       "price": "Consultar valor no link da bio (lotes limitados)",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/benditoforro"]
+      "links": ["instagram.com/benditoforro"],
+      "image": "flyers/2026-12-20-bendito-forro-8-edicao.jpg"
     },
     {
       "id": "ev-5b",
@@ -757,7 +775,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/forronamarinavix"]
+      "links": ["instagram.com/forronamarinavix"],
+      "image": "flyers/2026-12-20-forro-na-marina.jpg"
     },
     {
       "id": "ev-6",
@@ -774,7 +793,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "",
       "extras": [],
-      "links": ["instagram.com/laje027ofc"]
+      "links": ["instagram.com/laje027ofc"],
+      "image": "flyers/2026-12-23-aloha-forro-3-edicao.jpg"
     },
     {
       "id": "ev-7",
@@ -791,7 +811,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/forrodopraia"]
+      "links": ["instagram.com/forrodopraia"],
+      "image": "flyers/2026-12-23-forro-de-natal-do-forro-do-praia.jpg"
     },
     {
       "id": "ev-8",
@@ -808,7 +829,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/forrodocantovix"]
+      "links": ["instagram.com/forrodocantovix"],
+      "image": "flyers/2026-12-25-forro-do-canto-edicao-forro-natalino.jpg"
     },
     {
       "id": "ev-9",
@@ -825,7 +847,8 @@
       "price": "Passaporte completo (26/12 a 01/01) 1º lote: R$780 (+ R$78 taxa) inteira / R$390 (+ R$39 taxa) meia-entrada (a partir de R$390)",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["Classificação: 18 anos"],
-      "links": ["instagram.com/oficialfenfit"]
+      "links": ["instagram.com/oficialfenfit"],
+      "image": "flyers/2026-12-26-festival-de-verao-reveillon-2027-39-edicao.jpg"
     },
     {
       "id": "ev-10",
@@ -842,7 +865,8 @@
       "price": "Passaportes: R$420 a R$840 (em até 12x; opções de meia-entrada e solidária com 1kg de alimento)",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["8 dias de shows ao vivo: bandas, DJs e dança; discotecagem e oficinas em breve"],
-      "links": ["instagram.com/buracodotatuitaunas"]
+      "links": ["instagram.com/buracodotatuitaunas"],
+      "image": "flyers/2026-12-26-paraiso-alucinado-reveillon-itaunas-2027.jpg"
     },
     {
       "id": "ev-11",
@@ -859,7 +883,8 @@
       "price": "R$35 Pix antecipado (chave: 27996457828 — nome completo e comprovante até 17h); R$40 na portaria (ou R$35 com 1kg de alimento)",
       "tickets": "Online até 17h no link da bio; desconto de R$5 na lista até 18h no grupo Maik Promoções",
       "extras": [],
-      "links": ["instagram.com/forrovixbotequim"]
+      "links": ["instagram.com/forrovixbotequim"],
+      "image": "flyers/2026-12-26-forro-vix-botequim.jpg"
     },
     {
       "id": "ev-12",
@@ -880,7 +905,8 @@
         "Permitido levar alimentos, champanhe e água; proibido chegar antes, guardar lugar, levar bebidas (exceto champanhe e água) e itens com resistência (ex.: chapinha); vagas/ingressos limitados",
         "Viaje com a Expresso Caprixado! wa.me/5527999704966 (Lucas Calasans)"
       ],
-      "links": ["instagram.com/festivaldealdeia"]
+      "links": ["instagram.com/festivaldealdeia"],
+      "image": "flyers/2026-12-30-reveillon-aldeia-velha-2027.jpg"
     },
     {
       "id": "ev-13",
@@ -897,7 +923,8 @@
       "price": "Condições exclusivas mediante cadastro no site",
       "tickets": "Cadastro: joaogomesitaunas.com.br",
       "extras": ["Entardecer em Itaúnas"],
-      "links": ["instagram.com/buracodotatuitaunas"]
+      "links": ["instagram.com/buracodotatuitaunas"],
+      "image": "flyers/2027-01-03-joao-gomes-itaunas.jpg"
     },
     {
       "id": "ev-14",
@@ -914,7 +941,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/forrodeck16"]
+      "links": ["instagram.com/forrodeck16"],
+      "image": "flyers/2027-01-09-forro-deck-16-1-baile-do-ano.jpg"
     },
     {
       "id": "ev-15",
@@ -931,7 +959,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-01-15-forrozada-boa.jpg"
     },
     {
       "id": "ev-16b",
@@ -952,7 +981,8 @@
         "Pacotes e hospedagens (camping, casa compartilhada ou suíte casal): Pacote Férias (22 a 25/01; saída 21/01 à noite) ou Pacote Final de Semana (23 a 25/01; saída 22/01 à noite), com retorno em 25/01; inclui transporte rodoviário ida e volta, traslado local, hospedagem e acesso ao festival",
         "Excursão oficial Forró Trip SP (embarques em Jundiaí, Barra Funda, Pinheiros e Tatuapé) — WhatsApp: (11) 94983-9528"
       ],
-      "links": ["instagram.com/forrotripsp", "instagram.com/festivaldeforro_praiadosono"]
+      "links": ["instagram.com/forrotripsp", "instagram.com/festivaldeforro_praiadosono"],
+      "image": "flyers/2027-01-22-forro-de-verao-2027.jpg"
     },
     {
       "id": "ev-18b",
@@ -969,7 +999,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/forrodeck16"]
+      "links": ["instagram.com/forrodeck16"],
+      "image": "flyers/2027-02-13-forro-deck-16-ressaca-de-carnaval.jpg"
     },
     {
       "id": "ev-19",
@@ -986,7 +1017,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-02-19-forrozada-boa.jpg"
     },
     {
       "id": "ev-20",
@@ -1003,7 +1035,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-03-12-forrozada-boa.jpg"
     },
     {
       "id": "ev-21",
@@ -1020,7 +1053,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-04-16-forrozada-boa.jpg"
     },
     {
       "id": "ev-21b",
@@ -1037,7 +1071,8 @@
       "price": "",
       "tickets": "",
       "extras": [],
-      "links": ["instagram.com/festdeck16"]
+      "links": ["instagram.com/festdeck16"],
+      "image": "flyers/2027-04-29-2-fest-deck16.jpg"
     },
     {
       "id": "ev-22",
@@ -1054,7 +1089,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-05-14-forrozada-boa.jpg"
     },
     {
       "id": "ev-23",
@@ -1071,7 +1107,8 @@
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
       "extras": ["VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"],
-      "links": ["instagram.com/forrozadaboa"]
+      "links": ["instagram.com/forrozadaboa"],
+      "image": "flyers/2027-06-11-forrozada-boa.jpg"
     },
     {
       "id": "ev-24",
@@ -1088,7 +1125,8 @@
       "price": "",
       "tickets": "",
       "extras": ["Grupo exclusivo: chat.whatsapp.com/CdpEsc83zcQ0RLDhLWIBrm"],
-      "links": ["instagram.com/forrodocantinho"]
+      "links": ["instagram.com/forrodocantinho"],
+      "image": "flyers/2027-09-04-7-festival-forro-do-cantinho-edicao-especial-30-anos-de-forro.jpg"
     }
   ]
 }
@@ -1513,7 +1551,7 @@
       }
       if (start.getTime() > todayEnd && start.getTime() <= tomorrowEnd) {
         return {
-          label: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Amanhã</span>',
+          label: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>Amanhã</span>',
           cls: 'bg-amber-500 text-white'
         };
       }
@@ -1581,10 +1619,19 @@
     }
 
     function syncFavoriteSnapshots() {
-      state.favorites.forEach(favId => {
+      const activeIds = new Set(state.favorites);
+      const cleanedSnapshots = {};
+
+      activeIds.forEach(favId => {
         const found = state.events.find(e => e.id === favId);
-        if (found) state.favoriteSnapshots[favId] = found;
+        if (found) {
+          cleanedSnapshots[favId] = found;
+        } else if (state.favoriteSnapshots[favId]) {
+          cleanedSnapshots[favId] = state.favoriteSnapshots[favId];
+        }
       });
+
+      state.favoriteSnapshots = cleanedSnapshots;
       saveFavorites();
     }
 
@@ -1766,7 +1813,7 @@
       }).length;
 
       if (todayCount > 0) {
-        txt.innerHTML = `<strong class="text-terracotta-500 font-bold">${todayCount}</strong> ${todayCount === 1 ? 'forró hoje' : 'forrós hoje'} <span class="opacity-50 mx-1">•</span> <strong class="text-ochre-400 font-bold">${weekCount}</strong> nos próximos 7 dias`;
+        txt.innerHTML = `<strong class="text-terracotta-500 font-bold">${todayCount}</strong> ${todayCount === 1 ? 'forró hoje' : 'forrós hoje'} <span class="text-white/40 text-xs leading-none mx-1">•</span> <strong class="text-ochre-400 font-bold">${weekCount}</strong> nos próximos 7 dias`;
         bar.classList.remove('hidden');
       } else if (weekCount > 0) {
         txt.innerHTML = `<strong class="text-ochre-400 font-bold">${weekCount}</strong> ${weekCount === 1 ? 'forró confirmado' : 'forrós confirmados'} nos próximos 7 dias`;
@@ -1925,6 +1972,13 @@
       const isFest = ev.type === 'festival';
       const isFree = isFreeEvent(ev);
       const reportUrl = buildReportWhatsAppUrl(ev);
+      const flyerHtml = ev.image
+        ? `<div class="w-full h-44 sm:h-48 overflow-hidden bg-sand-100 border-b border-sand-200 relative">
+            <img src="${escapeHtml(ev.image)}" alt="Flyer ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
+              class="w-full h-full object-cover object-center"
+              onerror="this.parentElement.remove()">
+          </div>`
+        : '';
 
       const bandsHtml = (ev.bands && ev.bands.length)
         ? `<div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-700"><span class="inline-flex items-center">${SVG_ICONS.music}</span>${ev.bands.map(b => `<button type="button" data-artist="${escapeHtml(b)}" class="artist-chip px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(b)}</button>`).join('')}</div>`
@@ -1956,11 +2010,12 @@
       return `
         <article id="card-${escapeHtml(ev.id)}" class="${isFest ? 'bg-gradient-to-b from-amber-50/70 via-white to-white border-sand-200' : 'bg-white border-sand-200'} rounded-3xl border shadow-xs hover:shadow-md transition-shadow overflow-hidden flex flex-col">
           ${isFest ? '<div class="h-1.5 w-full bg-gradient-to-r from-ochre-400 via-terracotta-500 to-ochre-400"></div>' : ''}
+          ${flyerHtml}
           <div class="p-4 sm:p-5 flex-1 space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest-900 text-sand-50">${formatDatePillHtml(ev.dateText)}</span>
+                  <span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>
                   ${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ''}
                   ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Viagem / Festival</span></span>` : ''}
                   ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
@@ -1968,19 +2023,19 @@
                 <h3 class="font-display text-lg sm:text-xl font-bold text-forest-900 leading-snug pt-0.5">${escapeHtml(ev.title)}</h3>
                 <p class="text-xs sm:text-sm font-medium text-stone-600 flex items-start gap-1"><span class="mt-0.5">${SVG_ICONS.pin}</span><span>${escapeHtml(ev.venue)}</span></p>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" title="Reportar atualização" aria-label="Reportar atualização"
-                  class="w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-terracotta-500/10 text-stone-500 hover:text-terracotta-700 border border-sand-200 hover:border-terracotta-500/30 transition-colors">
-                  <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </a>
-                <button type="button" data-share-id="${escapeHtml(ev.id)}" title="Compartilhar evento"
-                  class="share-ev-btn w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-sand-100 text-stone-500 hover:text-forest-900 border border-sand-200 transition-colors">
-                  ${SHARE_ICON_SVG}
-                </button>
+              <div class="flex flex-col items-center gap-1.5 shrink-0">
                 <button type="button" data-fav-id="${escapeHtml(ev.id)}" title="${isFav ? 'Remover do Meu Roteiro' : 'Salvar no Meu Roteiro'}"
                   class="fav-btn w-9 h-9 rounded-2xl flex items-center justify-center border transition-colors ${isFav ? 'bg-amber-100 border-amber-400 text-amber-500' : 'bg-sand-50 border-sand-200 text-stone-500 hover:text-amber-500 hover:bg-sand-100'}">
                   ${getStarIconSvg(isFav)}
                 </button>
+                <button type="button" data-share-id="${escapeHtml(ev.id)}" title="Compartilhar evento"
+                  class="share-ev-btn w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-sand-100 text-stone-500 hover:text-forest-900 border border-sand-200 transition-colors">
+                  ${SHARE_ICON_SVG}
+                </button>
+                <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" title="Reportar atualização" aria-label="Reportar atualização"
+                  class="w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-terracotta-500/10 text-stone-500 hover:text-terracotta-700 border border-sand-200 hover:border-terracotta-500/30 transition-colors">
+                  <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </a>
               </div>
             </div>
 
@@ -2013,16 +2068,13 @@
         <div id="card-${escapeHtml(ev.id)}" class="bg-white rounded-2xl border border-sand-200 p-3.5 flex items-center justify-between gap-3 hover:border-terracotta-500/50 transition-colors">
           <div class="min-w-0 flex-1 space-y-0.5">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-terracotta-600">${formatDatePillHtml(ev.dateText)}</span>
+              <span class="inline-flex items-center flex-wrap gap-x-1 text-[11px] font-bold text-terracotta-600 leading-snug">${formatDatePillHtml(ev.dateText)}</span>
               ${badge ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
             </div>
-            <p class="font-display font-bold text-sm sm:text-base text-forest-900 truncate">${escapeHtml(ev.title)}</p>
-            <p class="text-xs text-stone-500 truncate flex items-center gap-1">${SVG_ICONS.pin}<span>${escapeHtml(ev.venue)}</span></p>
+            <p class="text-sm font-bold text-forest-900 truncate">${escapeHtml(ev.title)}</p>
+            <p class="text-xs text-stone-500 truncate">${escapeHtml(ev.venue)}</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-share-id="${escapeHtml(ev.id)}" class="share-ev-btn w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-sand-100 text-stone-500 hover:text-forest-900 border border-sand-200 transition-colors" title="Compartilhar evento">${SHARE_ICON_SVG}</button>
-            <button type="button" data-fav-id="${escapeHtml(ev.id)}" class="fav-btn w-9 h-9 rounded-2xl flex items-center justify-center border transition-colors ${isFav ? 'bg-amber-100 border-amber-400 text-amber-500' : 'bg-sand-50 border-sand-200 text-stone-500 hover:text-amber-500 hover:bg-sand-100'}" title="${isFav ? 'Remover do Meu Roteiro' : 'Salvar no Meu Roteiro'}">${getStarIconSvg(isFav)}</button>
-          </div>
+          <button type="button" data-fav-id="${escapeHtml(ev.id)}" class="fav-btn w-9 h-9 rounded-2xl flex items-center justify-center border shrink-0 ${isFav ? 'bg-amber-100 border-amber-400 text-amber-500' : 'bg-sand-50 border-sand-200 text-stone-500'}">${getStarIconSvg(isFav)}</button>
         </div>
       `;
     }
@@ -2114,9 +2166,9 @@
       if (!btn) return;
       btn.setAttribute('aria-pressed', state.onlyWorkshop ? 'true' : 'false');
       if (state.onlyWorkshop) {
-        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-500 text-white border border-terracotta-600 shadow-xs ml-auto transition-all';
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-terracotta-500 text-white border border-terracotta-600 shadow-xs sm:ml-auto transition-all';
       } else {
-        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200 ml-auto transition-all';
+        btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200 sm:ml-auto transition-all';
       }
     }
 
@@ -2158,6 +2210,16 @@
         extraBadge.classList.remove('hidden');
       } else {
         extraBadge.classList.add('hidden');
+      }
+
+      const hasAnyFilter =
+        Boolean(state.searchQuery.trim()) ||
+        state.activeCategory !== 'all' ||
+        state.onlyFavorites ||
+        extraCount > 0;
+      const clearAdvBtn = document.getElementById('clear-advanced-filters-btn');
+      if (clearAdvBtn) {
+        clearAdvBtn.classList.toggle('hidden', !hasAnyFilter);
       }
 
       document.getElementById('favorites-banner').classList.toggle('hidden', !state.onlyFavorites);
@@ -2252,19 +2314,31 @@
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
-
-    function closeAllModals() {
-      document.querySelectorAll('.app-modal').forEach(m => {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      });
+    function slugifyFileName(str) {
+      return normalizeText(str || '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 64) || 'evento';
     }
 
-    function unlockAdminMode() {
-      const btn = document.getElementById('open-admin-modal');
-      if (btn) btn.classList.remove('hidden');
-      document.getElementById('whatsapp-raw-input').value = generateFullWhatsAppList(state.events);
-      openModal('admin-modal');
+    function generateEventFlyerPath(ev) {
+      if (ev && ev.image) return ev.image;
+      const baseSlug = slugifyFileName(ev?.title || 'evento');
+      let datePrefix = '';
+      if (ev && ev.isoStart && ev.isoStart.length >= 8) {
+        const y = ev.isoStart.slice(0, 4);
+        const m = ev.isoStart.slice(4, 6);
+        const d = ev.isoStart.slice(6, 8);
+        datePrefix = `${y}-${m}-${d}-`;
+      } else {
+        const yearMatch = (ev?.month || '').match(/20\d{2}/);
+        const year = yearMatch ? yearMatch[0] : '2026';
+        const dateMatch = (ev?.dateText || '').match(/(\d{1,2})\/(\d{1,2})/);
+        if (dateMatch) {
+          datePrefix = `${year}-${dateMatch[2].padStart(2, '0')}-${dateMatch[1].padStart(2, '0')}-`;
+        }
+      }
+      return `flyers/${datePrefix}${baseSlug}.jpg`;
     }
 
     function inferIsoDatesFromText(dateText, monthName) {
@@ -2315,11 +2389,13 @@
             current.id = existing.id;
             if (!current.isoStart) current.isoStart = existing.isoStart;
             if (!current.isoEnd) current.isoEnd = existing.isoEnd;
+            current.image = existing.image || generateEventFlyerPath(current);
           } else {
             current.id = `ev-custom-${Date.now()}-${events.length}`;
             const inferred = inferIsoDatesFromText(current.dateText, current.month);
             current.isoStart = inferred.isoStart;
             current.isoEnd = inferred.isoEnd;
+            current.image = generateEventFlyerPath(current);
           }
           events.push(current);
         }
@@ -2412,7 +2488,10 @@
       const cloneLastUpdated = clone.querySelector('#last-updated-badge');
       if (cloneLastUpdated) {
         cloneLastUpdated.textContent = `Lista de eventos atualizada em ${state.lastUpdated}`;
-        cloneLastUpdated.setAttribute('title', 'Última atualização da agenda');
+      }
+      const cloneLastUpdatedBtn = clone.querySelector('#last-updated-btn');
+      if (cloneLastUpdatedBtn) {
+        cloneLastUpdatedBtn.setAttribute('title', 'Ver data da última atualização');
       }
       const cloneFooterVersion = clone.querySelector('#footer-app-version');
       if (cloneFooterVersion) {
@@ -2697,7 +2776,7 @@
       document.getElementById('banner-download-ics-btn')?.addEventListener('click', downloadFavsIcsFn);
       document.getElementById('reminder-download-ics-btn')?.addEventListener('click', downloadFavsIcsFn);
 
-      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      const resetAllFilters = () => {
         state.searchQuery = '';
         state.activeCategory = 'all';
         state.activeMonth = 'all';
@@ -2711,6 +2790,11 @@
         hideSearchSuggestions();
         syncFilterPillsVisualState();
         renderApp();
+      };
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('clear-advanced-filters-btn')?.addEventListener('click', () => {
+        resetAllFilters();
+        showToast('Filtros limpos!', '✨');
       });
 
       document.getElementById('events-container').addEventListener('click', (e) => {
@@ -2826,25 +2910,94 @@
       const lastUpdatedBtn = document.getElementById('last-updated-btn');
       const lastUpdatedBadge = document.getElementById('last-updated-badge');
       if (lastUpdatedBtn && lastUpdatedBadge) {
-        const setUpdatedExpanded = (expanded) => {
-          lastUpdatedBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-          lastUpdatedBadge.classList.toggle('max-w-[300px]', expanded);
-          lastUpdatedBadge.classList.toggle('opacity-100', expanded);
-          lastUpdatedBadge.classList.toggle('ml-1.5', expanded);
-          lastUpdatedBadge.classList.toggle('max-w-0', !expanded);
-          lastUpdatedBadge.classList.toggle('opacity-0', !expanded);
+        let lastUpdatedExpanded = false;
+        let hoverExpanded = false;
+
+        const positionUpdatedBadge = () => {
+          const rect = lastUpdatedBtn.getBoundingClientRect();
+          const viewportPad = 16;
+          const gap = 8;
+
+          lastUpdatedBadge.style.left = '0px';
+          lastUpdatedBadge.style.top = '0px';
+          const badgeRect = lastUpdatedBadge.getBoundingClientRect();
+
+          const isMobile = window.innerWidth < 640;
+          let left = isMobile
+            ? (window.innerWidth - badgeRect.width) / 2
+            : rect.left;
+
+          const maxLeft = window.innerWidth - badgeRect.width - viewportPad;
+          left = Math.max(viewportPad, Math.min(left, maxLeft));
+
+          let top = rect.bottom + gap;
+          const maxTop = window.innerHeight - badgeRect.height - viewportPad;
+          if (top > maxTop) {
+            top = Math.max(viewportPad, rect.top - badgeRect.height - gap);
+          }
+
+          lastUpdatedBadge.style.left = `${Math.round(left)}px`;
+          lastUpdatedBadge.style.top = `${Math.round(top)}px`;
         };
 
-        lastUpdatedBtn.addEventListener('click', () => {
-          const isExpanded = lastUpdatedBtn.getAttribute('aria-expanded') === 'true';
+        const syncUpdatedBadge = () => {
+          const shouldShow = lastUpdatedExpanded || hoverExpanded;
+          lastUpdatedBtn.setAttribute('aria-expanded', shouldShow ? 'true' : 'false');
+          lastUpdatedBadge.classList.toggle('hidden', !shouldShow);
+          lastUpdatedBadge.classList.toggle('pointer-events-none', !shouldShow);
+          lastUpdatedBadge.classList.toggle('pointer-events-auto', shouldShow);
+          if (shouldShow) {
+            positionUpdatedBadge();
+          }
+        };
+
+        lastUpdatedBtn.addEventListener('mouseenter', () => {
+          hoverExpanded = true;
+          syncUpdatedBadge();
+        });
+
+        lastUpdatedBtn.addEventListener('mouseleave', () => {
+          hoverExpanded = false;
+          syncUpdatedBadge();
+        });
+
+        lastUpdatedBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           clearTimeout(lastUpdatedCollapseTimer);
-          if (isExpanded) {
-            setUpdatedExpanded(false);
+          if (lastUpdatedExpanded) {
+            lastUpdatedExpanded = false;
+            hoverExpanded = false;
+            syncUpdatedBadge();
           } else {
-            setUpdatedExpanded(true);
+            lastUpdatedExpanded = true;
+            syncUpdatedBadge();
             lastUpdatedCollapseTimer = setTimeout(() => {
-              setUpdatedExpanded(false);
+              lastUpdatedExpanded = false;
+              hoverExpanded = false;
+              syncUpdatedBadge();
             }, 5000);
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (lastUpdatedExpanded || hoverExpanded) positionUpdatedBadge();
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          if (lastUpdatedExpanded || hoverExpanded) {
+            clearTimeout(lastUpdatedCollapseTimer);
+            lastUpdatedExpanded = false;
+            hoverExpanded = false;
+            syncUpdatedBadge();
+          }
+        }, { passive: true });
+
+        document.addEventListener('click', (e) => {
+          if (lastUpdatedExpanded && !lastUpdatedBtn.contains(e.target) && !lastUpdatedBadge.contains(e.target)) {
+            clearTimeout(lastUpdatedCollapseTimer);
+            lastUpdatedExpanded = false;
+            hoverExpanded = false;
+            syncUpdatedBadge();
           }
         });
       }
