@@ -67,6 +67,8 @@
       border-color: #E06C53 !important;
     }
   </style>
+  <script data-goatcounter="https://feresjorge.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="bg-sand-50 text-stone-800 antialiased min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
 
@@ -124,7 +126,6 @@
               <p>Compartilhando Pé de Serra desde 2017</p>
               <div class="relative flex flex-wrap items-center gap-1.5">
                 <p>Curadoria voluntária por <span class="text-ochre-400 font-semibold">Jorge Feres</span></p>
-                <button id="last-updated-btn" type="button" aria-expanded="false" aria-label="Ver data da última atualização"
                 <button id="last-updated-btn" type="button" aria-expanded="false" aria-describedby="last-updated-badge" aria-label="Ver data da última atualização"
                   class="group relative inline-flex items-center bg-white/10 hover:bg-white/15 border border-white/15 p-1 rounded-lg text-[11px] text-sand-200/90 transition-all duration-200 active:scale-95 shrink-0">
                   <svg class="w-3 h-3 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1824,15 +1825,11 @@
         return s && s.getTime() <= weekEnd;
       }).length;
 
-      if (todayCount > 0) {
-        txt.innerHTML = `<strong class="text-terracotta-500 font-bold">${todayCount}</strong> ${todayCount === 1 ? 'forró hoje' : 'forrós hoje'} <span class="text-white/40 text-xs leading-none mx-1">•</span> <strong class="text-ochre-400 font-bold">${weekCount}</strong> nos próximos 7 dias`;
-        bar.classList.remove('hidden');
-      } else if (weekCount > 0) {
-        txt.innerHTML = `<strong class="text-ochre-400 font-bold">${weekCount}</strong> ${weekCount === 1 ? 'forró confirmado' : 'forrós confirmados'} nos próximos 7 dias`;
-        bar.classList.remove('hidden');
-      } else {
-        bar.classList.add('hidden');
-      }
+      const todayLabel = todayCount > 0 ? todayCount : 'nenhum';
+      const weekLabel = weekCount > 0 ? weekCount : 'nenhum';
+
+      txt.innerHTML = `<strong class="text-terracotta-500 font-bold">${todayLabel}</strong> ${todayCount === 1 ? 'forró hoje' : todayCount === 0 ? 'forró hoje' : 'forrós hoje'} <span class="text-white/40 text-xs leading-none mx-1">•</span> <strong class="text-ochre-400 font-bold">${weekLabel}</strong> nos próximos 7 dias`;
+      bar.classList.remove('hidden');
     }
 
     function renderMonthFilters() {
@@ -2337,6 +2334,23 @@
       m.classList.add('hidden');
       m.classList.remove('flex');
     }
+
+    function closeAllModals() {
+      document.querySelectorAll('.app-modal').forEach(modal => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    }
+
+    function unlockAdminMode() {
+      const btn = document.getElementById('open-admin-modal');
+      if (btn) btn.classList.remove('hidden');
+      const rawInput = document.getElementById('whatsapp-raw-input');
+      if (rawInput) rawInput.value = generateFullWhatsAppList(state.events);
+      openModal('admin-modal');
+      showToast('Modo Jorge ativado!', '⚙️');
+    }
+
     function slugifyFileName(str) {
       return normalizeText(str || '')
         .replace(/[^a-z0-9]+/g, '-')
