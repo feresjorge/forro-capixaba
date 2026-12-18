@@ -81,7 +81,7 @@
   </div>
 
   <!-- Badge Portalizado de Última Atualização (fora do header para evitar salto no mobile) -->
-  <div id="last-updated-badge" role="tooltip" title="Última atualização da agenda"
+  <div id="last-updated-badge" role="tooltip"
     class="pointer-events-none hidden fixed z-50 w-fit max-w-[calc(100vw-2rem)] whitespace-nowrap bg-forest-900/95 text-sand-50 border border-white/20 shadow-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-center sm:text-left transition-opacity duration-150">
     Lista de eventos atualizada em 17/12/26 às 11:54
   </div>
@@ -1416,8 +1416,11 @@
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-msg');
       const toastIcon = document.getElementById('toast-icon');
+      const safeIcon = (typeof iconSvg === 'string' && iconSvg.trim().startsWith('<svg'))
+        ? iconSvg
+        : replaceEmojisWithSvg(iconSvg || '✓');
       toastMsg.textContent = msg;
-      toastIcon.innerHTML = iconSvg;
+      toastIcon.innerHTML = `<span class="inline-flex items-center justify-center w-4 h-4">${safeIcon}</span>`;
       toast.classList.remove('translate-y-24', 'opacity-0');
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
@@ -1425,7 +1428,7 @@
       }, 2800);
     }
 
-    async function copyTextToClipboard(text, successMsg, icon = '✅') {
+    async function copyTextToClipboard(text, successMsg, icon = SVG_ICONS.link) {
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
@@ -1456,7 +1459,7 @@
         console.warn('Fallback execCommand falhou:', err2);
       }
 
-      showToast('Não foi possível copiar automaticamente neste navegador.', '⚠️');
+      showToast('Não foi possível copiar automaticamente neste navegador.', SVG_ICONS.warning);
       return false;
     }
 
@@ -2525,10 +2528,6 @@
       const cloneLastUpdated = clone.querySelector('#last-updated-badge');
       if (cloneLastUpdated) {
         cloneLastUpdated.textContent = `Lista de eventos atualizada em ${state.lastUpdated}`;
-      }
-      const cloneLastUpdatedBtn = clone.querySelector('#last-updated-btn');
-      if (cloneLastUpdatedBtn) {
-        cloneLastUpdatedBtn.setAttribute('title', 'Ver data da última atualização');
       }
       const cloneFooterVersion = clone.querySelector('#footer-app-version');
       if (cloneFooterVersion) {
