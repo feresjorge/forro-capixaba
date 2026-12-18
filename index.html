@@ -565,6 +565,18 @@
     </div>
   </div>
 
+  <!-- Modal: Visualizar Flyer Completo -->
+  <div id="flyer-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4">
+    <div class="relative max-w-2xl w-full flex items-center justify-center">
+      <button data-close-modal="flyer-modal" type="button" aria-label="Fechar flyer" title="Fechar"
+        class="fixed sm:absolute top-4 right-4 sm:-top-3 sm:-right-3 z-10 w-10 h-10 rounded-full bg-white text-forest-900 hover:bg-sand-100 shadow-xl flex items-center justify-center font-bold text-lg transition-transform active:scale-95">
+        ✕
+      </button>
+      <img id="flyer-modal-img" src="" alt="Flyer completo do evento"
+        class="max-h-[88vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain bg-stone-900">
+    </div>
+  </div>
+
   <!-- Modal: Atualizar Lista Local (Modo Jorge) -->
   <div id="admin-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
@@ -1973,14 +1985,21 @@
       const isFree = isFreeEvent(ev);
       const reportUrl = buildReportWhatsAppUrl(ev);
       const flyerHtml = ev.image
-        ? `<div class="w-full h-56 sm:h-64 overflow-hidden bg-sand-100 relative flex items-center justify-center">
-            <img src="${escapeHtml(ev.image)}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-              class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40 pointer-events-none select-none">
+        ? `<div data-flyer-src="${escapeHtml(ev.image)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="Clique para ver o flyer completo"
+            class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden bg-sand-100 relative cursor-pointer group">
             <img src="${escapeHtml(ev.image)}" alt="Flyer ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="relative z-10 max-w-full max-h-full w-auto h-full object-contain drop-shadow-sm"
-              onerror="this.parentElement.remove()">
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white via-white/40 to-transparent z-20"></div>
+              class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              onload="this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden')"
+              onerror="this.closest('article')?.querySelector('.flyer-footer-btn')?.remove(); this.parentElement.remove()">
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/35 to-transparent"></div>
           </div>`
+        : '';
+      const flyerFooterBtnHtml = ev.image
+        ? `<button type="button" data-flyer-src="${escapeHtml(ev.image)}" data-flyer-title="${escapeHtml(ev.title)}"
+            class="open-flyer-trigger flyer-footer-btn hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-sand-100 text-forest-900 border border-sand-200 text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Ver flyer</span>
+          </button>`
         : '';
 
       const bandsHtml = (ev.bands && ev.bands.length)
@@ -2055,6 +2074,7 @@
           <div class="px-4 sm:px-5 py-3 bg-sand-50/70 border-t border-sand-100 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               ${linkButtonsHtml}
+              ${flyerFooterBtnHtml}
               <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-sand-100 text-forest-900 border border-sand-200 text-xs font-semibold transition-colors">
                 ${SVG_ICONS.calendar}<span>Adicionar à agenda</span>
               </a>
@@ -2801,6 +2821,18 @@
       });
 
       document.getElementById('events-container').addEventListener('click', (e) => {
+        const flyerTrigger = e.target.closest('.open-flyer-trigger');
+        if (flyerTrigger) {
+          const src = flyerTrigger.getAttribute('data-flyer-src');
+          const title = flyerTrigger.getAttribute('data-flyer-title') || 'Evento';
+          const imgEl = document.getElementById('flyer-modal-img');
+          if (src && imgEl) {
+            imgEl.src = src;
+            imgEl.alt = `Flyer completo: ${title}`;
+            openModal('flyer-modal');
+          }
+          return;
+        }
         const favBtn = e.target.closest('.fav-btn');
         if (favBtn) {
           const id = favBtn.dataset.favId;
