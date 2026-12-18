@@ -86,7 +86,7 @@
   <!-- Badge Portalizado de Última Atualização (fora do header para evitar salto no mobile) -->
   <div id="last-updated-badge" role="tooltip"
     class="pointer-events-none hidden fixed z-50 w-fit max-w-[calc(100vw-2rem)] whitespace-nowrap bg-forest-900/95 text-sand-50 border border-white/20 shadow-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-center sm:text-left transition-opacity duration-150">
-    Lista de eventos atualizada em 17/12/26 às 11:54
+    Lista de eventos atualizada em 18/12/26 às 14:05
   </div>
 
   <!-- Botão Flutuante: Voltar ao Topo -->
@@ -1283,7 +1283,7 @@
         return JSON.parse(el.textContent);
       } catch (e) {
         console.error('Erro ao ler dados embutidos:', e);
-        return { dataVersion: 'fallback', defaultLastUpdated: '17/12/26 às 11:54', events: [] };
+        return { dataVersion: 'fallback', defaultLastUpdated: '18/12/26 às 14:05', events: [] };
       }
     }
 
@@ -1343,9 +1343,11 @@
         imgEl.classList.add('object-contain', 'object-center', 'p-4', 'pb-8', 'bg-white');
         const container = imgEl.closest('.open-flyer-trigger');
         if (container) {
-          container.classList.remove('bg-sand-100');
-          container.classList.add('bg-white');
-          container.setAttribute('data-flyer-src', fallback);
+          container.classList.remove('bg-sand-100', 'open-flyer-trigger', 'cursor-pointer', 'group');
+          container.classList.add('bg-white', 'select-none');
+          container.removeAttribute('role');
+          container.removeAttribute('tabindex');
+          container.removeAttribute('data-flyer-src');
           container.title = 'Logo do evento (flyer em breve)';
         }
         const btn = imgEl.closest('article')?.querySelector('.flyer-footer-btn');
@@ -2001,7 +2003,8 @@
         ev.links.forEach(l => lines.push(`🔗 ${l}`));
       }
       if (includeAnchor && ev.id) {
-        lines.push(`📍 Ver no site: ${buildEventAnchorUrl(ev.id)}`);
+        const cleanAnchorUrl = buildEventAnchorUrl(ev.id).replace(/^https?:\/\//i, '');
+        lines.push(`👉 ${cleanAnchorUrl}`);
       }
       return lines.join('\n');
     }
@@ -2093,10 +2096,10 @@
       const primaryImg = ev.image || fallbackLogo;
       const isUsingLogoOnly = !ev.image && Boolean(fallbackLogo);
       const flyerHtml = primaryImg
-        ? `<div data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="${isUsingLogoOnly ? 'Logo do evento (flyer em breve)' : 'Clique para ver o flyer completo'}"
-            class="open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden ${isUsingLogoOnly ? 'bg-white' : 'bg-sand-100'} relative cursor-pointer group">
+        ? `<div ${isUsingLogoOnly ? 'title="Logo do evento (flyer em breve)"' : `data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}" role="button" tabindex="0" title="Clique para ver o flyer completo"`}
+            class="${isUsingLogoOnly ? 'w-full h-48 sm:h-56 overflow-hidden bg-white relative select-none' : 'open-flyer-trigger w-full h-48 sm:h-56 overflow-hidden bg-sand-100 relative cursor-pointer group'}">
             <img src="${escapeHtml(primaryImg)}" data-fallback-src="${escapeHtml(isUsingLogoOnly ? '' : fallbackLogo)}" alt="${isUsingLogoOnly ? 'Logo' : 'Flyer'} ${escapeHtml(ev.title)}" loading="lazy" decoding="async"
-              class="w-full h-full ${isUsingLogoOnly ? 'object-contain object-center p-4 pb-8 bg-white' : 'object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]'}"
+              class="w-full h-full ${isUsingLogoOnly ? 'object-contain object-center p-4 pb-8 bg-white pointer-events-none' : 'object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]'}"
               onload="if(this.getAttribute('data-fallback-tried')!=='1' && !${isUsingLogoOnly}){this.closest('article')?.querySelector('.flyer-footer-btn')?.classList.remove('hidden');}"
               onerror="handleFlyerError(this)">
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/35 to-transparent"></div>
@@ -2780,6 +2783,48 @@
           e.preventDefault();
           unlockAdminMode();
         }
+
+        // Page Down / Page Up: posiciona suavemente no início da próxima/anterior linha de eventos
+        if ((e.key === 'PageDown' || e.key === 'PageUp') && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          const tag = (document.activeElement?.tagName || '').toLowerCase();
+          const hasOpenModal = Boolean(document.querySelector('.app-modal.flex'));
+          if (tag === 'input' || tag === 'textarea' || tag === 'select' || hasOpenModal) return;
+
+          const cards = [...document.querySelectorAll('#events-container [id^="card-"]')];
+          if (!cards.length) return;
+
+          const stickyBar = document.querySelector('.sticky.top-0');
+          const offsetTop = (stickyBar ? stickyBar.getBoundingClientRect().height : 0) + 16;
+
+          // Agrupa cards pela linha visual (funciona tanto com 2 colunas no desktop quanto 1 no mobile)
+          const rowTops = [];
+          cards.forEach(el => {
+            const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+            if (!rowTops.length || Math.abs(top - rowTops[rowTops.length - 1]) > 24) {
+              rowTops.push(top);
+            }
+          });
+          rowTops.sort((a, b) => a - b);
+
+          const currentAnchor = window.scrollY + offsetTop;
+          const tolerance = 18;
+          let targetTop = null;
+
+          if (e.key === 'PageDown') {
+            targetTop = rowTops.find(t => t > currentAnchor + tolerance) ?? null;
+          } else {
+            const prevRows = rowTops.filter(t => t < currentAnchor - tolerance);
+            targetTop = prevRows.length ? prevRows[prevRows.length - 1] : 0;
+          }
+
+          if (targetTop !== null) {
+            e.preventDefault();
+            window.scrollTo({
+              top: Math.max(0, targetTop === 0 ? 0 : targetTop - offsetTop),
+              behavior: 'smooth'
+            });
+          }
+        }
       });
 
       document.getElementById('footer-brand-title').addEventListener('click', () => {
@@ -2826,7 +2871,7 @@
         if (!activeShareEventId) return;
         const ev = state.events.find(x => x.id === activeShareEventId) || state.favoriteSnapshots[activeShareEventId];
         if (!ev) return;
-        await copyTextToClipboard(formatEventToWhatsAppBlock(ev, true), 'Texto para WhatsApp copiado!', '📲');
+        await copyTextToClipboard(formatEventToWhatsAppBlock(ev, true), 'Texto para WhatsApp copiado!', SVG_ICONS.chat);
         closeModal('share-modal');
       });
 
