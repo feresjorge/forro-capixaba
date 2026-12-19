@@ -1,8 +1,14 @@
 <!DOCTYPE html>
+<!--
+  Forró Capixaba — Agenda Oficial do Pé de Serra no ES
+  Curadoria e desenvolvimento: Jorge Feres (https://forrocapixaba.com.br)
+  Todos os direitos reservados. Reprodução ou republicação sem autorização é proibida.
+-->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://forrocapixaba.com.br/">
   <meta name="theme-color" content="#12263A">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +18,8 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Forró Capixaba — Agenda Oficial do Pé de Serra no ES">
   <meta property="og:description" content="Confira os próximos bailes, aulões, casas e festivais de forró pé de serra no Espírito Santo e pelo Brasil.">
-  <meta property="og:image" content="./og-logo.png">
+  <meta property="og:url" content="https://forrocapixaba.com.br/">
+  <meta property="og:image" content="https://forrocapixaba.com.br/og-logo.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
@@ -126,7 +133,7 @@
               Forró Capixaba
             </h1>
             <div class="text-sand-200 text-xs sm:text-sm mt-1.5 space-y-0.5 leading-snug">
-              <p>Compartilhando Pé de Serra desde 2017</p>
+              <p>Sua lista de Forró Pé de Serra desde 2017</p>
               <div class="relative flex flex-wrap items-center gap-1.5">
                 <p>Curadoria voluntária por <span class="text-ochre-400 font-semibold">Jorge Feres</span></p>
                 <button id="last-updated-btn" type="button" aria-expanded="false" aria-describedby="last-updated-badge" aria-label="Ver data da última atualização"
@@ -331,19 +338,19 @@
           <p class="text-xs text-stone-700 mt-0.5">Exibindo apenas os eventos que você marcou com estrela neste aparelho.</p>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-        <button type="button" id="exit-favorites-btn" class="px-3.5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">
-          Ver todos os eventos
-        </button>
-        <button type="button" id="banner-download-ics-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-forest-900 border border-amber-400 font-bold text-xs transition-colors">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>Salvar (.ics)</span>
-        </button>
-        <button type="button" id="share-favorites-btn" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-forest-900 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors">
+      <div class="flex flex-wrap sm:grid sm:grid-cols-2 items-center gap-2 w-full sm:w-auto shrink-0">
+        <button type="button" id="share-favorites-btn" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-forest-900 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span>Compartilhar Roteiro</span>
         </button>
-        <button type="button" id="clear-favorites-btn" class="px-3 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-stone-600 border border-sand-300 text-xs font-semibold transition-colors">
+        <button type="button" id="banner-download-ics-btn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-forest-900 border border-amber-400 font-bold text-xs transition-colors whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Salvar (.ics)</span>
+        </button>
+        <button type="button" id="exit-favorites-btn" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors whitespace-nowrap">
+          Ver todos os eventos
+        </button>
+        <button type="button" id="clear-favorites-btn" class="inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white hover:bg-sand-100 text-stone-600 border border-sand-300 text-xs font-semibold transition-colors whitespace-nowrap">
           Limpar
         </button>
       </div>
@@ -428,8 +435,11 @@
           <a href="https://instagram.com/feresjorge" target="_blank" rel="noopener noreferrer" class="text-ochre-400 hover:underline">@feresjorge</a> •
           <a href="https://wa.me/5527995777297" target="_blank" rel="noopener noreferrer" class="text-ochre-400 hover:underline">WhatsApp</a>
         </p>
+        <p class="text-[11px] text-sand-300/60">
+          © 2026 <a href="https://forrocapixaba.com.br/" class="text-ochre-400/90 hover:underline">forrocapixaba.com.br</a> — Todos os direitos reservados.
+        </p>
         <p class="text-[11px] text-sand-300/50 pt-0.5 font-mono">
-          Versão: <span id="footer-app-version">v12.21</span>
+          Versão: <span id="footer-app-version">v1.0.0</span>
         </p>
       </div>
       <div class="flex items-center gap-3">
@@ -574,7 +584,7 @@
             <svg class="w-5 h-5 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>Atualizar Lista Local (Modo Jorge)</span>
           </h2>
-          <p class="text-xs text-sand-200 mt-0.5">Cole o texto formatado do WhatsApp abaixo para atualizar a página instantaneamente. <span class="text-ochre-400 font-mono ml-1" id="admin-app-version">v12.21</span></p>
+          <p class="text-xs text-sand-200 mt-0.5">Cole o texto formatado do WhatsApp abaixo para atualizar a página instantaneamente. <span class="text-ochre-400 font-mono ml-1" id="admin-app-version">v1.0.0</span></p>
         </div>
         <button data-close-modal="admin-modal" type="button" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors">✕</button>
       </div>
@@ -631,8 +641,9 @@
   <!-- BLOCO DE DADOS ISOLADO (JSON) -->
   <script id="app-config-data" type="application/json">
 {
-  "dataVersion": "2026-12-18T14:05:00-v12.21",
-  "defaultLastUpdated": "18/12/26 às 14:05",
+  "curator": "Jorge Feres — forrocapixaba.com.br",
+  "dataVersion": "2026-12-18T22:15:00-v1.0.0",
+  "defaultLastUpdated": "18/12/26 às 22:15",
   "events": [
     {
       "id": "ev-1",
@@ -1283,7 +1294,7 @@
         return JSON.parse(el.textContent);
       } catch (e) {
         console.error('Erro ao ler dados embutidos:', e);
-        return { dataVersion: 'fallback', defaultLastUpdated: '18/12/26 às 14:05', events: [] };
+        return { dataVersion: 'fallback-v1.0.0', defaultLastUpdated: '18/12/26 às 22:15', events: [] };
       }
     }
 
@@ -1800,30 +1811,12 @@
         badge.textContent = `Lista de eventos atualizada em ${state.lastUpdated}`;
       }
 
-      const versionMatch = String(DATA_VERSION || '').match(/v\d+(?:\.\d+)*/i);
-      const shortVersion = versionMatch ? versionMatch[0] : DATA_VERSION;
+      const versionMatch = String(DATA_VERSION || '').match(/v\d+\.\d+\.\d+/i);
+      const shortVersion = versionMatch ? versionMatch[0] : 'v1.0.0';
       const footerVersion = document.getElementById('footer-app-version');
       const adminVersion = document.getElementById('admin-app-version');
       if (footerVersion) footerVersion.textContent = shortVersion;
       if (adminVersion) adminVersion.textContent = shortVersion;
-    }
-
-    function updatePastButtonUI() {
-      const pastBtn = document.getElementById('toggle-past-btn');
-      const pastLabel = document.getElementById('toggle-past-label');
-      if (!pastBtn) return;
-
-      const showingAll = !state.hidePast;
-      pastBtn.setAttribute('aria-pressed', showingAll ? 'true' : 'false');
-      if (pastLabel) {
-        pastLabel.textContent = showingAll ? 'Mostrando todos' : 'Ocultando passados';
-      }
-
-      if (showingAll) {
-        pastBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-ochre-400 border border-forest-900 text-xs font-bold shadow-xs transition-all';
-      } else {
-        pastBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-stone-600 border border-sand-200 text-xs font-medium transition-all';
-      }
     }
 
     function formatLinkHref(raw) {
@@ -2034,6 +2027,7 @@
 
       const footer = [
         '*`-----------------------------------`*',
+        '*`forrocapixaba.com.br`*',
         '*`Dúvidas? Sugestões? Contate-me!`*',
         '*`instagram.com/feresjorge`*',
         '*`wa.me/5527995777297`*',
@@ -2053,23 +2047,24 @@
       });
       if (weekEvents.length === 0) return 'Nenhum forró confirmado para os próximos 7 dias no momento.';
       const blocks = weekEvents.map(ev => formatEventToWhatsAppBlock(ev, false)).join('\n\n');
-      return `*🔥 Forrós desta semana no ES!*\n\`\`\`(Última atualização em ${state.lastUpdated})\`\`\`\n\n${blocks}\n\n🔗 Mais datas no grupo: chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi`;
+      return `*🔥 Forrós desta semana no ES!*\n\`\`\`(Última atualização em ${state.lastUpdated})\`\`\`\n\n${blocks}\n\n👉 forrocapixaba.com.br\n🔗 Mais datas no grupo: chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi`;
     }
 
     function downloadIcsForEvents(eventsList, filename = 'meu_roteiro_forro_capixaba.ics') {
-      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Forro Capixaba//Agenda//PT-BR'];
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Forro Capixaba//forrocapixaba.com.br//PT-BR'];
       eventsList.forEach(ev => {
         if (!ev.isoStart) return;
         lines.push('BEGIN:VEVENT');
-        lines.push(`UID:${ev.id}@forrocapixaba`);
+        lines.push(`UID:${ev.id}@forrocapixaba.com.br`);
         lines.push(`DTSTART:${ev.isoStart}`);
         lines.push(`DTEND:${ev.isoEnd || ev.isoStart}`);
         lines.push(`SUMMARY:${ev.title.replace(/,/g, '\\,')}`);
         lines.push(`LOCATION:${(ev.venue || '').replace(/,/g, '\\,')}`);
+        lines.push(`URL:https://forrocapixaba.com.br/#evento=${encodeURIComponent(ev.id)}`);
         lines.push('BEGIN:VALARM');
         lines.push('TRIGGER:-PT3H');
         lines.push('ACTION:DISPLAY');
-        lines.push(`DESCRIPTION:Hoje tem ${ev.title}!`);
+        lines.push(`DESCRIPTION:Hoje tem ${ev.title}! — forrocapixaba.com.br`);
         lines.push('END:VALARM');
         lines.push('END:VEVENT');
       });
@@ -2346,7 +2341,6 @@
       updateFavoritesButtonUI();
       updateAdvancedFiltersButtonUI();
       updateWorkshopButtonUI();
-      updatePastButtonUI();
 
       let extraCount = 0;
       if (state.activePrice !== 'all') extraCount++;
@@ -2697,9 +2691,14 @@
     function downloadUpdatedHtmlFile() {
       closeAllModals();
 
+      const versionMatch = String(DATA_VERSION || '').match(/v(\d+)\.(\d+)\.(\d+)/i);
+      const currentSemVer = versionMatch
+        ? `v${versionMatch[1]}.${versionMatch[2]}.${versionMatch[3]}`
+        : 'v1.0.0';
       const nowIso = new Date().toISOString().slice(0, 19);
-      const nextVersion = `${nowIso}-v12.21`;
+      const nextVersion = `${nowIso}-${currentSemVer}`;
       const updatedConfig = {
+        curator: 'Jorge Feres — forrocapixaba.com.br',
         dataVersion: nextVersion,
         defaultLastUpdated: state.lastUpdated,
         events: state.events
@@ -2722,11 +2721,11 @@
       }
       const cloneFooterVersion = clone.querySelector('#footer-app-version');
       if (cloneFooterVersion) {
-        cloneFooterVersion.textContent = 'v12.21';
+        cloneFooterVersion.textContent = currentSemVer;
       }
       const cloneAdminVersion = clone.querySelector('#admin-app-version');
       if (cloneAdminVersion) {
-        cloneAdminVersion.textContent = 'v12.21';
+        cloneAdminVersion.textContent = currentSemVer;
       }
 
       const dataScript = clone.querySelector('#app-config-data');
@@ -3005,15 +3004,6 @@
         renderApp();
       });
 
-      const pastBtn = document.getElementById('toggle-past-btn');
-      if (pastBtn) {
-        pastBtn.addEventListener('click', () => {
-          state.hidePast = !state.hidePast;
-          updatePastButtonUI();
-          renderApp();
-        });
-      }
-
       document.getElementById('toggle-favorites-btn').addEventListener('click', () => {
         state.onlyFavorites = !state.onlyFavorites;
         renderApp();
@@ -3027,17 +3017,22 @@
         state.favorites = [];
         state.favoriteSnapshots = {};
         saveFavorites();
-        closeModal('confirm-clear-modal');
         state.onlyFavorites = false;
+        closeModal('confirm-clear-modal');
         renderApp();
         showToast('Meu Roteiro limpo!', '🗑️');
       });
-      const shareFavsFn = () => {
+      const shareFavsFn = async () => {
         trackGoal('click-compartilhar-roteiro');
         const favObjs = getAllFavoriteEventObjects();
         if (!favObjs.length) return showToast('Nenhum evento salvo no roteiro.', '⚠️');
-        const text = `⭐ *Meu Roteiro no Forró Capixaba*\n\n${favObjs.map(ev => formatEventToWhatsAppBlock(ev, true)).join('\n\n')}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        const blocks = favObjs.map(ev => formatEventToWhatsAppBlock(ev, true)).join('\n\n');
+        const text = `⭐ *Meu Roteiro no Forró Capixaba*\n\n${blocks}`.normalize('NFC');
+        await copyTextToClipboard(
+          text,
+          'Roteiro copiado! Agora é só colar no WhatsApp.',
+          SVG_ICONS.chat
+        );
       };
       const downloadFavsIcsFn = () => {
         trackGoal('click-exportar-ics');
@@ -3216,12 +3211,20 @@
           showToast('Nenhum evento encontrado no texto.', '⚠️');
           return;
         }
+        const missingDateCount = parsed.filter(ev => !ev.isoStart).length;
         state.events = parsed;
         saveState();
         syncFavoriteSnapshots();
         closeModal('admin-modal');
         renderApp();
-        showToast(`${parsed.length} eventos atualizados!`, '✨');
+        if (missingDateCount > 0) {
+          showToast(
+            `${parsed.length} eventos atualizados (${missingDateCount} sem DD/MM válido para encerramento automático).`,
+            SVG_ICONS.warning
+          );
+        } else {
+          showToast(`${parsed.length} eventos atualizados!`, '✨');
+        }
       });
 
       const scrollTopBtn = document.getElementById('scroll-to-top-btn');
