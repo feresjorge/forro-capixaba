@@ -264,14 +264,14 @@
       </div>
 
       <!-- Radar de Bailes (contagem de hoje e próximos 7 dias) -->
-      <div id="radar-pista-bar" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-3.5 py-2 text-xs text-sand-50 backdrop-blur-xs">
-        <div class="flex items-center gap-2 min-w-0">
+      <div id="radar-pista-bar" class="hidden mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-3.5 py-2 text-xs text-sand-50 backdrop-blur-xs">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
           <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse shrink-0" aria-hidden="true"></span>
           <span class="font-bold text-ochre-400 uppercase tracking-wider text-[10px] shrink-0" data-i18n="radar_label">Radar de Bailes</span>
-          <span class="text-white/35" aria-hidden="true">•</span>
-          <span id="radar-pista-text" class="truncate text-sand-100"></span>
+          <span class="text-white/35 hidden sm:inline" aria-hidden="true">•</span>
+          <span id="radar-pista-text" class="text-sand-100 basis-full sm:basis-auto"></span>
         </div>
-        <button id="radar-pista-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-[11px] transition-colors active:scale-95">
+        <button id="radar-pista-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-[11px] transition-colors active:scale-95 self-end sm:self-auto">
           <span data-i18n="radar_btn">Ver semana</span>
           <span aria-hidden="true">→</span>
         </button>
@@ -3289,7 +3289,7 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>
                   ${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ''}
-                  ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Viagem / Festival</span></span>` : ''}
+                  ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ''}
                   ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
                 </div>
                 <h3 class="font-display text-lg sm:text-xl font-bold text-forest-900 leading-snug pt-0.5">${escapeHtml(ev.title)}</h3>
@@ -3654,6 +3654,13 @@
       return `flyers/${datePrefix}${slug}.webp`;
     }
 
+    // Elementos focáveis e visíveis dentro de um modal, para a prisão de foco.
+    function getFocusableEls(container) {
+      const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(container.querySelectorAll(selector)).filter(el => el.offsetParent !== null || el === document.activeElement);
+    }
+    let modalLastFocusedEl = null;
+
     function openModal(modalId) {
       if (typeof hideLastUpdatedBadgeFn === 'function') {
         hideLastUpdatedBadgeFn();
@@ -3661,9 +3668,14 @@
       const modal = document.getElementById(modalId);
       if (!modal) return;
       modal.querySelectorAll('.wa-fallback-banner').forEach(el => el.remove());
+      modalLastFocusedEl = document.activeElement;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
+      const panel = modal.firstElementChild || modal;
+      if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+      const focusables = getFocusableEls(modal);
+      requestAnimationFrame(() => (focusables[0] || panel).focus({ preventScroll: true }));
     }
 
     function closeModal(modalId) {
@@ -3678,8 +3690,33 @@
       const anyOpen = document.querySelector('.app-modal.flex');
       if (!anyOpen) {
         document.body.classList.remove('overflow-hidden');
+        if (modalLastFocusedEl && document.body.contains(modalLastFocusedEl)) {
+          modalLastFocusedEl.focus({ preventScroll: true });
+        }
+        modalLastFocusedEl = null;
       }
     }
+
+    // Prende o Tab (e Shift+Tab) dentro do modal aberto no topo
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const openModals = document.querySelectorAll('.app-modal.flex');
+      if (!openModals.length) return;
+      const modal = openModals[openModals.length - 1];
+      const focusables = getFocusableEls(modal);
+      if (!focusables.length) { e.preventDefault(); return; }
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (!modal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
 
     function closeAllModals() {
       document.querySelectorAll('.app-modal').forEach(modal => {
@@ -4136,7 +4173,7 @@
     const PH_PREFIX = { en: 'e.g.:', es: 'Ej.:' };
     const TEXT_ORIG = new WeakMap();
 
-    const MAIN_TEXT_ROWS = [["Voltar ao topo", "Back to top", "Volver arriba"], ["Ver data da última atualização", "See last update date", "Ver fecha de la última actualización"], ["Menu principal", "Main menu", "Menú principal"], ["Agenda", "Schedule", null], ["Projetos", "Projects", "Proyectos"], ["Sobre", "About", "Acerca de"], ["Comunidade", "Community", "Comunidad"], ["Instalar App", "Install App", "Instalar app"], ["Abrir menu", "Open menu", "Abrir menú"], ["Limpar busca", "Clear search", "Limpiar búsqueda"], ["Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados"], ["Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario"], ["Lista", "List", null], ["Casas", "Venues", null], ["Preço:", "Price:", "Precio:"], ["Até R$30", "Up to R$30", "Hasta R$30"], ["Com Aulão", "With group class", "Con clase grupal"], ["Início:", "Start:", "Inicio:"], ["Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59"], ["Dia", "Day", "Día"], ["Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59"], ["Matinê", "Matinee", "Matiné"], ["Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h"], ["Noite", "Evening", "Noche"], ["Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda"], ["Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha"], ["Filtrando por:", "Filtering by:", null], ["Filtros ativos", "Active filters", "Filtros activos"], ["Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros"], ["Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos"], ["Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo."], ["Ver todos os eventos", "See all events", "Ver todos los eventos"], ["Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario"], ["Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario."], ["Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular"], ["Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp."], ["Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos"], ["Nenhum forró encontrado", "No forró found", "Ningún forró encontrado"], ["Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio."], ["Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES"], ["Curadoria voluntária de eventos e festivais de Forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de Forró"], ["Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?"], ["Entre em contato!", "Get in touch!", "¡Ponte en contacto!"], ["— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados."], ["Versão:", "Version:", "Versión:"], ["Acontecendo agora", "Happening now", "Ocurriendo ahora"], ["Hoje", "Today", "Hoy"], ["Amanhã", "Tomorrow", "Mañana"], ["Nesta semana", "This week", "Esta semana"], ["Encerrado", "Ended", "Finalizado"], ["Adicionar à agenda", "Add to calendar", "Añadir al calendario"], ["Data a confirmar", "Date TBC", "Fecha por confirmar"], ["Ver flyer", "View flyer", null], ["Viagem / Festival", "Trip / Festival", "Viaje / Festival"], ["Reportar atualização", "Report an update", "Reportar actualización"], ["Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo"], ["Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar"], ["Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)"], ["Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario"], ["Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario"], ["Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos"], ["Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador."], ["Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!"], ["Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto."], ["Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento."], ["Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!"], ["Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!"], ["Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario."], ["Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario."], ["Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario"], ["Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!"], ["Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!"], ["Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!"], ["Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!"], ["Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..."], ["Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..."]];
+    const MAIN_TEXT_ROWS = [["Voltar ao topo", "Back to top", "Volver arriba"], ["Ver data da última atualização", "See last update date", "Ver fecha de la última actualización"], ["Menu principal", "Main menu", "Menú principal"], ["Agenda", "Schedule", null], ["Projetos", "Projects", "Proyectos"], ["Sobre", "About", "Acerca de"], ["Comunidade", "Community", "Comunidad"], ["Instalar App", "Install App", "Instalar app"], ["Abrir menu", "Open menu", "Abrir menú"], ["Limpar busca", "Clear search", "Limpiar búsqueda"], ["Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados"], ["Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario"], ["Lista", "List", null], ["Casas", "Venues", null], ["Preço:", "Price:", "Precio:"], ["Até R$30", "Up to R$30", "Hasta R$30"], ["Com Aulão", "With group class", "Con clase grupal"], ["Início:", "Start:", "Inicio:"], ["Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59"], ["Dia", "Day", "Día"], ["Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59"], ["Matinê", "Matinee", "Matiné"], ["Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h"], ["Noite", "Evening", "Noche"], ["Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda"], ["Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha"], ["Filtrando por:", "Filtering by:", null], ["Filtros ativos", "Active filters", "Filtros activos"], ["Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros"], ["Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos"], ["Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo."], ["Ver todos os eventos", "See all events", "Ver todos los eventos"], ["Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario"], ["Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario."], ["Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular"], ["Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp."], ["Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos"], ["Nenhum forró encontrado", "No forró found", "Ningún forró encontrado"], ["Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio."], ["Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES"], ["Curadoria voluntária de eventos e festivais de Forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de Forró"], ["Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?"], ["Entre em contato!", "Get in touch!", "¡Ponte en contacto!"], ["— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados."], ["Versão:", "Version:", "Versión:"], ["Acontecendo agora", "Happening now", "Ocurriendo ahora"], ["Hoje", "Today", "Hoy"], ["Amanhã", "Tomorrow", "Mañana"], ["Nesta semana", "This week", "Esta semana"], ["Encerrado", "Ended", "Finalizado"], ["Adicionar à agenda", "Add to calendar", "Añadir al calendario"], ["Data a confirmar", "Date TBC", "Fecha por confirmar"], ["Ver flyer", "View flyer", null], ["Reportar atualização", "Report an update", "Reportar actualización"], ["Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo"], ["Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar"], ["Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)"], ["Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario"], ["Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario"], ["Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos"], ["Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador."], ["Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!"], ["Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto."], ["Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento."], ["Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!"], ["Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!"], ["Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario."], ["Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario."], ["Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario"], ["Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!"], ["Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!"], ["Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!"], ["Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!"], ["Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..."], ["Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..."]];
     MAIN_TEXT_ROWS.forEach(([pt, en, es]) => { TEXT_MAP.en[pt] = en; if (es) TEXT_MAP.es[pt] = es; });
 
     const RULE_WORDS = {
@@ -4289,6 +4326,10 @@
       if (!btn) return;
       applyLanguage(btn.dataset.langBtn);
       if (btn.blur && document.activeElement === btn) btn.blur();
+      if (btn.closest('#mobile-menu-panel')) {
+        document.getElementById('mobile-menu-panel')?.classList.add('hidden');
+        document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+      }
     });
 
     // Rola até a lista de eventos deixando-a por inteiro abaixo da barra de filtros fixa.
@@ -5177,6 +5218,16 @@
     }
 
     initPwaManifest();
+
+    // Service worker: cache do app para uso offline e suporte à instalação.
+    // Requer o arquivo sw.js na raiz do site (mesma pasta do index.html).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register(`sw.js?v=${encodeURIComponent(DATA_VERSION || 'v0')}`).catch(() => {
+          // Falha silenciosa: o site continua funcionando normalmente sem cache offline.
+        });
+      });
+    }
     loadState();
     initEvents();
     initMonthsScrollControls();
