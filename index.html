@@ -98,7 +98,7 @@
   <!-- Badge Portalizado de Última Atualização (fora do header para evitar salto no mobile) -->
   <div id="last-updated-badge" role="tooltip"
     class="pointer-events-none hidden fixed z-[45] w-fit max-w-[calc(100vw-2rem)] whitespace-nowrap bg-forest-900/95 text-sand-50 border border-white/20 shadow-xl rounded-xl px-3 py-1.5 text-[11px] font-medium text-center sm:text-left transition-opacity duration-150">
-    Lista de eventos atualizada em 18/12/26 às 22:15
+    Lista de eventos atualizada em 21/12/26 às 01:15
   </div>
 
   <!-- Botão Flutuante: Voltar ao Topo -->
@@ -134,7 +134,7 @@
           </div>
 
           <div class="min-w-0">
-            <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white leading-none whitespace-nowrap">
+            <h1 class="font-display text-[length:clamp(22px,calc((100vw_-_152px)/7.3),33px)] sm:text-4xl font-bold tracking-tight text-white leading-none whitespace-nowrap">
               Forró Capixaba
             </h1>
             <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sand-200/90 text-[11px] sm:text-xs mt-1.5 leading-snug">
@@ -273,7 +273,7 @@
         </div>
         <button id="radar-pista-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-ochre-400 hover:bg-ochre-500 text-forest-900 font-bold text-[11px] transition-colors active:scale-95 self-end sm:self-auto">
           <span data-i18n="radar_btn">Ver semana</span>
-          <span aria-hidden="true">→</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       </div>
     </div>
@@ -284,7 +284,11 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="relative flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-6" id="category-filters">
+          <button type="button" id="category-scroll-left" aria-label="Rolar filtros para a esquerda"
+            class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pr-6 md:px-7 md:cursor-grab md:active:cursor-grabbing select-none" id="category-filters">
             <button data-filter="all" class="filter-pill active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-terracotta-500 text-white border border-transparent shadow-sm"><span data-i18n="f_all">Todos</span></button>
             <button data-filter="weekend" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-ochre-400/25 text-forest-900 hover:bg-ochre-400/40 border border-ochre-500/40">
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
@@ -299,13 +303,19 @@
             <button data-filter="serra" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
               Serra
             </button>
+            <span id="country-pills" class="contents"></span>
             <button data-filter="festival" class="filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg>
               <span>Festival</span>
             </button>
           </div>
-          <!-- Fade suave na borda direita para indicar rolagem horizontal -->
-          <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
+          <!-- Fades suaves nas bordas para indicar rolagem horizontal (somem quando não há mais o que rolar) -->
+          <div id="category-fade-left" class="pointer-events-none absolute inset-y-0 left-0 md:left-6 w-8 bg-gradient-to-r from-sand-50 via-sand-50/80 to-transparent transition-opacity opacity-0" aria-hidden="true"></div>
+          <div id="category-fade-right" class="pointer-events-none absolute inset-y-0 right-0 md:right-6 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent transition-opacity" aria-hidden="true"></div>
+          <button type="button" id="category-scroll-right" aria-label="Rolar filtros para a direita"
+            class="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
@@ -325,6 +335,23 @@
 
       <!-- Painel Expansível de Filtros -->
       <div id="advanced-filters-panel" class="hidden pt-2 border-t border-sand-200/80 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider mr-1">Onde:</span>
+          <div class="inline-flex items-center bg-sand-200/70 p-1 rounded-xl border border-sand-300/60" role="group" aria-label="Abrangência dos eventos">
+            <button type="button" data-scope="national" aria-pressed="true" class="scope-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white text-forest-900 shadow-xs">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Nacionais</span>
+            </button>
+            <button type="button" data-scope="all" aria-pressed="false" class="scope-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600 hover:text-stone-900">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Todos</span>
+            </button>
+            <button type="button" data-scope="international" aria-pressed="false" class="scope-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600 hover:text-stone-900">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>Internacionais</span>
+            </button>
+          </div>
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="inline-flex items-center bg-sand-200/70 p-1 rounded-xl border border-sand-300/60" role="tablist">
             <button type="button" data-view="cards" class="view-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white text-forest-900 shadow-xs">
@@ -346,7 +373,7 @@
           <button type="button" data-price="all" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-forest-900 text-white">Todos</button>
           <button type="button" data-price="free" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Gratuito</button>
           <button type="button" data-price="upto30" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Até R$30</button>
-          <button type="button" data-price="festival" class="price-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200">Festival</button>
+          <button type="button" data-price="passport" class="price-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg><span>Passaporte</span></button>
           <button type="button" id="toggle-workshop-btn" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200 sm:ml-auto transition-all">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             <span>Com Aulão</span>
@@ -376,12 +403,12 @@
           <div class="relative flex-1 min-w-0">
             <button type="button" id="months-scroll-left" aria-label="Rolar meses para a esquerda"
               class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
-              ‹
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 px-0 md:px-6 cursor-grab active:cursor-grabbing select-none" id="month-filters"></div>
             <button type="button" id="months-scroll-right" aria-label="Rolar meses para a direita"
               class="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
-              ›
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div id="months-fade-left" class="pointer-events-none hidden md:block opacity-0 transition-opacity absolute inset-y-0 left-6 w-7 bg-gradient-to-r from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
             <div id="months-fade-right" class="pointer-events-none absolute inset-y-0 right-0 md:right-6 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
@@ -398,8 +425,9 @@
           <svg class="w-3.5 h-3.5 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           <span>Filtrando por: <strong id="active-artist-name" class="text-ochre-400"></strong></span>
         </div>
-        <button id="clear-artist-filter" type="button" class="shrink-0 bg-white/15 hover:bg-white/25 text-white px-2.5 py-0.5 rounded-lg font-semibold transition-colors">
-          Limpar
+        <button id="clear-artist-filter" type="button" class="shrink-0 inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-white px-2.5 py-0.5 rounded-lg font-semibold transition-colors">
+          <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Limpar</span>
         </button>
       </div>
 
@@ -508,6 +536,18 @@
 
     <div id="events-container" class="space-y-8"></div>
 
+    <!-- Aviso de eventos em outra abrangência (ex.: internacionais escondidos no modo Nacionais) -->
+    <div id="scope-hint" class="hidden mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white border border-sand-200 rounded-3xl p-4 sm:p-5 shadow-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-2xl bg-forest-900 text-ochre-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <p id="scope-hint-text" class="text-xs sm:text-sm text-stone-700"></p>
+      </div>
+      <button type="button" id="scope-hint-btn" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="scope-hint-btn-label">Ver internacionais</span>
+      </button>
+    </div>
+
     <!-- Estado Vazio -->
     <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-sand-200 shadow-xs">
       <div id="empty-state-icon" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sand-100 border border-sand-200 flex items-center justify-center text-forest-900">
@@ -515,8 +555,9 @@
       </div>
       <h3 id="empty-state-title" class="font-display text-xl font-bold text-stone-800">Nenhum forró encontrado</h3>
       <p id="empty-state-desc" class="text-stone-500 text-sm mt-1 max-w-md mx-auto">Tente limpar os filtros ou buscar por outro termo, banda ou bairro.</p>
-      <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition-colors">
-        Limpar todos os filtros
+      <button id="reset-filters-btn" type="button" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta-500 text-white text-sm font-semibold hover:bg-terracotta-600 transition-colors">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Limpar todos os filtros</span>
       </button>
     </div>
   </main>
@@ -550,14 +591,21 @@
   <!-- Modal: Compartilhar Evento -->
   <div id="share-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-sand-200 overflow-hidden">
-      <div class="px-5 py-4 bg-forest-900 text-white flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h2 id="share-modal-title" class="font-display text-base font-bold truncate">Compartilhar evento</h2>
-          <p id="share-modal-subtitle" class="text-[11px] text-sand-200 truncate"></p>
+      <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-6 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <div class="min-w-0">
+            <h2 id="share-modal-title" class="font-display text-lg sm:text-xl font-bold truncate">Compartilhar evento</h2>
+            <p id="share-modal-subtitle" class="text-xs text-sand-200 truncate"></p>
+          </div>
         </div>
-        <button data-close-modal="share-modal" type="button" aria-label="Fechar" class="p-1.5 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="share-modal" type="button" aria-label="Fechar" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <div class="p-5 space-y-2.5">
+      <div class="p-6 space-y-2.5">
+        <button id="share-copy-roteiro-link-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Copiar link do roteiro</span>
+        </button>
         <button id="share-copy-link-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           <span>Copiar link direto do card</span>
@@ -581,7 +629,7 @@
             <p class="text-xs text-sand-200 truncate">Escolas, treinos livres e grupos regulares no ES</p>
           </div>
         </div>
-        <button data-close-modal="projects-modal" type="button" aria-label="Fechar projetos" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="projects-modal" type="button" aria-label="Fechar projetos" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="px-5 py-3.5 bg-sand-50 border-b border-sand-200 space-y-2.5 shrink-0">
@@ -633,12 +681,12 @@
           <div class="relative">
             <button type="button" id="projects-city-scroll-left" aria-label="Rolar cidades para a esquerda"
               class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
-              ‹
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div id="projects-city-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 px-0 md:px-6 cursor-grab active:cursor-grabbing select-none"></div>
             <button type="button" id="projects-city-scroll-right" aria-label="Rolar cidades para a direita"
               class="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
-              ›
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div id="projects-city-fade-left" class="pointer-events-none hidden md:block opacity-0 transition-opacity absolute inset-y-0 left-6 w-7 bg-gradient-to-r from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
             <div id="projects-city-fade-right" class="pointer-events-none absolute inset-y-0 right-0 md:right-6 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent" aria-hidden="true"></div>
@@ -663,8 +711,9 @@
 
       <div class="px-6 py-3 bg-sand-50 border-t border-sand-200 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 shrink-0">
         <span id="projects-count-label">0 projetos</span>
-        <button type="button" id="open-project-suggest-modal" class="font-bold text-terracotta-600 hover:underline cursor-pointer">
-          + Sugerir ou atualizar projeto
+        <button type="button" id="open-project-suggest-modal" class="inline-flex items-center gap-1 font-bold text-terracotta-600 hover:underline cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Sugerir ou atualizar projeto</span>
         </button>
       </div>
     </div>
@@ -674,11 +723,14 @@
   <div id="project-suggest-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
       <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
-        <div class="min-w-0">
-          <h2 class="font-display text-lg sm:text-xl font-bold truncate">Sugerir ou Atualizar Projeto</h2>
-          <p class="text-xs text-sand-200 truncate">Preencha os campos para enviar formatado no WhatsApp</p>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-6 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <div class="min-w-0">
+            <h2 class="font-display text-lg sm:text-xl font-bold truncate">Sugerir ou Atualizar Projeto</h2>
+            <p class="text-xs text-sand-200 truncate">Preencha os campos para enviar formatado no WhatsApp</p>
+          </div>
         </div>
-        <button data-close-modal="project-suggest-modal" type="button" aria-label="Fechar formulário de projeto" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="project-suggest-modal" type="button" aria-label="Fechar formulário de projeto" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <form id="project-suggest-form" class="p-5 sm:p-6 overflow-y-auto space-y-3.5 flex-1 text-xs sm:text-sm">
@@ -750,7 +802,7 @@
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-forest-900">Prévia formatada para WhatsApp</span>
-            <button type="button" id="copy-project-preview-btn" class="text-[11px] font-bold text-terracotta-600 hover:underline">Copiar texto</button>
+            <button type="button" id="copy-project-preview-btn" class="inline-flex items-center gap-1 text-[11px] font-bold text-terracotta-600 hover:underline"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copiar texto</span></button>
           </div>
           <pre id="project-suggest-preview" class="text-[11px] font-mono text-stone-700 whitespace-pre-wrap break-words leading-relaxed"></pre>
         </div>
@@ -777,7 +829,7 @@
             <p class="text-xs text-sand-200 truncate">Desde 2017 conectando quem dança pé de serra no ES</p>
           </div>
         </div>
-        <button data-close-modal="about-modal" type="button" aria-label="Fechar modal sobre" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="about-modal" type="button" aria-label="Fechar modal sobre" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="p-6 overflow-y-auto space-y-4 text-sm text-stone-700 leading-relaxed flex-1">
@@ -832,7 +884,7 @@
         <!-- Instalação nativa (aparece só quando o navegador oferece o prompt) -->
         <div id="native-install-box" class="hidden bg-terracotta-500/10 border border-terracotta-500/30 rounded-2xl p-4 space-y-3">
           <p class="text-xs sm:text-sm text-stone-700">Seu navegador permite instalar o app com um toque.</p>
-          <button id="trigger-native-install" type="button" class="w-full px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">Instalar agora</button>
+          <button id="trigger-native-install" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Instalar agora</span></button>
         </div>
 
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2">
@@ -862,26 +914,26 @@
       </div>
 
       <div class="px-6 py-3.5 bg-sand-50 border-t border-sand-200 flex justify-end shrink-0">
-        <button data-close-modal="pwa-modal" type="button" class="px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">Entendi!</button>
+        <button data-close-modal="pwa-modal" type="button" class="px-5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">Entendi!</button>
       </div>
     </div>
   </div>
 
   <!-- Modal: Contato -->
   <div id="contact-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-sand-200 overflow-hidden">
-      <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
+      <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-5 h-5 text-terracotta-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg class="w-6 h-6 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <div class="min-w-0">
-            <h2 class="font-display text-lg font-bold truncate">Contato</h2>
+            <h2 class="font-display text-lg sm:text-xl font-bold truncate">Contato</h2>
             <p class="text-xs text-sand-200 truncate">Dúvidas, parcerias ou sugestões para a agenda</p>
           </div>
         </div>
-        <button data-close-modal="contact-modal" type="button" aria-label="Fechar contato" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="contact-modal" type="button" aria-label="Fechar contato" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
-      <div class="p-6 space-y-3 text-sm">
+      <div class="p-6 overflow-y-auto space-y-3 text-sm flex-1">
         <a href="https://instagram.com/forrocapixaba.es" target="_blank" rel="noopener noreferrer"
           class="flex items-center gap-3 p-3.5 rounded-2xl bg-sand-50 hover:bg-terracotta-500/10 border border-sand-200 hover:border-terracotta-500/40 transition-colors">
           <span class="w-10 h-10 rounded-xl bg-white border border-sand-200 flex items-center justify-center text-terracotta-600 shrink-0">
@@ -893,7 +945,7 @@
           </div>
         </a>
 
-        <a href="mailto:contato@forrocapixaba.com.br"
+        <a href="mailto:contato@forrocapixaba.com.br" target="_blank" rel="noopener noreferrer"
           class="flex items-center gap-3 p-3.5 rounded-2xl bg-sand-50 hover:bg-forest-900/5 border border-sand-200 hover:border-forest-800/40 transition-colors">
           <span class="w-10 h-10 rounded-xl bg-white border border-sand-200 flex items-center justify-center text-forest-900 shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -905,8 +957,8 @@
         </a>
       </div>
 
-      <div class="px-6 py-3.5 bg-sand-50 border-t border-sand-200 flex justify-end">
-        <button data-close-modal="contact-modal" type="button" class="px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">Fechar</button>
+      <div class="px-6 py-3.5 bg-sand-50 border-t border-sand-200 flex justify-end shrink-0">
+        <button data-close-modal="contact-modal" type="button" class="px-5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">Fechar</button>
       </div>
     </div>
   </div>
@@ -916,13 +968,13 @@
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
       <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-5 h-5 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <svg class="w-6 h-6 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
           <div class="min-w-0">
             <h2 class="font-display text-lg sm:text-xl font-bold truncate">Sugerir Evento</h2>
             <p class="text-xs text-sand-200 truncate">Preencha os dados para enviar formatado no WhatsApp</p>
           </div>
         </div>
-        <button data-close-modal="event-suggest-modal" type="button" aria-label="Fechar formulário de evento" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="event-suggest-modal" type="button" aria-label="Fechar formulário de evento" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <form id="event-suggest-form" class="p-5 sm:p-6 overflow-y-auto space-y-3.5 flex-1 text-xs sm:text-sm">
@@ -972,7 +1024,7 @@
         <div class="bg-sand-50 border border-sand-200 rounded-2xl p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-forest-900">Prévia formatada para WhatsApp</span>
-            <button type="button" id="copy-event-preview-btn" class="text-[11px] font-bold text-terracotta-600 hover:underline">Copiar texto</button>
+            <button type="button" id="copy-event-preview-btn" class="inline-flex items-center gap-1 text-[11px] font-bold text-terracotta-600 hover:underline"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copiar texto</span></button>
           </div>
           <pre id="event-suggest-preview" class="text-[11px] font-mono text-stone-700 whitespace-pre-wrap break-words leading-relaxed"></pre>
         </div>
@@ -999,8 +1051,8 @@
         Isso vai remover todos os eventos que você marcou com estrela neste aparelho. Deseja continuar?
       </p>
       <div class="flex items-center justify-end gap-2 pt-2">
-        <button data-close-modal="confirm-clear-modal" type="button" class="px-4 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-stone-700 text-xs font-bold transition-colors">Cancelar</button>
-        <button id="confirm-clear-favs-btn" type="button" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">Sim, limpar tudo</button>
+        <button data-close-modal="confirm-clear-modal" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-300 text-xs font-bold transition-colors">Cancelar</button>
+        <button id="confirm-clear-favs-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Sim, limpar tudo</span></button>
       </div>
     </div>
   </div>
@@ -1009,8 +1061,8 @@
   <div id="flyer-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4">
     <div class="relative max-w-2xl w-full flex items-center justify-center">
       <button data-close-modal="flyer-modal" type="button" aria-label="Fechar flyer" title="Fechar"
-        class="fixed sm:absolute top-4 right-4 sm:-top-3 sm:-right-3 z-10 w-10 h-10 rounded-full bg-white text-forest-900 hover:bg-sand-100 shadow-xl flex items-center justify-center font-bold text-lg transition-transform active:scale-95">
-        ✕
+        class="fixed sm:absolute top-4 right-4 sm:-top-3 sm:-right-3 z-10 w-10 h-10 rounded-full bg-white text-forest-900 hover:bg-sand-100 shadow-xl flex items-center justify-center transition-transform active:scale-95">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <img id="flyer-modal-img" src="" alt="Flyer completo do evento"
         class="max-h-[88vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain bg-stone-900">
@@ -1028,7 +1080,7 @@
           </h2>
           <p class="text-[11px] sm:text-xs text-sand-200 mt-0.5 leading-snug">Cole o texto formatado do WhatsApp abaixo para atualizar a página instantaneamente. <span class="text-ochre-400 font-mono ml-1" id="admin-app-version">v1.0.0</span></p>
         </div>
-        <button data-close-modal="admin-modal" type="button" aria-label="Fechar" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0">✕</button>
+        <button data-close-modal="admin-modal" type="button" aria-label="Fechar" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="p-4 sm:p-6 overflow-y-auto space-y-3.5 sm:space-y-4 flex-1">
@@ -1073,7 +1125,7 @@
           </button>
         </div>
         <div class="flex items-center gap-2 sm:ml-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-sand-200/80">
-          <button data-close-modal="admin-modal" type="button" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-white sm:bg-transparent hover:bg-sand-200/60 border sm:border-0 border-sand-300 text-stone-600 text-xs font-semibold transition-colors">Cancelar</button>
+          <button data-close-modal="admin-modal" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl bg-white hover:bg-sand-100 text-stone-700 border border-sand-300 text-xs font-bold transition-colors">Cancelar</button>
           <button id="parse-apply-btn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>Pré-visualizar na tela</span>
@@ -1087,183 +1139,80 @@
   <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-18T22:15:00-v1.0.0",
-  "defaultLastUpdated": "18/12/26 às 22:15",
+  "dataVersion": "2026-12-21T01:40:00-v1.0.0",
+  "defaultLastUpdated": "21/12/26 às 01:15",
   "events": [
     {
-      "id": "ev-1",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sexta 18/12 🕕 18h",
-      "isoStart": "20261218T180000",
-      "isoEnd": "20261218T235900",
-      "type": "local",
-      "title": "Forró Bombar Carioca - Edição Xote & Reggae",
-      "venue": "Bombar Carioca (Centro/Vila Velha)",
-      "bands": ["Felipe Peó & Trio", "GIU (Moana NazaReggae)"],
-      "djs": [],
-      "workshop": "",
-      "price": "R$15 até 20h | R$20 após",
-      "tickets": "",
-      "extras": [
-        "📍 Rua João Pessoa de Mattos, 116 - Centro, Vila Velha/ES",
-        "🍹 Rodada dupla de caipirinha até 21h30"
-      ],
-      "links": ["instagram.com/bombarcarioca"],
-      "image": "flyers/2026-12-18-forro-bombar-carioca-edicao-xote-reggae.webp"
-    },
-    {
-      "id": "ev-2",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sexta 18/12 🕙 22h",
-      "isoStart": "20261218T220000",
-      "isoEnd": "20261219T040000",
-      "type": "local",
-      "title": "Forrozada Boa de Fim de Ano",
-      "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Diego Oliveira (SP)", "Forrofiá (ES)"],
-      "djs": ["DJ Lara Aredes (ES) [vinil]"],
-      "workshop": "",
-      "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
-      "tickets": "Venda de ingressos no link da bio",
-      "extras": [
-        "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
-        "🎂 VIP para aniversariante de dezembro no cadastro antecipado até 12/12: wa.me/5527999625136"
-      ],
-      "links": ["instagram.com/forrozadaboa"],
-      "image": "flyers/2026-12-18-forrozada-boa-de-fim-de-ano.webp"
-    },
-    {
-      "id": "ev-2b",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sábado 19/12 🕓 16h",
-      "isoStart": "20261219T160000",
-      "isoEnd": "20261219T190000",
-      "type": "local",
-      "title": "Sunset Parque Costeiro - Feira Vale+Comunidade",
-      "venue": "Parque Costeiro (Camburi/Vitória)",
-      "bands": ["Mafuá"],
-      "djs": [],
-      "workshop": "",
-      "price": "Gratuito",
-      "tickets": "",
-      "extras": [
-        "📍 Av. Dante Michelini - Jardim da Penha / Camburi, Vitória/ES",
-        "⛱️ Traga sua cadeira de praia ou canga (em caso de chuva, o evento não acontecerá)"
-      ],
-      "links": ["instagram.com/mafua.forro"],
-      "image": "flyers/2026-12-19-sunset-parque-costeiro-feira-vale-comunidade.webp"
-    },
-    {
-      "id": "ev-3",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sábado 19/12 🕔 17h",
-      "isoStart": "20261219T170000",
-      "isoEnd": "20261219T220000",
-      "type": "local",
-      "title": "Projeto Forró no Beco - Edição Confraternização de Fim de Ano",
-      "venue": "Escola de Artes Elimar Guimarães (Praia das Gaivotas/Vila Velha)",
-      "bands": ["Herdeiros do Baião"],
-      "djs": [],
-      "workshop": "",
-      "price": "Gratuito",
-      "tickets": "",
-      "extras": [
-        "📍 Rua Osvaldo Ramos, 11 - Praia das Gaivotas, Vila Velha/ES",
-        "🍀 Rifa R$10 (vale tattoo de R$300)"
-      ],
-      "links": ["instagram.com/forronobeco.vix"],
-      "image": "flyers/2026-12-19-projeto-forro-no-beco-edicao-confraternizacao-de-fim-de-ano.webp"
-    },
-    {
-      "id": "ev-3b",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sábado 19/12 🕔 17h às 23h",
-      "isoStart": "20261219T170000",
-      "isoEnd": "20261219T230000",
-      "type": "local",
-      "title": "Forró na Casa Mãe",
-      "venue": "Casa Mãe (Fradinhos/Vitória)",
-      "bands": [],
-      "djs": ["Ruth Gonçalves"],
-      "workshop": "Aulão com Brenda Barcellos (19h às 20h)",
-      "price": "R$35 (aulão incluído; comidas e bebidas à parte)",
-      "tickets": "",
-      "extras": [
-        "📍 Rua Maria Cláudia, 32 - Fradinhos, Vitória/ES",
-        "💬 Reservas: wa.me/5527999369873"
-      ],
-      "links": ["instagram.com/acasamae"],
-      "image": "flyers/2026-12-19-forro-na-casa-mae.webp"
-    },
-    {
-      "id": "ev-4",
-      "month": "DEZEMBRO 2026",
-      "dateText": "Sábado 19/12 🕙 22h",
-      "isoStart": "20261219T220000",
-      "isoEnd": "20261220T040000",
-      "type": "local",
-      "title": "Forró do Correria - 11 Anos",
-      "venue": "Correria Music Bar (Praia de Itaparica/Vila Velha)",
-      "bands": ["Gustavo Pingo", "Trio Potiguá", "Luiz Marreta (RJ)", "Ale Alves (SP)", "Maik Clandestino"],
-      "djs": ["DJ Jhony"],
-      "workshop": "",
-      "price": "R$30 na lista antecipada | R$35 na portaria até 23h",
-      "tickets": "Venda de ingressos no link da bio e descontos no grupo de WhatsApp",
-      "extras": [
-        "📍 Av. Estudante José Júlio de Souza, 740 - Praia de Itaparica, Vila Velha/ES",
-        "🎁 Promoção: os 50 primeiros ganham 1 drink + brinde",
-        "ℹ️ mais informações: wa.me/5527996457828"
-      ],
-      "links": ["instagram.com/forrodocorreria"],
-      "image": "flyers/2026-12-19-forro-do-correria-11-anos.webp"
-    },
-    {
-      "id": "ev-5",
       "month": "DEZEMBRO 2026",
       "dateText": "Domingo 20/12 🕙 10h às 20h",
-      "isoStart": "20261220T100000",
-      "isoEnd": "20261220T200000",
       "type": "festival",
       "title": "Bendito Forró - 8ª Edição",
       "venue": "Recanto 3G Vó Dirce (Itu/SP)",
-      "bands": ["Banda Severina", "Duda Stéfano", "Moinho D'água"],
-      "djs": ["DJ Nego", "DJ Paty Nascimento", "DJ Mandy", "Coletivo Trinca de Vinil"],
+      "bands": [
+        "Banda Severina",
+        "Duda Stéfano",
+        "Moinho D'água"
+      ],
+      "djs": [
+        "DJ Nego",
+        "DJ Paty Nascimento",
+        "DJ Mandy",
+        "Coletivo Trinca de Vinil"
+      ],
       "workshop": "Workshops: Escola Corpo de Forró, Camila e Joyce, Camile",
       "price": "Consultar valor no link da bio (lotes limitados)",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/benditoforro"],
+      "links": [
+        "instagram.com/benditoforro"
+      ],
+      "id": "ev-5",
+      "isoStart": "20261220T100000",
+      "isoEnd": "20261220T200000",
       "image": "flyers/2026-12-20-bendito-forro-8-edicao.webp"
     },
     {
-      "id": "ev-5b",
       "month": "DEZEMBRO 2026",
       "dateText": "Domingo 20/12 🕓 16h às 22h",
-      "isoStart": "20261220T160000",
-      "isoEnd": "20261220T220000",
       "type": "local",
       "title": "Forró na Marina",
       "venue": "Marina Bay (Santa Luiza/Vitória)",
-      "bands": ["Ale Alves (SP)", "Joabe Oliveira", "Maik Clandestino", "Convidados"],
-      "djs": ["DJ Rasta"],
+      "bands": [
+        "Ale Alves (SP)",
+        "Joabe Oliveira",
+        "Maik Clandestino",
+        "Convidados"
+      ],
+      "djs": [
+        "DJ Rasta"
+      ],
       "workshop": "Aulão com DJ Rasta (17h)",
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
-      "extras": ["📍 Rua Vitalino dos Santos Valadares, 175 - Santa Luiza, Vitória/ES"],
-      "links": ["instagram.com/forronamarinavix"],
+      "extras": [
+        "📍 Rua Vitalino dos Santos Valadares, 175 - Santa Luiza, Vitória/ES"
+      ],
+      "links": [
+        "instagram.com/forronamarinavix"
+      ],
+      "id": "ev-5b",
+      "isoStart": "20261220T160000",
+      "isoEnd": "20261220T220000",
       "image": "flyers/2026-12-20-forro-na-marina.webp"
     },
     {
-      "id": "ev-6",
       "month": "DEZEMBRO 2026",
       "dateText": "Quarta 23/12 🕕 18h",
-      "isoStart": "20261223T180000",
-      "isoEnd": "20261223T230000",
       "type": "local",
       "title": "Aloha Forró - 3ª Edição",
       "venue": "Aloha Hawaiian Restaurant (Itapuã/Vila Velha)",
-      "bands": ["João Victor do Acordeon", "Só Xotinho"],
-      "djs": ["DJ Bulldog"],
+      "bands": [
+        "João Victor do Acordeon",
+        "Só Xotinho"
+      ],
+      "djs": [
+        "DJ Bulldog"
+      ],
       "workshop": "",
       "price": "R$15 com nome na lista; R$20 na portaria",
       "tickets": "",
@@ -1271,150 +1220,268 @@
         "📍 Av. Resplendor, 317 - Itapuã, Vila Velha/ES",
         "💬 Mais informações: wa.me/5527992665216"
       ],
-      "links": ["instagram.com/laje027ofc"],
+      "links": [
+        "instagram.com/laje027ofc"
+      ],
+      "id": "ev-6",
+      "isoStart": "20261223T180000",
+      "isoEnd": "20261223T230000",
       "image": "flyers/2026-12-23-aloha-forro-3-edicao.webp"
     },
     {
-      "id": "ev-7",
       "month": "DEZEMBRO 2026",
       "dateText": "Quarta 23/12 🕗 20h à 1h30",
-      "isoStart": "20261223T200000",
-      "isoEnd": "20261224T013000",
       "type": "local",
       "title": "Forró de Natal do Forró do Praia",
       "venue": "Oasis Beach Club (Camburi/Vitória)",
-      "bands": ["Deco Bandeira (ES)", "Marcos do Acordeon (BA)", "Vinicius Caranguejo"],
+      "bands": [
+        "Deco Bandeira (ES)",
+        "Marcos do Acordeon (BA)",
+        "Vinicius Caranguejo"
+      ],
       "djs": [],
       "workshop": "",
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
-      "extras": ["📍 Av. Dante Michelini, 4295 - Jardim Camburi, Vitória/ES"],
-      "links": ["instagram.com/forrodopraia"],
+      "extras": [
+        "📍 Av. Dante Michelini, 4295 - Jardim Camburi, Vitória/ES"
+      ],
+      "links": [
+        "instagram.com/forrodopraia"
+      ],
+      "id": "ev-7",
+      "isoStart": "20261223T200000",
+      "isoEnd": "20261224T013000",
       "image": "flyers/2026-12-23-forro-de-natal-do-forro-do-praia.webp"
     },
     {
-      "id": "ev-8",
       "month": "DEZEMBRO 2026",
       "dateText": "Sexta 25/12 🕘 21h",
-      "isoStart": "20261225T210000",
-      "isoEnd": "20261226T020000",
       "type": "local",
       "title": "Forró do Canto - Edição Forró Natalino",
       "venue": "Taikô Beach Club (Praia do Canto/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
-      "workshop": "Programação completa em breve ⏳",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
-      "extras": ["📍 Rua Aleixo Netto, 1170 - Praia do Canto, Vitória/ES"],
-      "links": ["instagram.com/forrodocantovix"],
+      "extras": [
+        "📍 Rua Aleixo Netto, 1170 - Praia do Canto, Vitória/ES"
+      ],
+      "links": [
+        "instagram.com/forrodocantovix"
+      ],
+      "id": "ev-8",
+      "isoStart": "20261225T210000",
+      "isoEnd": "20261226T020000",
       "image": "flyers/2026-12-25-forro-do-canto-edicao-forro-natalino.webp"
     },
     {
-      "id": "ev-9",
       "month": "DEZEMBRO 2026",
       "dateText": "Sábado 26/12 🕕 18h a Sábado 02/01 🕖 07h",
-      "isoStart": "20261226T180000",
-      "isoEnd": "20270102T070000",
       "type": "festival",
       "title": "Festival de Verão - Réveillon 2027 - 39ª Edição (\"De Volta pro meu Aconchego\")",
       "venue": "Bar Forró de Itaúnas (Itaúnas/Conceição da Barra/ES)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
-      "workshop": "Programação completa em breve ⏳",
-      "price": "Passaporte completo (26/12 a 01/01) 1º lote: R$780 (+ R$78 taxa) inteira / R$390 (+ R$39 taxa) meia-entrada (a partir de R$390)",
+      "bands": [
+        "Marimelo",
+        "Forró Bentivi",
+        "Os Cangaceiros",
+        "Cléber Gonzaga",
+        "PH do Acordeon",
+        "Forró Biscoito",
+        "Trio Dona Zefa",
+        "Chiquinho Alves",
+        "Trio Alvorada",
+        "Moinho D'água",
+        "Maria Sol",
+        "Janayna Pereira",
+        "Black do Acordeon",
+        "Everton Coroné",
+        "Alex Corrente",
+        "Denis Ferreira"
+      ],
+      "djs": [
+        "DJ Rasta",
+        "DJ Motta",
+        "DJ Felipe Floripa",
+        "DJ Kblo",
+        "DJ Chu Selecta",
+        "DJOY"
+      ],
+      "workshop": "Vinicius Gomes e Mayumi Kawai | Iclênis Alves e Josinha | João Ferrari e Alice Gomes | Amaral Alves e Erikis Fonseca | Dani Giannini | Leneeton de Oliveira (PB)",
+      "price": "Passaportes a partir de R$420 | Confira lotes no site",
       "tickets": "Venda de ingressos no link da bio",
-      "extras": ["🔞 Classificação: 18 anos"],
-      "links": ["instagram.com/oficialfenfit"],
+      "extras": [
+        "🔞 Classificação: 18 anos"
+      ],
+      "links": [
+        "linktr.ee/barforrodeitaunas",
+        "instagram.com/oficialfenfit"
+      ],
+      "id": "ev-9",
+      "isoStart": "20261226T180000",
+      "isoEnd": "20270102T070000",
       "image": "flyers/2026-12-26-festival-de-verao-reveillon-2027-39-edicao.webp"
     },
     {
-      "id": "ev-10",
       "month": "DEZEMBRO 2026",
       "dateText": "Sábado 26/12 🕚 23h a Sábado 02/01 🕖 07h",
-      "isoStart": "20261226T230000",
-      "isoEnd": "20270102T070000",
       "type": "festival",
       "title": "Paraíso Alucinado - Réveillon Itaúnas 2027",
       "venue": "Buraco do Tatu (Itaúnas/Conceição da Barra/ES)",
-      "bands": ["Mestrinho", "Nando do Acordeon", "Quininho de Valente (BA)", "Trio Sabiá", "Diana do Sertão", "Trio Potiguá", "Forrofiá (ES)", "Programação completa em breve ⏳"],
-      "djs": [],
+      "bands": [
+        "Coisa de Zé",
+        "Forrofiá (ES)",
+        "Trio Cristalino",
+        "Fogumano",
+        "Trio Potiguá",
+        "Lu Lima",
+        "Mestre Marrom",
+        "Quininho de Valente (BA)",
+        "Trio Sabiá",
+        "Nando do Acordeon",
+        "Forró Di Casa",
+        "Diego Oliveira (SP)",
+        "Enok Virgulino",
+        "Diana do Sertão",
+        "Mestrinho"
+      ],
+      "djs": [
+        "DJ Nalla",
+        "DJ Lara Aredes (ES)",
+        "DJ Márcio",
+        "DJ Rata",
+        "DJ Magno Carcará",
+        "DJ PC"
+      ],
       "workshop": "",
-      "price": "Passaportes: R$420 a R$840 (em até 12x; opções de meia-entrada e solidária com 1kg de alimento)",
+      "price": "Passaportes a partir de R$440 | Confira lotes no site",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [],
-      "links": ["instagram.com/buracodotatuitaunas"],
+      "links": [
+        "sympla.com.br/paraisoalucinado",
+        "instagram.com/buracodotatuitaunas"
+      ],
+      "id": "ev-10",
+      "isoStart": "20261226T230000",
+      "isoEnd": "20270102T070000",
       "image": "flyers/2026-12-26-paraiso-alucinado-reveillon-itaunas-2027.webp"
     },
     {
-      "id": "ev-11",
       "month": "DEZEMBRO 2026",
       "dateText": "Sábado 26/12 🕙 22h",
-      "isoStart": "20261226T220000",
-      "isoEnd": "20261227T033000",
       "type": "local",
       "title": "Forró Vix Botequim",
       "venue": "Vix Botequim (Ilha de Santa Maria/Vitória)",
-      "bands": ["Quininho de Valente (BA)", "Deco Bandeira (ES)", "João Victor do Acordeon", "Maik Clandestino"],
-      "djs": ["DJ Rodrigo Tatu"],
+      "bands": [
+        "Quininho de Valente (BA)",
+        "Deco Bandeira (ES)",
+        "João Victor do Acordeon",
+        "Maik Clandestino"
+      ],
+      "djs": [
+        "DJ Rodrigo Tatu"
+      ],
       "workshop": "",
       "price": "R$35 Pix antecipado (chave: 27996457828 — nome completo e comprovante até 17h); R$40 na portaria (ou R$35 com 1kg de alimento)",
       "tickets": "Online até 17h no link da bio; desconto de R$5 na lista até 18h no grupo Maik Promoções",
-      "extras": ["📍 Avenida Vitória, 1802 - Ilha de Santa Maria, Vitória/ES"],
-      "links": ["instagram.com/forrovixbotequim"],
+      "extras": [
+        "📍 Avenida Vitória, 1802 - Ilha de Santa Maria, Vitória/ES"
+      ],
+      "links": [
+        "instagram.com/forrovixbotequim"
+      ],
+      "id": "ev-11",
+      "isoStart": "20261226T220000",
+      "isoEnd": "20261227T033000",
       "image": "flyers/2026-12-26-forro-vix-botequim.webp"
     },
     {
-      "id": "ev-12",
       "month": "DEZEMBRO 2026",
       "dateText": "Quarta 30/12 🕗 20h a Domingo 03/01",
-      "isoStart": "20261230T200000",
-      "isoEnd": "20270103T180000",
       "type": "festival",
       "title": "Reveillon Aldeia Velha 2027",
-      "venue": "Camping Recanto de Aldeia (Aldeia Velha/RJ)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
-      "workshop": "",
-      "price": "Consultar valor no link da bio",
-      "tickets": "Venda de ingressos no link da bio",
+      "venue": "Camping Recanto D’Aldeia (Aldeia Velha/RJ)",
+      "bands": [
+        "Arielly Marques",
+        "Duka Santos e os Meninos do Groove",
+        "Estopim",
+        "Faísca",
+        "Fernando Otz",
+        "Forró das Cumades",
+        "Gabi Sasso",
+        "Nandinho Barros",
+        "Os 3 de Aldeia",
+        "Trio Maroá",
+        "Chiquinho Alves & Trio",
+        "Cléber Gonzaga"
+      ],
+      "djs": [
+        "Azul DJ (RJ)",
+        "Cabra Groove (RJ)",
+        "DJ Fraga (RJ)",
+        "DJ Monike (JF)",
+        "DJ Naty (BH)",
+        "DJ Xuxa (SP)"
+      ],
+      "workshop": "Ane & Erick | Aninha & Igor Santos | Daniela Dias",
+      "price": "Passaportes a partir de R$200 | Confira lotes no site",
+      "tickets": "Venda de ingressos no link da bio (ou com @josemar_class)",
       "extras": [
         "🏕️ Camping na beira do rio, a 600m da cachoeira, com chuveiros quentes, pontos de luz, sanitários, limpeza 24h e cozinha comunitária (lote especial de 26/12 a 04/01)",
         "⚠️ Permitido levar alimentos, champanhe e água; proibido chegar antes, guardar lugar, levar bebidas (exceto champanhe e água) e itens com resistência (ex.: chapinha); vagas/ingressos limitados",
         "🚐 Viaje com a Expresso Caprixado! wa.me/5527999704966 (Lucas Calasans)"
       ],
-      "links": ["instagram.com/festivaldealdeia"],
+      "links": [
+        "instagram.com/festivaldealdeia"
+      ],
+      "id": "ev-12",
+      "isoStart": "20261230T200000",
+      "isoEnd": "20270103T180000",
       "image": "flyers/2026-12-30-reveillon-aldeia-velha-2027.webp"
     },
     {
-      "id": "ev-13",
       "month": "JANEIRO 2027",
       "dateText": "Domingo 03/01 🕓 16h",
-      "isoStart": "20270103T160000",
-      "isoEnd": "20270103T220000",
-      "type": "festival",
+      "type": "local",
       "title": "João Gomes em Itaúnas!",
       "venue": "Local a definir (Itaúnas/ES)",
-      "bands": ["João Gomes", "Convidado Especial"],
+      "bands": [
+        "João Gomes",
+        "Convidado Especial"
+      ],
       "djs": [],
       "workshop": "",
       "price": "Condições exclusivas mediante cadastro no site",
       "tickets": "Cadastro: joaogomesitaunas.com.br",
-      "extras": ["🌅 Entardecer em Itaúnas"],
-      "links": ["instagram.com/buracodotatuitaunas"],
+      "extras": [
+        "🌅 Entardecer em Itaúnas"
+      ],
+      "links": [
+        "instagram.com/buracodotatuitaunas"
+      ],
+      "id": "ev-13",
+      "isoStart": "20270103T160000",
+      "isoEnd": "20270103T220000",
       "image": "flyers/2027-01-03-joao-gomes-itaunas.webp"
     },
     {
-      "id": "ev-14",
       "month": "JANEIRO 2027",
       "dateText": "Sábado 09/01 🕙 22h",
-      "isoStart": "20270109T220000",
-      "isoEnd": "20270110T060000",
       "type": "local",
       "title": "Forró Deck 16 - 1º Baile do Ano",
       "venue": "Espaço Praia (Castelândia/Serra)",
-      "bands": ["Trio Forrozão", "Moinho D'água"],
-      "djs": ["DJ André Barros"],
+      "bands": [
+        "Trio Forrozão",
+        "Moinho D'água"
+      ],
+      "djs": [
+        "DJ André Barros"
+      ],
       "workshop": "",
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
@@ -1422,20 +1489,26 @@
         "📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684",
         "🌅 DJ Erickin (Luau Pura Vibe)"
       ],
-      "links": ["instagram.com/forrodeck16"],
+      "links": [
+        "instagram.com/forrodeck16"
+      ],
+      "id": "ev-14",
+      "isoStart": "20270109T220000",
+      "isoEnd": "20270110T060000",
       "image": "flyers/2027-01-09-forro-deck-16-1-baile-do-ano.webp"
     },
     {
-      "id": "ev-15",
       "month": "JANEIRO 2027",
       "dateText": "Sexta 15/01 🕙 22h",
-      "isoStart": "20270115T220000",
-      "isoEnd": "20270116T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1443,60 +1516,85 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-15",
+      "isoStart": "20270115T220000",
+      "isoEnd": "20270116T040000",
       "image": "flyers/2027-01-15-forrozada-boa.webp"
     },
     {
-      "id": "ev-16b",
       "month": "JANEIRO 2027",
       "dateText": "Sexta 22/01 a Segunda 25/01",
-      "isoStart": "20270122T180000",
-      "isoEnd": "20270125T200000",
       "type": "festival",
       "title": "Forró de Verão 2027",
       "venue": "Praia do Sono (Paraty/RJ)",
-      "bands": ["Duka Santos e os Meninos do Groove", "Peixelétrico", "K'noa"],
-      "djs": ["DJ Xuxa", "DJ Fênix"],
+      "bands": [
+        "Duka Santos e os Meninos do Groove",
+        "Peixelétrico",
+        "K'noa"
+      ],
+      "djs": [
+        "DJ Xuxa",
+        "DJ Fênix"
+      ],
       "workshop": "Workshop de forró (Prof. Fernanda)",
-      "price": "Consultar valor no link da bio",
+      "price": "Kit Oficial a partir de R$50 (+ R$5 taxa) | Confira lotes no site",
       "tickets": "",
       "extras": [
         "🌅 Yoga na praia (Prof. Fran Rocha), trilhas (praias de Antigos e Antiguinhos) e passeio à Cachoeira Poço do Jacaré",
         "🏕️ Pacotes e hospedagens (camping, casa compartilhada ou suíte casal): Pacote Férias (22 a 25/01; saída 21/01 à noite) ou Pacote Final de Semana (23 a 25/01; saída 22/01 à noite), com retorno em 25/01; inclui transporte rodoviário ida e volta, traslado local, hospedagem e acesso ao festival",
+        "🎁 Kit Oficial individual (1 copo personalizado 550 ml, 1 tirante personalizado e 1 pulseira exclusiva): acesso à programação todos os dias, aulas de yoga e forró, e 10% de desconto em bares e restaurantes parceiros (Pix e débito)",
         "🚐 Excursão oficial Forró Trip SP (embarques em Jundiaí, Barra Funda, Pinheiros e Tatuapé) — WhatsApp: (11) 94983-9528"
       ],
-      "links": ["instagram.com/forrotripsp", "instagram.com/festivaldeforro_praiadosono"],
+      "links": [
+        "instagram.com/forrotripsp",
+        "instagram.com/festivaldeforro_praiadosono"
+      ],
+      "id": "ev-16b",
+      "isoStart": "20270122T000000",
+      "isoEnd": "20270125T200000",
       "image": "flyers/2027-01-22-forro-de-verao-2027.webp"
     },
     {
-      "id": "ev-18b",
       "month": "FEVEREIRO 2027",
       "dateText": "Sábado 13/02 🕙 22h",
-      "isoStart": "20270213T220000",
-      "isoEnd": "20270214T060000",
       "type": "local",
       "title": "Forró Deck 16 - Ressaca de Carnaval",
       "venue": "Espaço Praia (Castelândia/Serra)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Consultar valor no link da bio",
       "tickets": "Venda de ingressos no link da bio",
-      "extras": ["📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684"],
-      "links": ["instagram.com/forrodeck16"],
+      "extras": [
+        "📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684"
+      ],
+      "links": [
+        "instagram.com/forrodeck16"
+      ],
+      "id": "ev-18b",
+      "isoStart": "20270213T220000",
+      "isoEnd": "20270214T060000",
       "image": "flyers/2027-02-13-forro-deck-16-ressaca-de-carnaval.webp"
     },
     {
-      "id": "ev-19",
       "month": "FEVEREIRO 2027",
       "dateText": "Sexta 19/02 🕙 22h",
-      "isoStart": "20270219T220000",
-      "isoEnd": "20270220T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1504,20 +1602,78 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-19",
+      "isoStart": "20270219T220000",
+      "isoEnd": "20270220T040000",
       "image": "flyers/2027-02-19-forrozada-boa.webp"
     },
     {
-      "id": "ev-20",
+      "month": "MARÇO 2027",
+      "dateText": "Sexta 05/03 a Domingo 07/03 🕙 Sem informação",
+      "type": "festival",
+      "title": "Maria Bonita Festival",
+      "venue": "Fábrica Braço de Prata (Lisboa, Portugal)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Rua Fábrica de Material de Guerra, 1 - 1950-128 Lisboa, Portugal"
+      ],
+      "links": [],
+      "id": "ev-maria-bonita-festival-20270305",
+      "isoStart": "20270305T000000",
+      "isoEnd": "20270307T235900",
+      "image": "flyers/2027-03-05-maria-bonita-festival.webp"
+    },
+    {
+      "month": "MARÇO 2027",
+      "dateText": "Quinta 11/03 a Domingo 14/03 🕙 Sem informação",
+      "type": "festival",
+      "title": "15th London Forró Festival",
+      "venue": "Haverstock School (Chalk Farm, Londres, Reino Unido)",
+      "bands": [
+        "Bernadete França",
+        "Paulinho Alcalyno",
+        "Janayna Pereira"
+      ],
+      "djs": [
+        "DJ Rata"
+      ],
+      "workshop": "Sem informação",
+      "price": "Full Pass e Party Pass (lotes em GBP £ no site)",
+      "tickets": "Venda de ingressos: forrostore.com",
+      "extras": [
+        "📍 24 Haverstock Hill, Chalk Farm, London NW3 2BQ, Reino Unido"
+      ],
+      "links": [
+        "instagram.com/forrolondon"
+      ],
+      "id": "ev-15th-london-forro-festival-20270311",
+      "isoStart": "20270311T000000",
+      "isoEnd": "20270314T235900",
+      "image": "flyers/2027-03-11-15th-london-forro-festival.webp"
+    },
+    {
       "month": "MARÇO 2027",
       "dateText": "Sexta 12/03 🕙 22h",
-      "isoStart": "20270312T220000",
-      "isoEnd": "20270313T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1525,20 +1681,156 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-20",
+      "isoStart": "20270312T220000",
+      "isoEnd": "20270313T040000",
       "image": "flyers/2027-03-12-forrozada-boa.webp"
     },
     {
-      "id": "ev-21",
+      "month": "MARÇO 2027",
+      "dateText": "Sexta 12/03 a Domingo 14/03 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró da Utopia (5ª Edição)",
+      "venue": "Utopia Guesthouse (Aljezur, Portugal)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Early Bird Full Pass €125",
+      "tickets": "Inscrições via e-mail/link da bio (forrodautopia@gmail.com)",
+      "extras": [
+        "📍 Aljezur, Algarve, Portugal (endereço exato enviado na confirmação)"
+      ],
+      "links": [
+        "linktr.ee/forrodautopia"
+      ],
+      "id": "ev-forro-da-utopia-5-edicao-20270312",
+      "isoStart": "20270312T000000",
+      "isoEnd": "20270314T235900",
+      "image": "flyers/2027-03-12-forro-da-utopia-5-edicao.webp"
+    },
+    {
+      "month": "MARÇO 2027",
+      "dateText": "Sexta 19/03 a Domingo 21/03 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró Primavera Festival Dresden (2ª Edição)",
+      "venue": "Dresden (Alemanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Dresden, Alemanha (espaço a confirmar pela organização)"
+      ],
+      "links": [
+        "linktr.ee/forroconnects_dresden"
+      ],
+      "id": "ev-forro-primavera-festival-dresden-2-edica-20270319",
+      "isoStart": "20270319T000000",
+      "isoEnd": "20270321T235900",
+      "image": "flyers/2027-03-19-forro-primavera-festival-dresden-2-edicao.webp"
+    },
+    {
+      "month": "MARÇO 2027",
+      "dateText": "Sexta 26/03 a Segunda 29/03 🕙 16h",
+      "type": "festival",
+      "title": "7th Forró Vinyl Festival (FVF27)",
+      "venue": "Tanzwerk 101 (Zurique, Suíça)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "DJ Sampa e convidados (100% vinil)"
+      ],
+      "workshop": "Sem informação",
+      "price": "A partir de 77 CHF",
+      "tickets": "Venda de ingressos: tickettailor.com",
+      "extras": [
+        "📍 Pfingstweidstrasse 101, 8005 Zürich, Suíça"
+      ],
+      "links": [
+        "instagram.com/forro.vinyl"
+      ],
+      "id": "ev-7th-forro-vinyl-festival-fvf27-20270326",
+      "isoStart": "20270326T160000",
+      "isoEnd": "20270329T165900",
+      "image": "flyers/2027-03-26-7th-forro-vinyl-festival-fvf27.webp"
+    },
+    {
+      "month": "ABRIL 2027",
+      "dateText": "Sexta 02/04 a Domingo 04/04 🕙 Sem informação",
+      "type": "festival",
+      "title": "Sertão Bonn Festival",
+      "venue": "Freie Waldorfschule Bonn e. V. (Bonn, Alemanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Stettiner Straße 21, 53119 Bonn, Alemanha"
+      ],
+      "links": [
+        "instagram.com/sertao_bonn"
+      ],
+      "id": "ev-sertao-bonn-festival-20270402",
+      "isoStart": "20270402T000000",
+      "isoEnd": "20270404T235900",
+      "image": "flyers/2027-04-02-sertao-bonn-festival.webp"
+    },
+    {
+      "month": "ABRIL 2027",
+      "dateText": "Sexta 09/04 a Domingo 11/04 🕙 Sem informação",
+      "type": "festival",
+      "title": "Gira Girassol Forró Weekend",
+      "venue": "Lisboa (Portugal)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Lisboa, Portugal (espaço da edição 2027 a confirmar)"
+      ],
+      "links": [
+        "instagram.com/giragirassolforro"
+      ],
+      "id": "ev-gira-girassol-forro-weekend-20270409",
+      "isoStart": "20270409T000000",
+      "isoEnd": "20270411T235900",
+      "image": "flyers/2027-04-09-gira-girassol-forro-weekend.webp"
+    },
+    {
       "month": "ABRIL 2027",
       "dateText": "Sexta 16/04 🕙 22h",
-      "isoStart": "20270416T220000",
-      "isoEnd": "20270417T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1546,38 +1838,209 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-21",
+      "isoStart": "20270416T220000",
+      "isoEnd": "20270417T040000",
       "image": "flyers/2027-04-16-forrozada-boa.webp"
     },
     {
-      "id": "ev-21b",
       "month": "ABRIL 2027",
-      "dateText": "Quinta 29/04 a Sábado 01/05",
-      "isoStart": "20270429T180000",
-      "isoEnd": "20270501T235900",
+      "dateText": "Sexta 16/04 a Domingo 18/04 🕙 Sem informação",
+      "type": "festival",
+      "title": "Festival Forró em Lyon",
+      "venue": "Lyon (França)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Lyon, França (sala reservada, endereço exato a divulgar)"
+      ],
+      "links": [],
+      "id": "ev-festival-forro-em-lyon-20270416",
+      "isoStart": "20270416T000000",
+      "isoEnd": "20270418T235900",
+      "image": "flyers/2027-04-16-festival-forro-em-lyon.webp"
+    },
+    {
+      "month": "ABRIL 2027",
+      "dateText": "Sexta 16/04 a Domingo 18/04 🕙 Sem informação",
+      "type": "festival",
+      "title": "enerGisa – Retiro de Forró",
+      "venue": "Aldea Rural Pazos de Arenteiro (Galícia, Espanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (limitado a 30 vagas)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Calle Caíña, 18, 32514 Pazos de Arenteiro, Boborás, Ourense, Espanha"
+      ],
+      "links": [],
+      "id": "ev-energisa-retiro-de-forro-20270416",
+      "isoStart": "20270416T000000",
+      "isoEnd": "20270418T235900",
+      "image": "flyers/2027-04-16-energisa-retiro-de-forro.webp"
+    },
+    {
+      "month": "ABRIL 2027",
+      "dateText": "Sexta 23/04 a Domingo 25/04 🕙 Sem informação",
+      "type": "festival",
+      "title": "Oslo Forró Festival",
+      "venue": "Oslo (Noruega)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Oslo, Noruega (espaço a confirmar pela organização)"
+      ],
+      "links": [],
+      "id": "ev-oslo-forro-festival-20270423",
+      "isoStart": "20270423T000000",
+      "isoEnd": "20270425T235900",
+      "image": "flyers/2027-04-23-oslo-forro-festival.webp"
+    },
+    {
+      "month": "ABRIL 2027",
+      "dateText": "Quinta 29/04 🕙 22h a Sábado 01/05",
       "type": "festival",
       "title": "2º Fest Deck16",
       "venue": "Espaço Praia (Castelândia/Serra)",
-      "bands": ["Atrações no link da bio"],
-      "djs": [],
-      "workshop": "",
-      "price": "",
-      "tickets": "Valores e ingressos no link da bio",
-      "extras": ["📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684"],
-      "links": ["instagram.com/festdeck16"],
+      "bands": [
+        "Trio Maracá",
+        "Os 3 do Nordeste",
+        "Diana do Sertão",
+        "Nando do Acordeon",
+        "Trio Dona Zefa"
+      ],
+      "djs": [
+        "DJ Mirna Mara",
+        "Azul DJ (RJ)",
+        "DJ André Barros"
+      ],
+      "workshop": "Marinho (@marinhodanca) e Mari Brasil (@maribrasilforro)",
+      "price": "Passaportes a partir de R$250 | Confira lotes no site",
+      "tickets": "Venda de ingressos: onticket.com.br",
+      "extras": [
+        "📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684",
+        "🔞 Classificação: 18 anos"
+      ],
+      "links": [
+        "instagram.com/festdeck16"
+      ],
+      "id": "ev-21b",
+      "isoStart": "20270429T220000",
+      "isoEnd": "20270501T235900",
       "image": "flyers/2027-04-29-2-fest-deck16.webp"
     },
     {
-      "id": "ev-22",
+      "month": "ABRIL 2027",
+      "dateText": "Sexta 30/04 a Domingo 02/05 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró Douro Festival (6ª Edição)",
+      "venue": "Alfândega do Porto (Porto, Portugal)",
+      "bands": [
+        "Ó do Forró",
+        "Forró di Montão",
+        "Diego Oliveira"
+      ],
+      "djs": [
+        "DJPC (set em vinil)"
+      ],
+      "workshop": "Sem informação",
+      "price": "3º lote (último) em EUR € no site",
+      "tickets": "Venda de ingressos: forrodouro.com",
+      "extras": [
+        "📍 Rua Nova da Alfândega, 4050-430 Porto, Portugal"
+      ],
+      "links": [
+        "forrodouro.com"
+      ],
+      "id": "ev-forro-douro-festival-6-edicao-20270430",
+      "isoStart": "20270430T000000",
+      "isoEnd": "20270502T235900",
+      "image": "flyers/2027-04-30-forro-douro-festival-6-edicao.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sexta 07/05 a Domingo 09/05 🕙 Sem informação",
+      "type": "festival",
+      "title": "2nd Athens Forró Marathon",
+      "venue": "YellowSquare Hostel / Aura Rooftop Bar (Atenas, Grécia)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Avulsos na porta: €20 (festas sex/sáb); €20 (workshops); Domingo apenas Full Pass",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Plateia Theatrou 18, Athina 105 52, Grécia"
+      ],
+      "links": [],
+      "id": "ev-2nd-athens-forro-marathon-20270507",
+      "isoStart": "20270507T000000",
+      "isoEnd": "20270509T235900",
+      "image": "flyers/2027-05-07-2nd-athens-forro-marathon.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sexta 07/05 a Domingo 09/05 🕙 10h30",
+      "type": "festival",
+      "title": "Queensland Forró Festival (2ª Edição – Byron Bay)",
+      "venue": "Byron Theatre & Marketta (Byron Bay, Austrália)",
+      "bands": [
+        "Coisa de Zé"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Passes disponíveis em AUD $ no site oficial",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 69 Jonson Street, Byron Bay NSW 2481, Austrália"
+      ],
+      "links": [
+        "instagram.com/queensland_forrofestival"
+      ],
+      "id": "ev-queensland-forro-festival-2-edicao-byron-20270507",
+      "isoStart": "20270507T103000",
+      "isoEnd": "20270509T103000",
+      "image": "flyers/2027-05-07-queensland-forro-festival-2-edicao-byron-bay.webp"
+    },
+    {
       "month": "MAIO 2027",
       "dateText": "Sexta 14/05 🕙 22h",
-      "isoStart": "20270514T220000",
-      "isoEnd": "20270515T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1585,20 +2048,178 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-22",
+      "isoStart": "20270514T220000",
+      "isoEnd": "20270515T040000",
       "image": "flyers/2027-05-14-forrozada-boa.webp"
     },
     {
-      "id": "ev-23",
+      "month": "MAIO 2027",
+      "dateText": "Sexta 14/05 🕖 19h a Domingo 16/05",
+      "type": "festival",
+      "title": "Forró Léman WFC Festival (4ª Edição)",
+      "venue": "Salle communale de Plainpalais (Genebra, Suíça)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Early Bird: Full Pass 155 CHF; Party Pass 125 CHF",
+      "tickets": "Venda de ingressos: forrosambazouk.ch",
+      "extras": [
+        "📍 Rue de Carouge 52, 1205 Genève, Suíça"
+      ],
+      "links": [
+        "forrosambazouk.ch"
+      ],
+      "id": "ev-forro-leman-wfc-festival-4-edicao-20270514",
+      "isoStart": "20270514T190000",
+      "isoEnd": "20270516T235900",
+      "image": "flyers/2027-05-14-forro-leman-wfc-festival-4-edicao.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sexta 14/05 a Domingo 16/05 🕙 Sem informação",
+      "type": "festival",
+      "title": "Landshut Forró Festival (3ª Edição)",
+      "venue": "Landshut (Alemanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Landshut, Baviera, Alemanha (espaço a confirmar pela organização)"
+      ],
+      "links": [
+        "instagram.com/forro.landshut"
+      ],
+      "id": "ev-landshut-forro-festival-3-edicao-20270514",
+      "isoStart": "20270514T000000",
+      "isoEnd": "20270516T235900",
+      "image": "flyers/2027-05-14-landshut-forro-festival-3-edicao.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sexta 28/05 a Domingo 30/05 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró Mare Nostrum – Mallorca Forró Festival (1ª Edição)",
+      "venue": "Hotel Vibra Beverly Playa (Peguera, Maiorca, Espanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Ricelli Pinheiro (professor e DJ)"
+      ],
+      "workshop": "Sem informação",
+      "price": "Full Pass a partir de €160",
+      "tickets": "Venda de ingressos: forromarenostrum.com",
+      "extras": [
+        "📍 Calle Luz, 3, 07160 Peguera, Illes Balears, Espanha"
+      ],
+      "links": [
+        "instagram.com/forromarenostrum"
+      ],
+      "id": "ev-forro-mare-nostrum-mallorca-forro-festiv-20270528",
+      "isoStart": "20270528T000000",
+      "isoEnd": "20270530T235900",
+      "image": "flyers/2027-05-28-forro-mare-nostrum-mallorca-forro-festival-1-edicao.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sexta 28/05 a Domingo 30/05 🕙 Sem informação",
+      "type": "festival",
+      "title": "Turin Turin Forró Fest",
+      "venue": "Bunker Torino (Turim, Itália)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Via Niccolò Paganini, 0, 10154 Torino TO, Itália"
+      ],
+      "links": [],
+      "id": "ev-turin-turin-forro-fest-20270528",
+      "isoStart": "20270528T000000",
+      "isoEnd": "20270530T235900",
+      "image": "flyers/2027-05-28-turin-turin-forro-fest.webp"
+    },
+    {
+      "month": "MAIO 2027",
+      "dateText": "Sábado 29/05 a Sábado 05/06 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró Sailing Week Greece",
+      "venue": "Ilha de Lefkada / Ilhas Jônicas (Grécia)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Marina de Lefkada, 311 00 Lefkada, Grécia (embarque e roteiro nas Ilhas Jônicas)"
+      ],
+      "links": [],
+      "id": "ev-forro-sailing-week-greece-20270529",
+      "isoStart": "20270529T000000",
+      "isoEnd": "20270605T235900",
+      "image": "flyers/2027-05-29-forro-sailing-week-greece.webp"
+    },
+    {
+      "month": "JUNHO 2027",
+      "dateText": "Quarta 02/06 a Segunda 07/06 🕙 14h",
+      "type": "festival",
+      "title": "Forró Bordeaux Camp (5ª Edição)",
+      "venue": "Camping Le Tedey (Lacanau, Bordeaux, França)",
+      "bands": [
+        "Diego Oliveira (e outros a confirmar)"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Full Pass (inclui camping) e opções parceladas em EUR € no site",
+      "tickets": "Venda de ingressos: forrobordeauxcamp.fr",
+      "extras": [
+        "📍 Avenue du Lac, 33680 Lacanau, França"
+      ],
+      "links": [
+        "instagram.com/forrobordeaux"
+      ],
+      "id": "ev-forro-bordeaux-camp-5-edicao-20270602",
+      "isoStart": "20270602T140000",
+      "isoEnd": "20270607T145900",
+      "image": "flyers/2027-06-02-forro-bordeaux-camp-5-edicao.webp"
+    },
+    {
       "month": "JUNHO 2027",
       "dateText": "Sexta 11/06 🕙 22h",
-      "isoStart": "20270611T220000",
-      "isoEnd": "20270612T040000",
       "type": "local",
       "title": "Forrozada Boa",
       "venue": "Recreio dos Olhos (Maruípe/Vitória)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
       "workshop": "",
       "price": "Lotes a R$30 | R$35 | R$40 | R$45 | R$55 (portaria)",
       "tickets": "Venda de ingressos no link da bio",
@@ -1606,30 +2227,396 @@
         "📍 Rua Doutor João Santos Neves, 1431 - Maruípe, Vitória/ES",
         "🎂 VIP para aniversariante do mês no cadastro antecipado: wa.me/5527999625136"
       ],
-      "links": ["instagram.com/forrozadaboa"],
+      "links": [
+        "instagram.com/forrozadaboa"
+      ],
+      "id": "ev-23",
+      "isoStart": "20270611T220000",
+      "isoEnd": "20270612T040000",
       "image": "flyers/2027-06-11-forrozada-boa.webp"
     },
     {
-      "id": "ev-cantinho-2027",
+      "month": "JUNHO 2027",
+      "dateText": "Sexta 11/06 a Domingo 13/06 🕙 Sem informação",
+      "type": "festival",
+      "title": "Gros Weekend Forró",
+      "venue": "França (local exato a confirmar)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 França (perfil oficial sem atualização pública recente para 2027)"
+      ],
+      "links": [],
+      "id": "ev-gros-weekend-forro-20270611",
+      "isoStart": "20270611T000000",
+      "isoEnd": "20270613T235900",
+      "image": "flyers/2027-06-11-gros-weekend-forro.webp"
+    },
+    {
+      "month": "JUNHO 2027",
+      "dateText": "Quinta 17/06 a Domingo 20/06 🕙 Sem informação",
+      "type": "festival",
+      "title": "Vinilo No Forró Brussels",
+      "venue": "Bruxelas (Bélgica)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Discotecagem em vinil (line-up a confirmar)"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Bruxelas, Bélgica (espaços das festas 2027 a divulgar)"
+      ],
+      "links": [
+        "instagram.com/vinilonoforro"
+      ],
+      "id": "ev-vinilo-no-forro-brussels-20270617",
+      "isoStart": "20270617T000000",
+      "isoEnd": "20270620T235900",
+      "image": "flyers/2027-06-17-vinilo-no-forro-brussels.webp"
+    },
+    {
+      "month": "JUNHO 2027",
+      "dateText": "Sexta 25/06 a Domingo 27/06 🕙 Sem informação",
+      "type": "festival",
+      "title": "Festival ForróDiois (5ª Edição)",
+      "venue": "Châtillon-en-Diois / Die (França)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Châtillon-en-Diois, 26410 Drôme, França"
+      ],
+      "links": [
+        "instagram.com/forrodiois"
+      ],
+      "id": "ev-festival-forrodiois-5-edicao-20270625",
+      "isoStart": "20270625T000000",
+      "isoEnd": "20270627T235900",
+      "image": "flyers/2027-06-25-festival-forrodiois-5-edicao.webp"
+    },
+    {
+      "month": "JULHO 2027",
+      "dateText": "Quinta 15/07 a Domingo 18/07 🕙 18h30",
+      "type": "festival",
+      "title": "Forró à Beira Mar Festival (3ª Edição)",
+      "venue": "Brighton Girls School & Brighton Bandstand (Brighton, Reino Unido)",
+      "bands": [
+        "Cipó Cravo",
+        "Forróbamba",
+        "Marciel & convidados"
+      ],
+      "djs": [
+        "DJs Sanguim",
+        "Dourado",
+        "Papini e Rafa"
+      ],
+      "workshop": "Sem informação",
+      "price": "Early Bird £125; Full Pass £145; All Party £90; Avulsos £15–£45",
+      "tickets": "Venda de ingressos: forrobythesea.co.uk",
+      "extras": [
+        "📍 1 Vernon Terrace, Brighton BN1 3AL, Reino Unido"
+      ],
+      "links": [
+        "forrobythesea.co.uk"
+      ],
+      "id": "ev-forro-a-beira-mar-festival-3-edicao-20270715",
+      "isoStart": "20270715T183000",
+      "isoEnd": "20270718T183000",
+      "image": "flyers/2027-07-15-forro-a-beira-mar-festival-3-edicao.webp"
+    },
+    {
+      "month": "JULHO 2027",
+      "dateText": "Sexta 16/07 a Domingo 18/07 🕙 17h",
+      "type": "festival",
+      "title": "Forró Xperience Festival (4ª Edição)",
+      "venue": "Kulturbahnhof Leisnig (Leisnig, Alemanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Full Pass no site (camping opcional a partir de €45 pelas 3 noites)",
+      "tickets": "Venda de ingressos: forroxperience.com",
+      "extras": [
+        "📍 Bahnhofstraße 31, 04703 Leisnig, Alemanha"
+      ],
+      "links": [
+        "forroxperience.com"
+      ],
+      "id": "ev-forro-xperience-festival-4-edicao-20270716",
+      "isoStart": "20270716T170000",
+      "isoEnd": "20270718T175900",
+      "image": "flyers/2027-07-16-forro-xperience-festival-4-edicao.webp"
+    },
+    {
+      "month": "AGOSTO 2027",
+      "dateText": "Sexta 06/08 a Domingo 08/08 🕙 Sem informação",
+      "type": "festival",
+      "title": "Miudinho Festival Berlin",
+      "venue": "Malzfabrik (Berlim, Alemanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Lotes abrem em janeiro de 2027 (em EUR €)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Bessemerstraße 2-14, 12103 Berlin, Alemanha"
+      ],
+      "links": [
+        "instagram.com/miudinhoforroberlin"
+      ],
+      "id": "ev-miudinho-festival-berlin-20270806",
+      "isoStart": "20270806T000000",
+      "isoEnd": "20270808T235900",
+      "image": "flyers/2027-08-06-miudinho-festival-berlin.webp"
+    },
+    {
+      "month": "AGOSTO 2027",
+      "dateText": "Terça 10/08 a Terça 17/08 🕙 Sem informação",
+      "type": "festival",
+      "title": "O Fole Roncou – Forró del Mediterráneo (10ª Edição)",
+      "venue": "Palau Alameda e praias (Valência, Espanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "School Pass €150 (1º lote); Night Pass €100 (1º lote); Segunda Sem Lei €25 (porta)",
+      "tickets": "Venda de ingressos: ofoleroncouvalencia.com",
+      "extras": [
+        "📍 Carrer de Muñoz Seca, 2, 46010 València, Espanha"
+      ],
+      "links": [
+        "ofoleroncouvalencia.com"
+      ],
+      "id": "ev-o-fole-roncou-forro-del-mediterraneo-10-20270810",
+      "isoStart": "20270810T000000",
+      "isoEnd": "20270817T235900",
+      "image": "flyers/2027-08-10-o-fole-roncou-forro-del-mediterraneo-10-edicao.webp"
+    },
+    {
+      "month": "AGOSTO 2027",
+      "dateText": "Quinta 26/08 a Domingo 29/08 🕙 Sem informação",
+      "type": "festival",
+      "title": "Pisa Na Fulô – Barcelona Forró Festival (13ª Edição)",
+      "venue": "Barcelona (Espanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "1º lote abre em 10/01/2027 (em EUR €)",
+      "tickets": "Venda de ingressos: pisanafulo.com",
+      "extras": [
+        "📍 Barcelona, Catalunha, Espanha (espaços principais das festas 2027 a divulgar)"
+      ],
+      "links": [
+        "instagram.com/pisanafulofest"
+      ],
+      "id": "ev-pisa-na-fulo-barcelona-forro-festival-13-20270826",
+      "isoStart": "20270826T000000",
+      "isoEnd": "20270829T235900",
+      "image": "flyers/2027-08-26-pisa-na-fulo-barcelona-forro-festival-13-edicao.webp"
+    },
+    {
+      "month": "SETEMBRO 2027",
+      "dateText": "Sexta 03/09 a Segunda 06/09 🕙 Sem informação",
+      "type": "festival",
+      "title": "Forró da Gente – Kalamata Forró Meeting (10ª Edição)",
+      "venue": "Kalamata Beach Volley & Madam Sousou (Kalamata, Grécia)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (lotes de 2027 a abrir em EUR €)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Navarinou 223, Kalamata 241 00, Grécia (pré-festa em Spartis 36)"
+      ],
+      "links": [],
+      "id": "ev-forro-da-gente-kalamata-forro-meeting-10-20270903",
+      "isoStart": "20270903T000000",
+      "isoEnd": "20270906T235900",
+      "image": "flyers/2027-09-03-forro-da-gente-kalamata-forro-meeting-10-edicao.webp"
+    },
+    {
       "month": "SETEMBRO 2027",
       "dateText": "Sábado 04/09 🕒 15h a Terça 07/09",
-      "isoStart": "20270904T150000",
-      "isoEnd": "20270907T200000",
       "type": "festival",
       "title": "7º Festival Forró do Cantinho - Edição Especial 30 Anos de Forró",
       "venue": "Sítio e Pousada Renascer de Xerém (Xerém/Duque de Caxias/RJ)",
-      "bands": ["Programação completa em breve ⏳"],
-      "djs": ["Programação completa em breve ⏳"],
-      "workshop": "Programação completa em breve ⏳",
-      "price": "Em até 12x: Camping (2 ingressos) a partir de R$320 | Alojamentos cama solteiro (2 ingressos) a partir de R$500 | Alojamentos cama casal (2 ingressos) a partir de R$900",
-      "tickets": "Venda de ingressos: forronation.com/event/forro-do-cantinho-7-festival-forro-do-cantinho-30-anos-de-forro",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Passaportes a partir de R$320 | Confira lotes no site",
+      "tickets": "Venda de ingressos no link da bio",
       "extras": [
         "📍 Rua do Aviário, 33 - Xerém, Duque de Caxias/RJ",
-        "🏕️ Estrutura 24h em 27 mil m²: alojamentos com ar-condicionado, suítes, camping aberto e coberto, piscina, sauna e praça de alimentação (vagas limitadíssimas)",
         "💬 Grupo exclusivo: chat.whatsapp.com/CdpEsc83zcQ0RLDhLWIBrm"
       ],
-      "links": ["instagram.com/forrodocantinho"],
+      "links": [
+        "instagram.com/forrodocantinho"
+      ],
+      "id": "ev-cantinho-2027",
+      "isoStart": "20270904T150000",
+      "isoEnd": "20270907T200000",
       "image": "flyers/2027-09-04-7-festival-forro-do-cantinho.webp"
+    },
+    {
+      "month": "SETEMBRO 2027",
+      "dateText": "Sexta 10/09 a Domingo 12/09 🕙 Sem informação",
+      "type": "festival",
+      "title": "Baião BE Festival",
+      "venue": "Tanzpfeiler (Berna, Suíça)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (lotes de 2027 a abrir em CHF)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Dalmaziquai 69, 3005 Bern, Suíça"
+      ],
+      "links": [],
+      "id": "ev-baiao-be-festival-20270910",
+      "isoStart": "20270910T000000",
+      "isoEnd": "20270912T235900",
+      "image": "flyers/2027-09-10-baiao-be-festival.webp"
+    },
+    {
+      "month": "SETEMBRO 2027",
+      "dateText": "Sexta 24/09 a Domingo 26/09 🕙 Sem informação",
+      "type": "festival",
+      "title": "PD Experience London",
+      "venue": "Londres (Reino Unido)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (passes em GBP £ a anunciar)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Londres, Reino Unido (espaços da edição 2027 a confirmar pela organização)"
+      ],
+      "links": [],
+      "id": "ev-pd-experience-london-20270924",
+      "isoStart": "20270924T000000",
+      "isoEnd": "20270926T235900",
+      "image": "flyers/2027-09-24-pd-experience-london.webp"
+    },
+    {
+      "month": "OUTUBRO 2027",
+      "dateText": "Sexta 08/10 a Domingo 10/10 🕙 Sem informação",
+      "type": "festival",
+      "title": "Vira Forró Festival (1ª Edição)",
+      "venue": "Milão (Itália)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (lotes em EUR € a anunciar)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Milão, Lombardia, Itália (espaço a confirmar pela organização)"
+      ],
+      "links": [],
+      "id": "ev-vira-forro-festival-1-edicao-20271008",
+      "isoStart": "20271008T000000",
+      "isoEnd": "20271010T235900",
+      "image": "flyers/2027-10-08-vira-forro-festival-1-edicao.webp"
+    },
+    {
+      "month": "OUTUBRO 2027",
+      "dateText": "Sexta 15/10 a Domingo 17/10 🕙 Sem informação",
+      "type": "festival",
+      "title": "5º Forró Sevilla Festival",
+      "venue": "Sevilha (Espanha)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Sem informação (lotes em EUR € a anunciar)",
+      "tickets": "Venda de ingressos no link da bio",
+      "extras": [
+        "📍 Sevilha, Andaluzia, Espanha (espaços da edição 2027 a anunciar)"
+      ],
+      "links": [
+        "instagram.com/forrosevillafestival"
+      ],
+      "id": "ev-5-forro-sevilla-festival-20271015",
+      "isoStart": "20271015T000000",
+      "isoEnd": "20271017T235900",
+      "image": "flyers/2027-10-15-5-forro-sevilla-festival.webp"
+    },
+    {
+      "month": "DEZEMBRO 2027",
+      "dateText": "Quinta 30/12 a Domingo 02/01/2028 🕙 Sem informação",
+      "type": "festival",
+      "title": "Festival Baião da Virada",
+      "venue": "Fondation Le Camp (Vaumarcus, Suíça)",
+      "bands": [
+        "Sem informação"
+      ],
+      "djs": [
+        "Sem informação"
+      ],
+      "workshop": "Sem informação",
+      "price": "Referência de lotes (em EUR €): Early Bird Full Pass €130; Regular €145 (hospedagem e alimentação à parte)",
+      "tickets": "Venda de ingressos: linktr.ee/baiaodavirada",
+      "extras": [
+        "📍 Le Camp 1, 2028 Vaumarcus, Suíça"
+      ],
+      "links": [],
+      "id": "ev-festival-baiao-da-virada-20271230",
+      "isoStart": "20271230T000000",
+      "isoEnd": "20280102T235900",
+      "image": "flyers/2027-12-30-festival-baiao-da-virada.webp"
     }
   ]
 }
@@ -1667,6 +2654,9 @@
       save: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-ochre-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
       flame: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
       phone: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-ochre-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+      hourglass: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-ochre-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>`,
+      adult: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-terracotta-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 9.5 9 8.5v7"/><circle cx="14.5" cy="10" r="1.6"/><circle cx="14.5" cy="13.9" r="1.9"/></svg>`,
+      pointRight: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
       undo: `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 text-sand-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`
     };
 
@@ -1679,7 +2669,8 @@
         .replace(/💸/g, SVG_ICONS.price)
         .replace(/🎟️?/g, SVG_ICONS.ticket)
         .replace(/📅/g, SVG_ICONS.calendar)
-        .replace(/⏰|⏳|[\u{1F550}-\u{1F567}]/gu, SVG_ICONS.clock)
+        .replace(/⌛|⏳/g, SVG_ICONS.hourglass)
+        .replace(/⏰|[\u{1F550}-\u{1F567}]/gu, SVG_ICONS.clock)
         .replace(/🔗/g, SVG_ICONS.link)
         .replace(/📸/g, SVG_ICONS.instagram)
         .replace(/⭐|☆/g, SVG_ICONS.star)
@@ -1697,7 +2688,35 @@
         .replace(/🔥/g, SVG_ICONS.flame)
         .replace(/📲/g, SVG_ICONS.phone)
         .replace(/↩️?/g, SVG_ICONS.undo)
-        .replace(/⛱️?|ℹ️?/g, SVG_ICONS.info);
+        .replace(/[✓✔]️?/g, SVG_ICONS.check)
+        .replace(/🔞/g, SVG_ICONS.adult)
+        .replace(/👉/g, SVG_ICONS.pointRight)
+        .replace(/\uD83D[\uDD50-\uDD67]/g, SVG_ICONS.clock)
+        .replace(/⛱️?|ℹ️?/g, SVG_ICONS.info)
+        // Qualquer emoji que ainda não tenha SVG próprio é removido da tela
+        // (continua intacto na lista do WhatsApp, que não passa por aqui).
+        .replace(EMOJI_LEFTOVER_RE, '');
+    }
+
+    const EMOJI_LEFTOVER_RE = /(?![©®™])\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s?|[\uFE0F\u200D]/gu;
+    const EMOJI_DETECT_RE = /(?![©®™])\p{Extended_Pictographic}/u;
+
+    // Troca emojis vindos dos dados (bandas, local, preço, projetos etc.) por SVG em toda a tela.
+    function svgifyEmojiText(root = document.body) {
+      if (!root) return;
+      const skip = 'script,style,textarea,pre,input,#admin-modal,[data-keep-emoji]';
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => (!EMOJI_DETECT_RE.test(n.nodeValue) || (n.parentElement && n.parentElement.closest(skip)))
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        const span = document.createElement('span');
+        span.className = 'emoji-svg-text';
+        span.innerHTML = replaceEmojisWithSvg(escapeHtml(n.nodeValue));
+        n.replaceWith(span);
+      });
     }
 
     const PWA_LOGO_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 160'><rect width='192' height='160' rx='38' fill='%2312263A'/><g transform='translate(20, 14) scale(0.76)'><path d='M 168 140 H 156 C 148 140 144 136 138 128 C 132 120 125 117 115 116 C 106 115 97 109 88 107 C 79 105 69 109 60 115 C 51 121 46 130 40 137 C 34 143 24 140 23 133 C 22 128 26 121 31 113 L 96 20 C 98.5 16.5 101.5 16.5 104 20 L 168 127' fill='none' stroke='%23F6F4EF' stroke-width='5.6' stroke-linecap='round' stroke-linejoin='round'/><path d='M 65 105 V 94 L 86 87 V 81 C 86 78.2 88.2 76 91 76 C 93.8 76 96 78.2 96 81 V 90 H 111 V 107' fill='none' stroke='%23DFB15B' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M 97 62 C 102 62 106 64 109 68 C 112 64 116 62 121 62' fill='none' stroke='%23E06C53' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/></g></svg>`;
@@ -2084,7 +3103,7 @@
           <button type="button" data-remove-project-filter="${escapeHtml(chip.key)}" title="Remover ${escapeHtml(chip.label)}"
             class="active-filter-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest-900/90 hover:bg-terracotta-600 text-sand-50 text-[11px] font-semibold transition-colors shadow-xs">
             <span>${escapeHtml(chip.label)}</span>
-            <span aria-hidden="true" class="text-ochre-400 font-bold leading-none">×</span>
+            <svg class="w-3 h-3 shrink-0 text-ochre-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         `).join('');
       }
@@ -2322,6 +3341,66 @@
       imgEl.parentElement?.remove();
     }
 
+    // ===== Abrangência: Nacionais | Todos | Internacionais =====
+    const SCOPE_STORAGE_KEY = 'fc-scope';
+    const VALID_SCOPES = ['national', 'all', 'international'];
+    function loadSavedScope() {
+      try {
+        const saved = localStorage.getItem(SCOPE_STORAGE_KEY);
+        if (VALID_SCOPES.includes(saved)) return saved;
+      } catch (_) {}
+      return 'national';
+    }
+    function setScope(scope, { persist = true } = {}) {
+      if (!VALID_SCOPES.includes(scope)) return;
+      state.scope = scope;
+      if (persist) {
+        try { localStorage.setItem(SCOPE_STORAGE_KEY, scope); } catch (_) {}
+      }
+    }
+
+    // Países reconhecidos no campo de local (📌) ou endereço (📍). Brasil fica de fora de propósito.
+    const FOREIGN_COUNTRIES = [
+      'Portugal', 'Espanha', 'França', 'Alemanha', 'Suíça', 'Itália', 'Reino Unido', 'Inglaterra', 'Escócia', 'Irlanda',
+      'Bélgica', 'Holanda', 'Países Baixos', 'Luxemburgo', 'Áustria', 'Noruega', 'Suécia', 'Dinamarca', 'Finlândia', 'Islândia',
+      'Grécia', 'Polônia', 'República Tcheca', 'Tchéquia', 'Eslováquia', 'Hungria', 'Croácia', 'Eslovênia', 'Sérvia', 'Romênia',
+      'Bulgária', 'Estônia', 'Letônia', 'Lituânia', 'Malta', 'Chipre', 'Turquia', 'Israel', 'Marrocos', 'África do Sul',
+      'Austrália', 'Nova Zelândia', 'Estados Unidos', 'EUA', 'Canadá', 'México', 'Argentina', 'Uruguai', 'Paraguai', 'Chile',
+      'Bolívia', 'Peru', 'Colômbia', 'Venezuela', 'Equador', 'Cuba', 'Japão', 'China', 'Coreia do Sul', 'Índia', 'Tailândia',
+      'Singapura', 'Emirados Árabes', 'Rússia', 'Ucrânia'
+    ];
+    const COUNTRY_MATCHERS = FOREIGN_COUNTRIES.map(name => ({
+      name,
+      re: new RegExp(`(^|[^a-z])${name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()}($|[^a-z])`)
+    }));
+    const countryCache = new Map();
+    function getEventCountry(ev) {
+      if (!ev) return '';
+      const address = (ev.extras || []).find(x => /^📍/.test(x)) || '';
+      const key = `${ev.venue || ''}||${address}`;
+      if (countryCache.has(key)) return countryCache.get(key);
+      const haystacks = [ev.venue || '', address].map(s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+      let found = '';
+      for (const hay of haystacks) {
+        const m = COUNTRY_MATCHERS.find(c => c.re.test(hay));
+        if (m) { found = m.name; break; }
+      }
+      countryCache.set(key, found);
+      return found;
+    }
+    function isInternationalEvent(ev) {
+      return Boolean(getEventCountry(ev));
+    }
+    function matchesScope(ev, scope = state.scope) {
+      if (scope === 'all') return true;
+      return scope === 'international' ? isInternationalEvent(ev) : !isInternationalEvent(ev);
+    }
+
+    // Evento sem horário informado (ex.: "🕙 Sem informação") é tratado como de dia inteiro
+    function isAllDayEvent(ev) {
+      return !/\d{1,2}h/i.test(String(ev?.dateText || ''));
+    }
+
     let state = {
       events: [],
       favorites: [],
@@ -2336,10 +3415,13 @@
       viewMode: 'cards',
       onlyFavorites: false,
       hidePast: true,
+      scope: loadSavedScope(),
       lastUpdated: DEFAULT_LAST_UPDATED
     };
 
     let activeShareEventId = null;
+    let shareModalMode = 'event';
+    let pendingSharedRoteiroIds = null;
     let lastRenderedMonthsKey = '';
     let searchDebounceTimer = null;
     let deferredInstallPrompt = null;
@@ -2365,7 +3447,8 @@
 
       const results = [];
       const seen = new Set();
-      const baseEvents = state.hidePast ? state.events.filter(ev => !isEventPast(ev)) : state.events;
+      const scopedEvents = state.events.filter(ev => matchesScope(ev));
+      const baseEvents = state.hidePast ? scopedEvents.filter(ev => !isEventPast(ev)) : scopedEvents;
 
       baseEvents.forEach(ev => {
         (ev.bands || []).forEach(band => {
@@ -2542,34 +3625,28 @@
     function openExternalWhatsAppWithFallback(waUrl, fallbackMessage, successToastMsg) {
       let opened = false;
       try {
-        const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
-        opened = Boolean(win && !win.closed);
+        // Sem 'noopener' nas features: com ele o navegador sempre devolve null,
+        // o que fazia o site achar que o pop-up foi bloqueado (e abrir o WhatsApp duas vezes).
+        const win = window.open(waUrl, '_blank');
+        if (win) {
+          try { win.opener = null; } catch (_) {}
+          opened = true;
+        }
       } catch (err) {
         opened = false;
       }
 
       if (opened) {
         showToast(successToastMsg, SVG_ICONS.chat);
-        return;
+        return true;
       }
 
       // Fallback para PWA/mobile quando o bloqueador impede window.open após processamento
       copyTextToClipboard(
         fallbackMessage,
-        'Pop-up bloqueado: texto copiado e link direto preparado.',
+        'Pop-up bloqueado: texto copiado. Use o botão para abrir o WhatsApp.',
         SVG_ICONS.warning
       );
-
-      const link = document.createElement('a');
-      link.href = waUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.className = 'sr-only';
-      document.body.appendChild(link);
-      try {
-        link.click();
-      } catch (_) {}
-      link.remove();
 
       const targetModalId = document.getElementById('project-suggest-modal')?.classList.contains('flex')
         ? 'project-suggest-modal'
@@ -2580,10 +3657,11 @@
         banner.className = 'wa-fallback-banner bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-forest-900 flex flex-wrap items-center justify-between gap-2';
         banner.innerHTML = `
           <span>Seu navegador bloqueou a janela automática.</span>
-          <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold text-terracotta-600 underline">Abrir WhatsApp agora</a>
+          <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-terracotta-600 underline"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Abrir WhatsApp agora</span></a>
         `;
         container.prepend(banner);
       }
+      return false;
     }
 
     function normalizeText(str) {
@@ -2625,6 +3703,112 @@
       return `https://wa.me/5527995777297?text=${encodeURIComponent(message)}`;
     }
 
+    // ===== Fusos horários =====
+    // O horário escrito na lista é sempre o horário LOCAL do evento. Para saber "agora", "encerrado",
+    // conflitos e agenda, o site converte esse horário para um instante absoluto usando o fuso do lugar.
+    const COUNTRY_TIMEZONES = {
+      'Portugal': 'Europe/Lisbon', 'Espanha': 'Europe/Madrid', 'França': 'Europe/Paris', 'Alemanha': 'Europe/Berlin',
+      'Suíça': 'Europe/Zurich', 'Itália': 'Europe/Rome', 'Reino Unido': 'Europe/London', 'Inglaterra': 'Europe/London',
+      'Escócia': 'Europe/London', 'Irlanda': 'Europe/Dublin', 'Bélgica': 'Europe/Brussels', 'Holanda': 'Europe/Amsterdam',
+      'Países Baixos': 'Europe/Amsterdam', 'Luxemburgo': 'Europe/Luxembourg', 'Áustria': 'Europe/Vienna', 'Noruega': 'Europe/Oslo',
+      'Suécia': 'Europe/Stockholm', 'Dinamarca': 'Europe/Copenhagen', 'Finlândia': 'Europe/Helsinki', 'Islândia': 'Atlantic/Reykjavik',
+      'Grécia': 'Europe/Athens', 'Polônia': 'Europe/Warsaw', 'República Tcheca': 'Europe/Prague', 'Tchéquia': 'Europe/Prague',
+      'Eslováquia': 'Europe/Bratislava', 'Hungria': 'Europe/Budapest', 'Croácia': 'Europe/Zagreb', 'Eslovênia': 'Europe/Ljubljana',
+      'Sérvia': 'Europe/Belgrade', 'Romênia': 'Europe/Bucharest', 'Bulgária': 'Europe/Sofia', 'Estônia': 'Europe/Tallinn',
+      'Letônia': 'Europe/Riga', 'Lituânia': 'Europe/Vilnius', 'Malta': 'Europe/Malta', 'Chipre': 'Asia/Nicosia',
+      'Turquia': 'Europe/Istanbul', 'Israel': 'Asia/Jerusalem', 'Marrocos': 'Africa/Casablanca', 'África do Sul': 'Africa/Johannesburg',
+      'Austrália': 'Australia/Sydney', 'Nova Zelândia': 'Pacific/Auckland', 'Estados Unidos': 'America/New_York', 'EUA': 'America/New_York',
+      'Canadá': 'America/Toronto', 'México': 'America/Mexico_City', 'Argentina': 'America/Argentina/Buenos_Aires',
+      'Uruguai': 'America/Montevideo', 'Paraguai': 'America/Asuncion', 'Chile': 'America/Santiago', 'Bolívia': 'America/La_Paz',
+      'Peru': 'America/Lima', 'Colômbia': 'America/Bogota', 'Venezuela': 'America/Caracas', 'Equador': 'America/Guayaquil',
+      'Cuba': 'America/Havana', 'Japão': 'Asia/Tokyo', 'China': 'Asia/Shanghai', 'Coreia do Sul': 'Asia/Seoul', 'Índia': 'Asia/Kolkata',
+      'Tailândia': 'Asia/Bangkok', 'Singapura': 'Asia/Singapore', 'Emirados Árabes': 'Asia/Dubai', 'Rússia': 'Europe/Moscow',
+      'Ucrânia': 'Europe/Kyiv'
+    };
+    // Estados brasileiros fora do fuso de Brasília (pela sigla no local: "/AM", "/AC"...)
+    const BR_STATE_TIMEZONES = {
+      AM: 'America/Manaus', RR: 'America/Boa_Vista', RO: 'America/Porto_Velho', MT: 'America/Cuiaba',
+      MS: 'America/Campo_Grande', AC: 'America/Rio_Branco'
+    };
+    const DEFAULT_EVENT_TIMEZONE = 'America/Sao_Paulo';
+    const VIEWER_TIMEZONE = (() => {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || DEFAULT_EVENT_TIMEZONE; } catch (_) { return DEFAULT_EVENT_TIMEZONE; }
+    })();
+
+    function getEventTimeZone(ev) {
+      const country = getEventCountry(ev);
+      if (country) return COUNTRY_TIMEZONES[country] || DEFAULT_EVENT_TIMEZONE;
+      const address = (ev?.extras || []).find(x => /^📍/.test(x)) || '';
+      const m = `${ev?.venue || ''} ${address}`.match(/[\/\-–]\s*(AM|RR|RO|MT|MS|AC)\b/);
+      return m ? BR_STATE_TIMEZONES[m[1]] : DEFAULT_EVENT_TIMEZONE;
+    }
+
+    const tzFormatterCache = new Map();
+    function getTzFormatter(tz) {
+      if (!tzFormatterCache.has(tz)) {
+        tzFormatterCache.set(tz, new Intl.DateTimeFormat('en-US', {
+          timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }));
+      }
+      return tzFormatterCache.get(tz);
+    }
+    // Diferença (ms) entre o relógio do fuso e o UTC num dado instante
+    function getTzOffsetMs(utcMs, tz) {
+      try {
+        const parts = {};
+        getTzFormatter(tz).formatToParts(new Date(utcMs)).forEach(p => { parts[p.type] = p.value; });
+        const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+        return asUtc - Math.floor(utcMs / 1000) * 1000;
+      } catch (_) {
+        return -new Date(utcMs).getTimezoneOffset() * 60000;
+      }
+    }
+    // "20270514T190000" no fuso do evento -> instante absoluto (ms)
+    function isoToUtcMs(isoStr, tz) {
+      if (!isoStr || isoStr.length < 15) return null;
+      const wall = Date.UTC(+isoStr.slice(0, 4), +isoStr.slice(4, 6) - 1, +isoStr.slice(6, 8), +isoStr.slice(9, 11), +isoStr.slice(11, 13), +isoStr.slice(13, 15));
+      let utc = wall - getTzOffsetMs(wall, tz);
+      utc = wall - getTzOffsetMs(utc, tz); // segunda passada acerta a virada do horário de verão
+      return utc;
+    }
+    function getEventStartMs(ev) {
+      return isoToUtcMs(ev?.isoStart, getEventTimeZone(ev));
+    }
+    function getEventEndMs(ev) {
+      return isoToUtcMs(ev?.isoEnd, getEventTimeZone(ev)) ?? getEventStartMs(ev);
+    }
+    function formatUtcForCalendar(ms) {
+      return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+
+    // Linha "≈ 14h no seu horário" para eventos em outro fuso (só com horário definido)
+    function getViewerTimeHint(ev) {
+      if (isAllDayEvent(ev)) return '';
+      const tz = getEventTimeZone(ev);
+      const startMs = getEventStartMs(ev);
+      if (startMs == null || tz === VIEWER_TIMEZONE) return '';
+      if (getTzOffsetMs(startMs, tz) === getTzOffsetMs(startMs, VIEWER_TIMEZONE)) return '';
+      const parts = {};
+      try {
+        new Intl.DateTimeFormat('en-US', { timeZone: VIEWER_TIMEZONE, hourCycle: 'h23', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+          .formatToParts(new Date(startMs)).forEach(p => { parts[p.type] = p.value; });
+      } catch (_) { return ''; }
+      const lang = typeof currentLang === 'string' ? currentLang : 'pt';
+      const hh = String(+parts.hour % 24);
+      const time = lang === 'en' ? `${hh.padStart(2, '0')}:${parts.minute}` : `${hh}h${parts.minute === '00' ? '' : parts.minute}`;
+      const sameDay = `${parts.day}/${parts.month}` === `${ev.isoStart.slice(6, 8)}/${ev.isoStart.slice(4, 6)}`;
+      const wd = { pt: { Sun: 'dom', Mon: 'seg', Tue: 'ter', Wed: 'qua', Thu: 'qui', Fri: 'sex', Sat: 'sáb' },
+                   es: { Sun: 'dom', Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie', Sat: 'sáb' },
+                   en: { Sun: 'Sun', Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat' } }[lang] || {};
+      const dayPart = sameDay ? '' : `${wd[parts.weekday] || parts.weekday} ${parts.day}/${parts.month}, `;
+      const tpl = {
+        pt: `Horário local do evento · ≈ ${dayPart}${time} no seu horário`,
+        en: `Local event time · ≈ ${dayPart}${time} your time`,
+        es: `Hora local del evento · ≈ ${dayPart}${time} en tu horario`
+      };
+      return tpl[lang] || tpl.pt;
+    }
+
     function parseIsoDate(isoStr) {
       if (!isoStr || isoStr.length < 15) return null;
       const y = parseInt(isoStr.slice(0, 4), 10);
@@ -2637,6 +3821,7 @@
     }
 
     function getStartHour(ev) {
+      if (isAllDayEvent(ev)) return null;
       const start = parseIsoDate(ev.isoStart);
       if (start && !isNaN(start.getTime())) {
         return start.getHours();
@@ -2660,17 +3845,17 @@
     }
 
     function isEventPast(ev) {
-      const end = parseIsoDate(ev?.isoEnd) || parseIsoDate(ev?.isoStart);
-      if (!end || isNaN(end.getTime())) return false;
-      return end.getTime() < Date.now();
+      const endMs = getEventEndMs(ev);
+      if (endMs == null || isNaN(endMs)) return false;
+      return endMs < Date.now();
     }
 
     function getEventIntervalMs(ev) {
-      const start = parseIsoDate(ev?.isoStart);
-      if (!start || isNaN(start.getTime())) return null;
-      const startMs = start.getTime();
-      const end = parseIsoDate(ev?.isoEnd);
-      let endMs = end && !isNaN(end.getTime()) ? end.getTime() : (startMs + 4 * 3600000);
+      // Instantes absolutos: dois eventos em fusos diferentes são comparados corretamente
+      const startMs = getEventStartMs(ev);
+      if (startMs == null || isNaN(startMs)) return null;
+      const rawEnd = isoToUtcMs(ev?.isoEnd, getEventTimeZone(ev));
+      let endMs = rawEnd != null && !isNaN(rawEnd) ? rawEnd : (startMs + 4 * 3600000);
       if (endMs <= startMs) {
         endMs = startMs + 4 * 3600000;
       }
@@ -2719,8 +3904,11 @@
       const tomorrowEnd = todayStart + 2 * 86400000 - 1;
       const weekEnd = todayStart + 7 * 86400000 - 1;
 
-      if (end.getTime() < now.getTime()) return { label: 'Encerrado', cls: 'bg-stone-200 text-stone-600' };
-      if (start.getTime() <= now.getTime() && end.getTime() >= now.getTime()) {
+      // "Encerrado" e "Acontecendo agora" usam o instante real (fuso do evento); "Hoje/Amanhã" seguem a data do evento
+      const absStart = getEventStartMs(ev);
+      const absEnd = getEventEndMs(ev);
+      if (absEnd < now.getTime()) return { label: 'Encerrado', cls: 'bg-stone-200 text-stone-600' };
+      if (absStart <= now.getTime() && absEnd >= now.getTime()) {
         return {
           label: '<span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse shrink-0"></span><span>Acontecendo agora</span>',
           cls: 'bg-emerald-600 text-white'
@@ -2748,7 +3936,10 @@
     }
 
     function formatDatePillHtml(dateText) {
-      const cleaned = cleanDisplayDateText(dateText);
+      // "🕙 Sem informação" no horário não aparece na pílula de data
+      const cleaned = cleanDisplayDateText(dateText)
+        .replace(/\s*[\u{1F550}-\u{1F567}]?\s*sem informa[çc][ãa]o\s*/giu, ' ')
+        .trim();
       const clockSvg = '<svg class="w-3 h-3 text-ochre-400 shrink-0 inline-block -mt-0.5 mx-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
       return escapeHtml(cleaned).replace(/[\u{1F550}-\u{1F567}]/gu, clockSvg);
     }
@@ -2771,9 +3962,14 @@
         if (sharedIds) {
           const idsFromUrl = sharedIds.split(',').map(s => s.trim()).filter(Boolean);
           if (idsFromUrl.length > 0) {
+            const before = new Set(state.favorites);
             state.favorites = [...new Set([...state.favorites, ...idsFromUrl])];
             state.onlyFavorites = true;
+            pendingSharedRoteiroIds = idsFromUrl.filter(id => !before.has(id));
           }
+          // Limpa o #roteiro= da URL: senão, a cada recarga os eventos voltariam
+          // para o roteiro mesmo depois de a pessoa removê-los.
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
         }
 
         const savedVersion = localStorage.getItem(STORAGE_VERSION_KEY);
@@ -2802,6 +3998,18 @@
     }
 
     function syncFavoriteSnapshots() {
+      // Descarta ids que não existem na agenda nem no histórico salvo (ex.: link de roteiro antigo)
+      state.favorites = state.favorites.filter(id => state.events.some(e => e.id === id) || state.favoriteSnapshots[id]);
+      if (pendingSharedRoteiroIds) {
+        const added = pendingSharedRoteiroIds.filter(id => state.favorites.includes(id)).length;
+        pendingSharedRoteiroIds = null;
+        setTimeout(() => showToast(
+          added === 0 ? 'Você já tinha todos os bailes deste roteiro.'
+            : added === 1 ? '1 baile do roteiro compartilhado foi adicionado ao seu roteiro.'
+            : ({ en: `${added} events from the shared itinerary were added to yours.`, es: `${added} bailes del itinerario compartido se añadieron al tuyo.` }[currentLang]
+               || `${added} bailes do roteiro compartilhado foram adicionados ao seu roteiro.`),
+          '⭐'), 700);
+      }
       const activeIds = new Set(state.favorites);
       const cleanedSnapshots = {};
 
@@ -2890,8 +4098,10 @@
     }
 
     function getEventPriceCategory(ev) {
-      if (ev.type === 'festival') return 'festival';
       const p = normalizeText(ev.price || '');
+      // Passaporte = acesso ao evento inteiro ou a um pacote de dias: "passaporte", "Full Pass", "Party Pass", "School Pass", "Passes"...
+      if (p.startsWith('sem informacao')) return 'other';
+      if (/passaporte|passport|\bpass(es)?\b/.test(p)) return 'passport';
       if (p.includes('gratuit') || p.includes('free') || p.includes('sem entrada')) return 'free';
       const match = p.match(/r\$\s*(\d+)/);
       if (match) {
@@ -2905,11 +4115,14 @@
       return getEventPriceCategory(ev) === 'free';
     }
 
-    function getFilteredEvents() {
+    function getFilteredEvents(scopeOverride) {
       const q = normalizeText(state.searchQuery);
+      const scope = scopeOverride || state.scope;
       return state.events.filter(ev => {
         if (state.hidePast && isEventFromPreviousDay(ev) && isEventPast(ev)) return false;
         if (state.onlyFavorites && !state.favorites.includes(ev.id)) return false;
+        // No Meu Roteiro aparecem todos os salvos, de qualquer abrangência
+        if (!state.onlyFavorites && !matchesScope(ev, scope)) return false;
         if (state.activeMonth !== 'all' && ev.month !== state.activeMonth) return false;
 
         if (state.activeCategory === 'weekend') {
@@ -2927,6 +4140,8 @@
           if (!normalizeText(ev.venue).includes('serra')) return false;
         } else if (state.activeCategory === 'festival') {
           if (ev.type !== 'festival') return false;
+        } else if (state.activeCategory.startsWith('country:')) {
+          if (getEventCountry(ev) !== state.activeCategory.slice(8)) return false;
         }
 
         if (state.onlyWorkshop && !ev.workshop) return false;
@@ -2935,7 +4150,7 @@
           const cat = getEventPriceCategory(ev);
           if (state.activePrice === 'free' && cat !== 'free') return false;
           if (state.activePrice === 'upto30' && cat !== 'upto30' && cat !== 'free') return false;
-          if (state.activePrice === 'festival' && ev.type !== 'festival') return false;
+          if (state.activePrice === 'passport' && cat !== 'passport') return false;
         }
 
         if (!matchesStartPeriod(ev, state.activePeriod)) return false;
@@ -2958,6 +4173,35 @@
       });
     }
 
+    function updateScopeHint() {
+      const hint = document.getElementById('scope-hint');
+      if (!hint) return;
+      if (state.onlyFavorites || state.scope === 'all') { hint.classList.add('hidden'); return; }
+      const otherScope = state.scope === 'national' ? 'international' : 'national';
+      const otherCount = getFilteredEvents(otherScope).length;
+      if (!otherCount) { hint.classList.add('hidden'); return; }
+      const textEl = document.getElementById('scope-hint-text');
+      const btnLabel = document.getElementById('scope-hint-btn-label');
+      const lang = typeof currentLang === 'string' ? currentLang : 'pt';
+      const n = otherCount;
+      const texts = otherScope === 'international' ? {
+        pt: `Também há <strong>${n}</strong> ${n === 1 ? 'evento internacional' : 'eventos internacionais'} de forró na agenda${state.searchQuery.trim() ? ' com essa busca' : ''}.`,
+        en: `There ${n === 1 ? 'is' : 'are'} also <strong>${n}</strong> international forró ${n === 1 ? 'event' : 'events'} on the calendar.`,
+        es: `También hay <strong>${n}</strong> ${n === 1 ? 'evento internacional' : 'eventos internacionales'} de forró en la agenda.`
+      } : {
+        pt: `Você está vendo só os internacionais. Há <strong>${n}</strong> ${n === 1 ? 'evento nacional' : 'eventos nacionais'} na agenda.`,
+        en: `You're seeing international events only. There ${n === 1 ? 'is' : 'are'} <strong>${n}</strong> Brazilian ${n === 1 ? 'event' : 'events'} too.`,
+        es: `Estás viendo solo los internacionales. Hay <strong>${n}</strong> ${n === 1 ? 'evento nacional' : 'eventos nacionales'} en la agenda.`
+      };
+      const labels = otherScope === 'international'
+        ? { pt: 'Ver todos', en: 'See all', es: 'Ver todos' }
+        : { pt: 'Ver nacionais', en: 'See Brazilian', es: 'Ver nacionales' };
+      textEl.innerHTML = texts[lang] || texts.pt;
+      btnLabel.textContent = labels[lang] || labels.pt;
+      hint.dataset.targetScope = otherScope === 'international' ? 'all' : 'national';
+      hint.classList.remove('hidden');
+    }
+
     function updateRadarPista() {
       const bar = document.getElementById('radar-pista-bar');
       const txt = document.getElementById('radar-pista-text');
@@ -2967,9 +4211,10 @@
       const todayEnd = todayStart + 86400000 - 1;
       const weekEnd = todayStart + 7 * 86400000 - 1;
 
+      const scopedEvents = state.events.filter(ev => matchesScope(ev));
       const visibleEvents = state.hidePast
-        ? state.events.filter(ev => !(isEventFromPreviousDay(ev) && isEventPast(ev)))
-        : state.events;
+        ? scopedEvents.filter(ev => !(isEventFromPreviousDay(ev) && isEventPast(ev)))
+        : scopedEvents;
       const todayCount = visibleEvents.filter(ev => {
         const s = parseIsoDate(ev.isoStart);
         return s && s.getTime() >= todayStart && s.getTime() <= todayEnd;
@@ -2989,7 +4234,9 @@
     }
 
     function renderMonthFilters() {
-      const months = [...new Set(state.events.map(e => e.month))];
+      const monthSource = state.onlyFavorites ? state.events : state.events.filter(ev => matchesScope(ev));
+      const months = [...new Set(monthSource.map(e => e.month))];
+      if (state.activeMonth !== 'all' && !months.includes(state.activeMonth)) state.activeMonth = 'all';
       const key = months.join('|') + '::' + state.activeMonth;
       if (key === lastRenderedMonthsKey) return;
       lastRenderedMonthsKey = key;
@@ -3087,10 +4334,79 @@
       });
     }
 
+    // Barra horizontal rolável no desktop: setas, roda do mouse e arrastar (igual à barra de meses)
+    function updateCategoryScrollUI() {
+      const bar = document.getElementById('category-filters');
+      if (!bar) return;
+      const maxScroll = Math.max(0, bar.scrollWidth - bar.clientWidth);
+      const canLeft = bar.scrollLeft > 4;
+      const canRight = bar.scrollLeft < maxScroll - 4;
+      ['category-scroll-left', 'category-fade-left'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('opacity-0', !canLeft);
+        el.classList.toggle('pointer-events-none', !canLeft || id.includes('fade'));
+      });
+      ['category-scroll-right', 'category-fade-right'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('opacity-0', !canRight);
+        el.classList.toggle('pointer-events-none', !canRight || id.includes('fade'));
+      });
+    }
+
+    function initCategoryScrollControls() {
+      const bar = document.getElementById('category-filters');
+      if (!bar || bar.dataset.scrollInit === '1') return;
+      bar.dataset.scrollInit = '1';
+      let isDragging = false, hasDragged = false, startX = 0, startScrollLeft = 0;
+      bar.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDragging = true; hasDragged = false;
+        startX = e.pageX; startScrollLeft = bar.scrollLeft;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const walk = (e.pageX - startX) * 1.25;
+        if (Math.abs(walk) > 4) hasDragged = true;
+        bar.scrollLeft = startScrollLeft - walk;
+      });
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (hasDragged) {
+          bar.dataset.suppressClick = '1';
+          setTimeout(() => { delete bar.dataset.suppressClick; }, 0);
+        }
+      });
+      bar.addEventListener('wheel', (e) => {
+        if (bar.scrollWidth <= bar.clientWidth) return;
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (delta !== 0) { e.preventDefault(); bar.scrollLeft += delta; }
+      }, { passive: false });
+      bar.addEventListener('scroll', updateCategoryScrollUI, { passive: true });
+      window.addEventListener('resize', updateCategoryScrollUI, { passive: true });
+      document.getElementById('category-scroll-left')?.addEventListener('click', () => bar.scrollBy({ left: -220, behavior: 'smooth' }));
+      document.getElementById('category-scroll-right')?.addEventListener('click', () => bar.scrollBy({ left: 220, behavior: 'smooth' }));
+      requestAnimationFrame(updateCategoryScrollUI);
+    }
+
+    function nextDateYmd(ymd) {
+      const d = new Date(parseInt(ymd.slice(0, 4), 10), parseInt(ymd.slice(4, 6), 10) - 1, parseInt(ymd.slice(6, 8), 10) + 1);
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function buildGoogleCalendarUrl(ev) {
-      const start = (ev && typeof ev.isoStart === 'string' && ev.isoStart.trim()) ? ev.isoStart.trim() : '';
+      let start = (ev && typeof ev.isoStart === 'string' && ev.isoStart.trim()) ? ev.isoStart.trim() : '';
       if (!start) return '';
-      const end = (ev && typeof ev.isoEnd === 'string' && ev.isoEnd.trim()) ? ev.isoEnd.trim() : start;
+      let end = (ev && typeof ev.isoEnd === 'string' && ev.isoEnd.trim()) ? ev.isoEnd.trim() : start;
+      if (isAllDayEvent(ev)) {
+        start = start.slice(0, 8);
+        end = nextDateYmd(end.slice(0, 8));
+      } else {
+        start = formatUtcForCalendar(getEventStartMs(ev));
+        end = formatUtcForCalendar(getEventEndMs(ev));
+      }
       const details = [
         ev.bands?.length ? `Atrações: ${ev.bands.join(', ')}` : '',
         ev.djs?.length ? `DJs: ${ev.djs.join(', ')}` : '',
@@ -3179,7 +4495,7 @@
       const weekEnd = todayStart + 7 * 86400000 - 1;
       const weekEvents = state.events.filter(ev => {
         const s = parseIsoDate(ev.isoStart);
-        return s && !isEventPast(ev) && s.getTime() <= weekEnd;
+        return s && !isEventPast(ev) && s.getTime() <= weekEnd && !isInternationalEvent(ev);
       });
       if (weekEvents.length === 0) return 'Nenhum forró confirmado para os próximos 7 dias no momento.';
       const blocks = weekEvents.map(ev => formatEventToWhatsAppBlock(ev, false)).join('\n\n');
@@ -3192,8 +4508,14 @@
         if (!ev.isoStart) return;
         lines.push('BEGIN:VEVENT');
         lines.push(`UID:${ev.id}@forrocapixaba.com.br`);
-        lines.push(`DTSTART:${ev.isoStart}`);
-        lines.push(`DTEND:${ev.isoEnd || ev.isoStart}`);
+        if (isAllDayEvent(ev)) {
+          lines.push(`DTSTART;VALUE=DATE:${ev.isoStart.slice(0, 8)}`);
+          lines.push(`DTEND;VALUE=DATE:${nextDateYmd((ev.isoEnd || ev.isoStart).slice(0, 8))}`);
+        } else {
+          // Em UTC: o calendário de cada pessoa converte para o fuso dela
+          lines.push(`DTSTART:${formatUtcForCalendar(getEventStartMs(ev))}`);
+          lines.push(`DTEND:${formatUtcForCalendar(getEventEndMs(ev))}`);
+        }
         lines.push(`SUMMARY:${ev.title.replace(/,/g, '\\,')}`);
         lines.push(`LOCATION:${(ev.venue || '').replace(/,/g, '\\,')}`);
         lines.push(`URL:https://forrocapixaba.com.br/#evento=${encodeURIComponent(ev.id)}`);
@@ -3217,10 +4539,30 @@
       showToast('Arquivo de agenda (.ics) baixado!', '📅');
     }
 
+    function isNoInfoValue(v) {
+      return normalizeText(String(v || '')).replace(/[^a-z ]/g, '').trim() === 'sem informacao';
+    }
+    // Cópia do evento só para exibição no card: some com campos "Sem informação" (a lista do WhatsApp continua igual)
+    function getCardDisplayEvent(ev) {
+      const cleanList = arr => (arr || []).filter(x => !isNoInfoValue(x));
+      return {
+        ...ev,
+        bands: cleanList(ev.bands),
+        djs: cleanList(ev.djs),
+        workshop: isNoInfoValue(ev.workshop) ? '' : ev.workshop,
+        price: isNoInfoValue(ev.price) ? '' : ev.price,
+        tickets: isNoInfoValue(ev.tickets) ? '' : ev.tickets,
+        extras: (ev.extras || []).filter(x => !isNoInfoValue(String(x).replace(/^\S+\s*/, '')))
+      };
+    }
+
     function renderEventCard(ev) {
+      ev = getCardDisplayEvent(ev);
       const isFav = state.favorites.includes(ev.id);
       const badge = getTemporalBadge(ev);
       const isFest = ev.type === 'festival';
+      const country = getEventCountry(ev);
+      const isIntl = Boolean(country);
       const isFree = isFreeEvent(ev);
       const reportUrl = buildReportWhatsAppUrl(ev);
       const fallbackLogo = getFallbackLogo(ev);
@@ -3251,7 +4593,7 @@
         ? `<div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-700"><span class="inline-flex items-center">${SVG_ICONS.headphones}</span>${ev.djs.map(d => `<button type="button" data-artist="${escapeHtml(d)}" class="artist-chip px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(d)}</button>`).join('')}</div>`
         : '';
       const workshopHtml = ev.workshop
-        ? `<div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-700"><span class="inline-flex items-center">${SVG_ICONS.workshop}</span><button type="button" data-artist="${escapeHtml(ev.workshop)}" class="artist-chip px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(ev.workshop)}</button></div>`
+        ? `<div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-700"><span class="inline-flex items-center">${SVG_ICONS.workshop}</span>${splitBandsValue(ev.workshop).map(w => `<button type="button" data-artist="${escapeHtml(w)}" class="artist-chip px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(w)}</button>`).join('')}</div>`
         : '';
       const priceHtml = ev.price
         ? `<p class="text-xs text-stone-700 flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.price}</span><span>${linkifyText(ev.price)}</span></p>`
@@ -3263,8 +4605,10 @@
         ? `<div class="space-y-1 pt-1">${ev.extras.map(ex => `<p class="text-xs text-stone-600 leading-relaxed">${replaceEmojisWithSvg(linkifyText(ex))}</p>`).join('')}</div>`
         : '';
 
-      const linkButtonsHtml = (ev.links && ev.links.length)
-        ? ev.links.map(l => {
+      // Esconde só perfis incompletos (ex.: "instagram.com" sem o @); sites como "forrodouro.com" continuam
+      const usefulLinks = (ev.links || []).filter(l => !/^(https?:\/\/)?(www\.)?(instagram|facebook)\.com\/?$/i.test(String(l).trim()));
+      const linkButtonsHtml = usefulLinks.length
+        ? usefulLinks.map(l => {
             const label = formatLinkLabel(l);
             const isIg = label.startsWith('@');
             return `<a href="${formatLinkHref(l)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-terracotta-500/10 hover:border-terracotta-500/40 text-forest-900 border border-sand-200 text-xs font-semibold transition-colors">${isIg ? SVG_ICONS.instagram : SVG_ICONS.link}<span>${escapeHtml(label)}</span></a>`;
@@ -3290,8 +4634,10 @@
                   <span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>
                   ${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ''}
                   ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ''}
+                  ${isIntl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-forest-900/10 text-forest-900 border border-forest-900/20"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : ''}
                   ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
                 </div>
+                ${(() => { const hint = getViewerTimeHint(ev); return hint ? `<p class="viewer-time-hint inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500"><svg class="w-3 h-3 shrink-0 text-ochre-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${escapeHtml(hint)}</span></p>` : ''; })()}
                 <h3 class="font-display text-lg sm:text-xl font-bold text-forest-900 leading-snug pt-0.5">${escapeHtml(ev.title)}</h3>
                 <p class="text-xs sm:text-sm font-medium text-stone-600 flex items-start gap-1"><span class="mt-0.5">${SVG_ICONS.venue}</span><span>${escapeHtml(ev.venue)}</span></p>
               </div>
@@ -3342,6 +4688,7 @@
             class="open-card-from-compact min-w-0 flex-1 space-y-0.5 cursor-pointer group">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="inline-flex items-center flex-wrap gap-x-1 text-[11px] font-bold text-terracotta-600 leading-snug">${formatDatePillHtml(ev.dateText)}</span>
+              ${(() => { const country = getEventCountry(ev); return country ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-forest-900/10 text-forest-900"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : ''; })()}
               ${badge ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
             </div>
             <p class="text-sm font-bold text-forest-900 group-hover:text-terracotta-600 transition-colors truncate">${escapeHtml(ev.title)}</p>
@@ -3477,15 +4824,51 @@
       }
     }
 
+    let lastCountryPillsKey = '';
+    const CITY_FILTERS = ['vitoria', 'vilavelha', 'serra'];
+    function getScopeCountries() {
+      if (state.scope === 'national') return [];
+      const counts = new Map();
+      state.events.forEach(ev => {
+        if (state.hidePast && isEventPast(ev)) return;
+        const c = getEventCountry(ev);
+        if (c) counts.set(c, (counts.get(c) || 0) + 1);
+      });
+      // Países com mais eventos primeiro
+      return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt')).map(([c]) => c);
+    }
+    function renderCountryPills() {
+      const holder = document.getElementById('country-pills');
+      const showCities = state.scope !== 'international';
+      document.querySelectorAll('#category-filters .filter-pill').forEach(b => {
+        if (CITY_FILTERS.includes(b.dataset.filter)) b.style.display = showCities ? '' : 'none';
+      });
+      // Filtro de cidade/país que não existe mais na abrangência atual volta para "Todos"
+      const countries = getScopeCountries();
+      if (!showCities && CITY_FILTERS.includes(state.activeCategory)) state.activeCategory = 'all';
+      if (state.activeCategory.startsWith('country:') && !countries.includes(state.activeCategory.slice(8))) state.activeCategory = 'all';
+      if (!holder) return;
+      const key = countries.join('|');
+      if (key === lastCountryPillsKey) return;
+      lastCountryPillsKey = key;
+      requestAnimationFrame(updateCategoryScrollUI);
+      holder.innerHTML = countries.map(c => `<button type="button" data-filter="country:${escapeHtml(c)}" class="filter-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold">${escapeHtml(c)}</button>`).join('');
+    }
+
     function syncFilterPillsVisualState() {
+      renderCountryPills();
       document.querySelectorAll('#category-filters .filter-pill').forEach(b => {
         const active = b.dataset.filter === state.activeCategory;
         const isWeekend = b.dataset.filter === 'weekend';
         b.className = `filter-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors border ${active ? 'bg-terracotta-500 text-white border-transparent shadow-sm' : isWeekend ? 'bg-ochre-400/25 text-forest-900 hover:bg-ochre-400/40 border-ochre-500/40' : 'bg-sand-100 text-stone-700 hover:bg-sand-200 border-sand-200'}`;
       });
+      // "Até R$30" não faz sentido para preços em euro, libra etc.: some no modo Internacionais
+      const upto30Btn = document.querySelector('.price-pill[data-price="upto30"]');
+      if (upto30Btn) upto30Btn.style.display = state.scope === 'international' ? 'none' : '';
+      if (state.scope === 'international' && state.activePrice === 'upto30') state.activePrice = 'all';
       document.querySelectorAll('.price-pill').forEach(b => {
         const active = b.dataset.price === state.activePrice;
-        b.className = `price-pill px-2.5 py-1 rounded-lg text-xs font-semibold ${active ? 'bg-forest-900 text-white' : 'bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200'}`;
+        b.className = `price-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold ${active ? 'bg-forest-900 text-white' : 'bg-sand-100 text-stone-700 hover:bg-sand-200 border border-sand-200'}`;
       });
       document.querySelectorAll('.period-pill').forEach(b => {
         const active = b.dataset.period === state.activePeriod;
@@ -3508,6 +4891,12 @@
       if (state.activeWeekday !== 'all') extraCount++;
       if (state.activeMonth !== 'all') extraCount++;
       if (state.onlyWorkshop) extraCount++;
+      if (state.scope !== 'national') extraCount++;
+      document.querySelectorAll('.scope-btn').forEach(b => {
+        const active = b.dataset.scope === state.scope;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.className = `scope-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs transition-all ${active ? 'font-bold bg-white text-forest-900 shadow-xs' : 'font-semibold text-stone-600 hover:text-stone-900'}`;
+      });
       const extraBadge = document.getElementById('active-extra-filters-badge');
       if (extraCount > 0) {
         extraBadge.textContent = extraCount;
@@ -3564,6 +4953,9 @@
 
     function getActiveFiltersSummary() {
       const chips = [];
+      if (state.scope !== 'national') {
+        chips.push({ key: 'scope', label: state.scope === 'all' ? 'Nacionais + Internacionais' : 'Internacionais' });
+      }
       if (state.onlyFavorites) {
         chips.push({ key: 'favorites', label: t('fav', 'Bailes Favoritos') });
       }
@@ -3575,7 +4967,7 @@
           serra: 'Serra',
           festival: 'Festival'
         };
-        chips.push({ key: 'category', label: catLabels[state.activeCategory] || state.activeCategory });
+        chips.push({ key: 'category', label: catLabels[state.activeCategory] || state.activeCategory.replace(/^country:/, '') });
       }
       if (state.activeMonth !== 'all') {
         chips.push({ key: 'month', label: `Mês: ${state.activeMonth}` });
@@ -3595,7 +4987,7 @@
         chips.push({ key: 'period', label: `Início: ${periodLabels[state.activePeriod] || state.activePeriod}` });
       }
       if (state.activePrice !== 'all') {
-        const priceLabels = { free: 'Gratuito', upto30: 'Até R$30', festival: 'Festival' };
+        const priceLabels = { free: 'Gratuito', upto30: 'Até R$30', passport: 'Passaporte' };
         chips.push({ key: 'price', label: `Preço: ${priceLabels[state.activePrice] || state.activePrice}` });
       }
       if (state.onlyWorkshop) {
@@ -3622,7 +5014,7 @@
         <button type="button" data-remove-filter="${escapeHtml(chip.key)}" title="Remover ${escapeHtml(chip.label)}"
           class="active-filter-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest-900/90 hover:bg-terracotta-600 text-sand-50 text-[11px] font-semibold transition-colors shadow-xs">
           <span>${escapeHtml(chip.label)}</span>
-          <span aria-hidden="true" class="text-ochre-400 font-bold leading-none">×</span>
+          <svg class="w-3 h-3 shrink-0 text-ochre-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       `).join('');
       bar.classList.remove('hidden');
@@ -3637,6 +5029,7 @@
       else if (key === 'period') state.activePeriod = 'all';
       else if (key === 'price') state.activePrice = 'all';
       else if (key === 'workshop') state.onlyWorkshop = false;
+      else if (key === 'scope') setScope('national');
       renderApp();
     }
 
@@ -3732,10 +5125,58 @@
       const ev = state.events.find(x => x.id === evId) || state.favoriteSnapshots[evId];
       if (!ev) return;
       activeShareEventId = ev.id;
+      setShareModalMode('event');
       const titleEl = document.getElementById('share-modal-title');
       const subEl = document.getElementById('share-modal-subtitle');
       if (titleEl) titleEl.textContent = ev.title;
       if (subEl) subEl.textContent = `${cleanDisplayDateText(ev.dateText)} • ${ev.venue || ''}`;
+      openModal('share-modal');
+    }
+
+    function setShareModalMode(mode) {
+      shareModalMode = mode;
+      document.getElementById('share-copy-link-btn')?.classList.toggle('hidden', mode !== 'event');
+      document.getElementById('share-copy-roteiro-link-btn')?.classList.toggle('hidden', mode !== 'roteiro');
+    }
+
+    function getShareableRoteiroEvents() {
+      return getAllFavoriteEventObjects()
+        .filter(ev => !isEventPast(ev))
+        .sort((a, b) => {
+          const ta = parseIsoDate(a.isoStart)?.getTime() || 0;
+          const tb = parseIsoDate(b.isoStart)?.getTime() || 0;
+          return ta - tb;
+        });
+    }
+
+    function buildRoteiroUrl(favObjs) {
+      const idsParam = favObjs.map(ev => encodeURIComponent(ev.id)).join(',');
+      return `${window.location.origin}${window.location.pathname}#roteiro=${idsParam}`;
+    }
+
+    function buildRoteiroWhatsAppText(favObjs) {
+      const blocks = favObjs.map(ev => formatEventToWhatsAppBlock(ev, true)).join('\n\n');
+      return `⭐ *Meu Roteiro no Forró Capixaba*\n\n${blocks}\n\n🔗 Abrir meu roteiro no site: ${buildRoteiroUrl(favObjs)}`.normalize('NFC');
+    }
+
+    function openRoteiroShareModal() {
+      const favObjs = getShareableRoteiroEvents();
+      if (!favObjs.length) {
+        return showToast(state.favorites.length ? 'Nenhum evento futuro salvo no roteiro.' : 'Nenhum evento salvo no roteiro.', '⚠️');
+      }
+      activeShareEventId = null;
+      setShareModalMode('roteiro');
+      const titleEl = document.getElementById('share-modal-title');
+      const subEl = document.getElementById('share-modal-subtitle');
+      const n = favObjs.length;
+      const sub = {
+        pt: `${n} ${n === 1 ? 'baile salvo' : 'bailes salvos'} a partir de hoje`,
+        en: `${n} saved ${n === 1 ? 'event' : 'events'} from today on`,
+        es: `${n} ${n === 1 ? 'baile guardado' : 'bailes guardados'} desde hoy`
+      };
+      const title = { pt: 'Compartilhar meu roteiro', en: 'Share my itinerary', es: 'Compartir mi itinerario' };
+      if (titleEl) titleEl.textContent = title[currentLang] || title.pt;
+      if (subEl) subEl.textContent = sub[currentLang] || sub.pt;
       openModal('share-modal');
     }
 
@@ -3776,6 +5217,7 @@
       }
 
       const filtered = getFilteredEvents();
+      updateScopeHint();
       const counterEl = document.getElementById('events-counter');
       if (counterEl) {
         counterEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'evento' : 'eventos'}`;
@@ -3844,7 +5286,7 @@
       const startDd = String(parseInt(dateMatches[0][1], 10)).padStart(2, '0');
       const startMm = String(parseInt(dateMatches[0][2], 10)).padStart(2, '0');
       const timeMatch = (dateText || '').match(/(\d{1,2})h(\d{2})?/i);
-      const hh = timeMatch ? String(parseInt(timeMatch[1], 10)).padStart(2, '0') : '20';
+      const hh = timeMatch ? String(parseInt(timeMatch[1], 10)).padStart(2, '0') : '00';
       const min = timeMatch && timeMatch[2] ? timeMatch[2] : '00';
       const isoStart = `${startYear}${startMm}${startDd}T${hh}${min}00`;
 
@@ -4121,6 +5563,12 @@
         targetId = match[1];
       }
       if (!targetId) return;
+      const targetEv = state.events.find(e => e.id === targetId);
+      if (targetEv && !matchesScope(targetEv)) {
+        // Link de evento fora da abrangência atual: mostra "Todos" só nesta visita
+        setScope('all', { persist: false });
+        renderApp();
+      }
       setTimeout(() => {
         const el = document.getElementById(`card-${targetId}`);
         if (el) {
@@ -4167,13 +5615,13 @@
     };
     // Textos fixos dos modais: [português, inglês, espanhol (null = igual ao português)].
     // Nomes de casas, projetos, bandas, DJs e exemplos de locais ficam em português.
-    const MODAL_TEXT_ROWS = [["Compartilhar evento", "Share event", "Compartir evento"], ["Copiar link direto do card", "Copy direct link to card", "Copiar enlace directo de la tarjeta"], ["Copiar texto para WhatsApp", "Copy text for WhatsApp", null], ["Projetos de Forró Ativos", "Active Forró Projects", "Proyectos de Forró Activos"], ["Escolas, treinos livres e grupos regulares no ES", "Schools, open practice sessions and regular groups in ES", "Escuelas, entrenamientos libres y grupos regulares en ES"], ["Buscar projeto, professor, bairro ou cidade...", "Search project, teacher, neighborhood or city...", "Buscar proyecto, profesor, barrio o ciudad..."], ["Filtros", "Filters", null], ["Acesso:", "Access:", "Acceso:"], ["Todos", "All", null], ["Gratuito", "Free", null], ["Contribuição", "Donation-based", "Contribución"], ["Mensalidade / Avulso", "Monthly / Drop-in", "Mensualidad / Suelto"], ["Dia:", "Day:", "Día:"], ["Qualquer", "Any", "Cualquiera"], ["Seg", "Mon", "Lun"], ["Ter", "Tue", "Mar"], ["Qua", "Wed", "Mié"], ["Qui", "Thu", "Jue"], ["Sex", "Fri", "Vie"], ["Sáb", "Sat", null], ["Limpar filtros", "Clear filters", "Limpiar filtros"], ["+ Sugerir ou atualizar projeto", "+ Suggest or update a project", "+ Sugerir o actualizar proyecto"], ["Sugerir ou Atualizar Projeto", "Suggest or Update a Project", "Sugerir o Actualizar Proyecto"], ["Preencha os campos para enviar formatado no WhatsApp", "Fill in the fields to send it formatted via WhatsApp", "Completa los campos para enviarlo formateado por WhatsApp"], ["Tipo de envio", "Submission type", "Tipo de envío"], ["Novo projeto", "New project", "Nuevo proyecto"], ["Atualização", "Update", "Actualización"], ["1. Cidade *", "1. City *", "1. Ciudad *"], ["Projeto existente (opcional para preencher base)", "Existing project (optional, to pre-fill)", "Proyecto existente (opcional, para rellenar la base)"], ["Selecione um projeto para atualizar...", "Select a project to update...", "Selecciona un proyecto para actualizar..."], ["2. Nome do projeto *", "2. Project name *", "2. Nombre del proyecto *"], ["3a. Local / Espaço", "3a. Venue / Space", "3a. Lugar / Espacio"], ["3b. Endereço completo (se tiver)", "3b. Full address (if available)", "3b. Dirección completa (si la tienes)"], ["4. Dias e horários", "4. Days and times", "4. Días y horarios"], ["5. Professor(es) / responsável(eis)", "5. Teacher(s) / person(s) in charge", "5. Profesor(es) / responsable(s)"], ["6. Acesso / valor", "6. Access / price", "6. Acceso / valor"], ["O que mudou? (atualização)", "What changed? (update)", "¿Qué cambió? (actualización)"], ["Prévia formatada para WhatsApp", "Formatted WhatsApp preview", "Vista previa formateada para WhatsApp"], ["Copiar texto", "Copy text", null], ["Cancelar", "Cancel", null], ["Enviar pelo WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp"], ["Sobre o Forró Capixaba", "About Forró Capixaba", "Acerca de Forró Capixaba"], ["Desde 2017 conectando quem dança pé de serra no ES", "Connecting pé de serra dancers in ES since 2017", "Conectando desde 2017 a quienes bailan pé de serra en ES"], ["O que é", "What it is", "Qué es"], ["História & Curadoria", "History & Curation", "Historia y Curaduría"], ["Fechar", "Close", "Cerrar"], ["Instalar Forró Capixaba", "Install Forró Capixaba", null], ["Acesse a agenda como um app na tela inicial", "Access the schedule as an app on your home screen", "Accede a la agenda como una app en la pantalla de inicio"], ["Seu navegador permite instalar o app com um toque.", "Your browser lets you install the app with one tap.", "Tu navegador permite instalar la app con un toque."], ["Instalar agora", "Install now", "Instalar ahora"], ["No iPhone (Safari):", "On iPhone (Safari):", "En iPhone (Safari):"], ["No Android (Chrome):", "On Android (Chrome):", "En Android (Chrome):"], ["1. Abra o link publicado em", "1. Open the published link over", "1. Abre el enlace publicado en"], ["no Safari.", "in Safari.", "en Safari."], ["2. Toque em", "2. Tap", "2. Toca"], ["Compartilhar", "Share", "Compartir"], ["3. Role e toque em", "3. Scroll down and tap", "3. Desplázate y toca"], ["“Adicionar à Tela de Início”", "“Add to Home Screen”", "“Añadir a pantalla de inicio”"], ["4. Confirme tocando em", "4. Confirm by tapping", "4. Confirma tocando"], ["Adicionar", "Add", "Añadir"], ["no Chrome (não funciona como arquivo local", "in Chrome (it doesn’t work as a local file", "en Chrome (no funciona como archivo local"], ["2. Toque nos", "2. Tap the", "2. Toca los"], ["3 pontinhos (", "3 dots (", "3 puntitos ("], ["3. Selecione", "3. Select", "3. Selecciona"], ["“Instalar aplicativo”", "“Install app”", "“Instalar aplicación”"], ["ou", "or", "o"], ["“Adicionar à tela inicial”", "“Add to Home screen”", "“Añadir a pantalla de inicio”"], ["Entendi!", "Got it!", "¡Entendido!"], ["Contato", "Contact", "Contacto"], ["Dúvidas, parcerias ou sugestões para a agenda", "Questions, partnerships or suggestions for the schedule", "Dudas, alianzas o sugerencias para la agenda"], ["Sugerir Evento", "Suggest Event", "Sugerir evento"], ["Preencha os dados para enviar formatado no WhatsApp", "Fill in the details to send it formatted via WhatsApp", "Completa los datos para enviarlo formateado por WhatsApp"], ["1. Nome do evento *", "1. Event name *", "1. Nombre del evento *"], ["2. Data e horário *", "2. Date and time *", "2. Fecha y hora *"], ["3. Local / Cidade *", "3. Venue / City *", "3. Lugar / Ciudad *"], ["4. Valor / Ingressos", "4. Price / Tickets", "4. Valor / Entradas"], ["5. Bandas / Atrações", "5. Bands / Acts", "5. Bandas / Atracciones"], ["6. DJs / Aulão", "6. DJs / Group dance class", "6. DJs / Clase grupal"], ["7. Instagram / Link de ingressos", "7. Instagram / Ticket link", "7. Instagram / Enlace de entradas"], ["Observações (endereço, promoções, etc.)", "Notes (address, promotions, etc.)", "Observaciones (dirección, promociones, etc.)"], ["Limpar Meu Roteiro?", "Clear My Itinerary?", "¿Limpiar Mi Itinerario?"], ["Isso vai remover todos os eventos que você marcou com estrela neste aparelho. Deseja continuar?", "This will remove all events you starred on this device. Do you want to continue?", "Esto eliminará todos los eventos que marcaste con estrella en este dispositivo. ¿Deseas continuar?"], ["Sim, limpar tudo", "Yes, clear everything", "Sí, limpiar todo"], ["Ex.: Terça 19h | Quinta 19h", "e.g.: Tuesday 7pm | Thursday 7pm", "Ej.: Martes 19h | Jueves 19h"], ["Ex.: Gratuito, contribuição, mensalidade, avulso", "e.g.: Free, donation-based, monthly, drop-in", "Ej.: Gratuito, contribución, mensualidad, suelto"], ["Ex.: Sábado 26/12 às 20h", "e.g.: Saturday 26/12 at 8pm", "Ej.: Sábado 26/12 a las 20h"], ["Ex.: Gratuito, R$20 antecipado", "e.g.: Free, R$20 in advance", "Ej.: Gratuito, R$20 anticipada"], ["Ex.: DJ Lara Aredes; Aulão às 19h", "e.g.: DJ Lara Aredes; group class at 7pm", "Ej.: DJ Lara Aredes; clase grupal a las 19h"]];
+    const MODAL_TEXT_ROWS = [["Compartilhar evento", "Share event", "Compartir evento"], ["Copiar link direto do card", "Copy direct link to card", "Copiar enlace directo de la tarjeta"], ["Copiar texto para WhatsApp", "Copy text for WhatsApp", null], ["Projetos de Forró Ativos", "Active Forró Projects", "Proyectos de Forró Activos"], ["Escolas, treinos livres e grupos regulares no ES", "Schools, open practice sessions and regular groups in ES", "Escuelas, entrenamientos libres y grupos regulares en ES"], ["Buscar projeto, professor, bairro ou cidade...", "Search project, teacher, neighborhood or city...", "Buscar proyecto, profesor, barrio o ciudad..."], ["Filtros", "Filters", null], ["Acesso:", "Access:", "Acceso:"], ["Todos", "All", null], ["Gratuito", "Free", null], ["Contribuição", "Donation-based", "Contribución"], ["Mensalidade / Avulso", "Monthly / Drop-in", "Mensualidad / Suelto"], ["Dia:", "Day:", "Día:"], ["Qualquer", "Any", "Cualquiera"], ["Seg", "Mon", "Lun"], ["Ter", "Tue", "Mar"], ["Qua", "Wed", "Mié"], ["Qui", "Thu", "Jue"], ["Sex", "Fri", "Vie"], ["Sáb", "Sat", null], ["Limpar filtros", "Clear filters", "Limpiar filtros"], ["Sugerir ou atualizar projeto", "Suggest or update a project", "Sugerir o actualizar proyecto"], ["Sugerir ou Atualizar Projeto", "Suggest or Update a Project", "Sugerir o Actualizar Proyecto"], ["Preencha os campos para enviar formatado no WhatsApp", "Fill in the fields to send it formatted via WhatsApp", "Completa los campos para enviarlo formateado por WhatsApp"], ["Tipo de envio", "Submission type", "Tipo de envío"], ["Novo projeto", "New project", "Nuevo proyecto"], ["Atualização", "Update", "Actualización"], ["1. Cidade *", "1. City *", "1. Ciudad *"], ["Projeto existente (opcional para preencher base)", "Existing project (optional, to pre-fill)", "Proyecto existente (opcional, para rellenar la base)"], ["Selecione um projeto para atualizar...", "Select a project to update...", "Selecciona un proyecto para actualizar..."], ["2. Nome do projeto *", "2. Project name *", "2. Nombre del proyecto *"], ["3a. Local / Espaço", "3a. Venue / Space", "3a. Lugar / Espacio"], ["3b. Endereço completo (se tiver)", "3b. Full address (if available)", "3b. Dirección completa (si la tienes)"], ["4. Dias e horários", "4. Days and times", "4. Días y horarios"], ["5. Professor(es) / responsável(eis)", "5. Teacher(s) / person(s) in charge", "5. Profesor(es) / responsable(s)"], ["6. Acesso / valor", "6. Access / price", "6. Acceso / valor"], ["O que mudou? (atualização)", "What changed? (update)", "¿Qué cambió? (actualización)"], ["Prévia formatada para WhatsApp", "Formatted WhatsApp preview", "Vista previa formateada para WhatsApp"], ["Copiar texto", "Copy text", null], ["Cancelar", "Cancel", null], ["Enviar pelo WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp"], ["Sobre o Forró Capixaba", "About Forró Capixaba", "Acerca de Forró Capixaba"], ["Desde 2017 conectando quem dança pé de serra no ES", "Connecting pé de serra dancers in ES since 2017", "Conectando desde 2017 a quienes bailan pé de serra en ES"], ["O que é", "What it is", "Qué es"], ["História & Curadoria", "History & Curation", "Historia y Curaduría"], ["Fechar", "Close", "Cerrar"], ["Instalar Forró Capixaba", "Install Forró Capixaba", null], ["Acesse a agenda como um app na tela inicial", "Access the schedule as an app on your home screen", "Accede a la agenda como una app en la pantalla de inicio"], ["Seu navegador permite instalar o app com um toque.", "Your browser lets you install the app with one tap.", "Tu navegador permite instalar la app con un toque."], ["Instalar agora", "Install now", "Instalar ahora"], ["No iPhone (Safari):", "On iPhone (Safari):", "En iPhone (Safari):"], ["No Android (Chrome):", "On Android (Chrome):", "En Android (Chrome):"], ["1. Abra o link publicado em", "1. Open the published link over", "1. Abre el enlace publicado en"], ["no Safari.", "in Safari.", "en Safari."], ["2. Toque em", "2. Tap", "2. Toca"], ["Compartilhar", "Share", "Compartir"], ["3. Role e toque em", "3. Scroll down and tap", "3. Desplázate y toca"], ["“Adicionar à Tela de Início”", "“Add to Home Screen”", "“Añadir a pantalla de inicio”"], ["4. Confirme tocando em", "4. Confirm by tapping", "4. Confirma tocando"], ["Adicionar", "Add", "Añadir"], ["no Chrome (não funciona como arquivo local", "in Chrome (it doesn’t work as a local file", "en Chrome (no funciona como archivo local"], ["2. Toque nos", "2. Tap the", "2. Toca los"], ["3 pontinhos (", "3 dots (", "3 puntitos ("], ["3. Selecione", "3. Select", "3. Selecciona"], ["“Instalar aplicativo”", "“Install app”", "“Instalar aplicación”"], ["ou", "or", "o"], ["“Adicionar à tela inicial”", "“Add to Home screen”", "“Añadir a pantalla de inicio”"], ["Entendi!", "Got it!", "¡Entendido!"], ["Contato", "Contact", "Contacto"], ["Dúvidas, parcerias ou sugestões para a agenda", "Questions, partnerships or suggestions for the schedule", "Dudas, alianzas o sugerencias para la agenda"], ["Sugerir Evento", "Suggest Event", "Sugerir evento"], ["Preencha os dados para enviar formatado no WhatsApp", "Fill in the details to send it formatted via WhatsApp", "Completa los datos para enviarlo formateado por WhatsApp"], ["1. Nome do evento *", "1. Event name *", "1. Nombre del evento *"], ["2. Data e horário *", "2. Date and time *", "2. Fecha y hora *"], ["3. Local / Cidade *", "3. Venue / City *", "3. Lugar / Ciudad *"], ["4. Valor / Ingressos", "4. Price / Tickets", "4. Valor / Entradas"], ["5. Bandas / Atrações", "5. Bands / Acts", "5. Bandas / Atracciones"], ["6. DJs / Aulão", "6. DJs / Group dance class", "6. DJs / Clase grupal"], ["7. Instagram / Link de ingressos", "7. Instagram / Ticket link", "7. Instagram / Enlace de entradas"], ["Observações (endereço, promoções, etc.)", "Notes (address, promotions, etc.)", "Observaciones (dirección, promociones, etc.)"], ["Limpar Meu Roteiro?", "Clear My Itinerary?", "¿Limpiar Mi Itinerario?"], ["Isso vai remover todos os eventos que você marcou com estrela neste aparelho. Deseja continuar?", "This will remove all events you starred on this device. Do you want to continue?", "Esto eliminará todos los eventos que marcaste con estrella en este dispositivo. ¿Deseas continuar?"], ["Sim, limpar tudo", "Yes, clear everything", "Sí, limpiar todo"], ["Ex.: Terça 19h | Quinta 19h", "e.g.: Tuesday 7pm | Thursday 7pm", "Ej.: Martes 19h | Jueves 19h"], ["Ex.: Gratuito, contribuição, mensalidade, avulso", "e.g.: Free, donation-based, monthly, drop-in", "Ej.: Gratuito, contribución, mensualidad, suelto"], ["Ex.: Sábado 26/12 às 20h", "e.g.: Saturday 26/12 at 8pm", "Ej.: Sábado 26/12 a las 20h"], ["Ex.: Gratuito, R$20 antecipado", "e.g.: Free, R$20 in advance", "Ej.: Gratuito, R$20 anticipada"], ["Ex.: DJ Lara Aredes; Aulão às 19h", "e.g.: DJ Lara Aredes; group class at 7pm", "Ej.: DJ Lara Aredes; clase grupal a las 19h"]];
     const TEXT_MAP = { en: {}, es: {} };
     MODAL_TEXT_ROWS.forEach(([pt, en, es]) => { TEXT_MAP.en[pt] = en; if (es) TEXT_MAP.es[pt] = es; });
     const PH_PREFIX = { en: 'e.g.:', es: 'Ej.:' };
     const TEXT_ORIG = new WeakMap();
 
-    const MAIN_TEXT_ROWS = [["Voltar ao topo", "Back to top", "Volver arriba"], ["Ver data da última atualização", "See last update date", "Ver fecha de la última actualización"], ["Menu principal", "Main menu", "Menú principal"], ["Agenda", "Schedule", null], ["Projetos", "Projects", "Proyectos"], ["Sobre", "About", "Acerca de"], ["Comunidade", "Community", "Comunidad"], ["Instalar App", "Install App", "Instalar app"], ["Abrir menu", "Open menu", "Abrir menú"], ["Limpar busca", "Clear search", "Limpiar búsqueda"], ["Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados"], ["Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario"], ["Lista", "List", null], ["Casas", "Venues", null], ["Preço:", "Price:", "Precio:"], ["Até R$30", "Up to R$30", "Hasta R$30"], ["Com Aulão", "With group class", "Con clase grupal"], ["Início:", "Start:", "Inicio:"], ["Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59"], ["Dia", "Day", "Día"], ["Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59"], ["Matinê", "Matinee", "Matiné"], ["Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h"], ["Noite", "Evening", "Noche"], ["Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda"], ["Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha"], ["Filtrando por:", "Filtering by:", null], ["Filtros ativos", "Active filters", "Filtros activos"], ["Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros"], ["Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos"], ["Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo."], ["Ver todos os eventos", "See all events", "Ver todos los eventos"], ["Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario"], ["Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario."], ["Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular"], ["Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp."], ["Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos"], ["Nenhum forró encontrado", "No forró found", "Ningún forró encontrado"], ["Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio."], ["Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES"], ["Curadoria voluntária de eventos e festivais de Forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de Forró"], ["Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?"], ["Entre em contato!", "Get in touch!", "¡Ponte en contacto!"], ["— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados."], ["Versão:", "Version:", "Versión:"], ["Acontecendo agora", "Happening now", "Ocurriendo ahora"], ["Hoje", "Today", "Hoy"], ["Amanhã", "Tomorrow", "Mañana"], ["Nesta semana", "This week", "Esta semana"], ["Encerrado", "Ended", "Finalizado"], ["Adicionar à agenda", "Add to calendar", "Añadir al calendario"], ["Data a confirmar", "Date TBC", "Fecha por confirmar"], ["Ver flyer", "View flyer", null], ["Reportar atualização", "Report an update", "Reportar actualización"], ["Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo"], ["Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar"], ["Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)"], ["Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario"], ["Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario"], ["Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos"], ["Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador."], ["Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!"], ["Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto."], ["Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento."], ["Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!"], ["Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!"], ["Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario."], ["Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario."], ["Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario"], ["Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!"], ["Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!"], ["Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!"], ["Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!"], ["Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..."], ["Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..."]];
+    const MAIN_TEXT_ROWS = [["Onde:", "Where:", "Dónde:"], ["Nacionais", "Brazil", "Nacionales"], ["Internacionais", "International", "Internacionales"], ["Nacionais + Internacionais", "Brazil + International", "Nacionales + Internacionales"], ["Passaporte", "Passport", "Pasaporte"], ["Abrangência dos eventos", "Event scope", "Alcance de los eventos"], ["Copiar link do roteiro", "Copy itinerary link", "Copiar enlace del itinerario"], ["Link do roteiro copiado!", "Itinerary link copied!", "¡Enlace del itinerario copiado!"], ["Roteiro copiado! Agora é só colar no WhatsApp.", "Itinerary copied! Just paste it on WhatsApp.", "¡Itinerario copiado! Solo pégalo en WhatsApp."], ["Você já tinha todos os bailes deste roteiro.", "You already had all events from this itinerary.", "Ya tenías todos los bailes de este itinerario."], ["1 baile do roteiro compartilhado foi adicionado ao seu roteiro.", "1 event from the shared itinerary was added to yours.", "1 baile del itinerario compartido se añadió al tuyo."], ["Pop-up bloqueado: texto copiado. Use o botão para abrir o WhatsApp.", "Pop-up blocked: text copied. Use the button to open WhatsApp.", "Ventana bloqueada: texto copiado. Usa el botón para abrir WhatsApp."], ["Voltar ao topo", "Back to top", "Volver arriba"], ["Ver data da última atualização", "See last update date", "Ver fecha de la última actualización"], ["Menu principal", "Main menu", "Menú principal"], ["Agenda", "Schedule", null], ["Projetos", "Projects", "Proyectos"], ["Sobre", "About", "Acerca de"], ["Comunidade", "Community", "Comunidad"], ["Instalar App", "Install App", "Instalar app"], ["Abrir menu", "Open menu", "Abrir menú"], ["Limpar busca", "Clear search", "Limpiar búsqueda"], ["Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados"], ["Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario"], ["Lista", "List", null], ["Casas", "Venues", null], ["Preço:", "Price:", "Precio:"], ["Até R$30", "Up to R$30", "Hasta R$30"], ["Com Aulão", "With group class", "Con clase grupal"], ["Início:", "Start:", "Inicio:"], ["Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59"], ["Dia", "Day", "Día"], ["Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59"], ["Matinê", "Matinee", "Matiné"], ["Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h"], ["Noite", "Evening", "Noche"], ["Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda"], ["Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha"], ["Filtrando por:", "Filtering by:", null], ["Filtros ativos", "Active filters", "Filtros activos"], ["Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros"], ["Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos"], ["Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo."], ["Ver todos os eventos", "See all events", "Ver todos los eventos"], ["Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario"], ["Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario."], ["Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular"], ["Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp."], ["Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos"], ["Nenhum forró encontrado", "No forró found", "Ningún forró encontrado"], ["Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio."], ["Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES"], ["Curadoria voluntária de eventos e festivais de Forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de Forró"], ["Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?"], ["Entre em contato!", "Get in touch!", "¡Ponte en contacto!"], ["— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados."], ["Versão:", "Version:", "Versión:"], ["Acontecendo agora", "Happening now", "Ocurriendo ahora"], ["Hoje", "Today", "Hoy"], ["Amanhã", "Tomorrow", "Mañana"], ["Nesta semana", "This week", "Esta semana"], ["Encerrado", "Ended", "Finalizado"], ["Adicionar à agenda", "Add to calendar", "Añadir al calendario"], ["Data a confirmar", "Date TBC", "Fecha por confirmar"], ["Ver flyer", "View flyer", null], ["Reportar atualização", "Report an update", "Reportar actualización"], ["Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo"], ["Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar"], ["Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)"], ["Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario"], ["Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario"], ["Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos"], ["Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador."], ["Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!"], ["Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto."], ["Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento."], ["Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!"], ["Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!"], ["Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario."], ["Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario."], ["Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario"], ["Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!"], ["Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!"], ["Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!"], ["Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!"], ["Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..."], ["Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..."]];
     MAIN_TEXT_ROWS.forEach(([pt, en, es]) => { TEXT_MAP.en[pt] = en; if (es) TEXT_MAP.es[pt] = es; });
 
     const RULE_WORDS = {
@@ -4220,7 +5668,7 @@
 
     function translateDom(lang) {
       const map = TEXT_MAP[lang] || {};
-      const skip = '[data-i18n],script,style,#admin-modal,#toast';
+      const skip = '[data-i18n],script,style,#admin-modal,#toast,#scope-hint,.viewer-time-hint';
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode: n => (n.parentElement && n.parentElement.closest(skip)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
       });
@@ -4269,6 +5717,17 @@
         el.setAttribute('placeholder', v);
       });
     }
+
+    // Troca emojis por SVG sempre que algo é redesenhado
+    ['renderApp', 'renderProjectsModal', 'renderSearchSuggestions', 'renderProjectSuggestions', 'openModal', 'openShareModal'].forEach(fnName => {
+      const original = window[fnName];
+      if (typeof original !== 'function') return;
+      window[fnName] = function (...args) {
+        const result = original.apply(this, args);
+        try { svgifyEmojiText(); } catch (e) {}
+        return result;
+      };
+    });
 
     // Reaplica a tradução sempre que a tela é redesenhada
     ['renderApp', 'renderProjectsModal', 'openModal'].forEach(fnName => {
@@ -4555,8 +6014,9 @@
         }
         const msg = buildFormattedProjectWhatsAppMessage();
         const waUrl = `https://wa.me/5527995777297?text=${encodeURIComponent(msg)}`;
-        openExternalWhatsAppWithFallback(waUrl, msg, 'Abrindo WhatsApp com a sugestão formatada...');
-        closeModal('project-suggest-modal');
+        if (openExternalWhatsAppWithFallback(waUrl, msg, 'Abrindo WhatsApp com a sugestão formatada...')) {
+          closeModal('project-suggest-modal');
+        }
       });
 
       ['ev-sug-title', 'ev-sug-date', 'ev-sug-venue', 'ev-sug-price', 'ev-sug-bands', 'ev-sug-djs', 'ev-sug-links', 'ev-sug-notes'].forEach(id => {
@@ -4575,8 +6035,9 @@
         }
         const msg = buildFormattedEventWhatsAppMessage();
         const waUrl = `https://wa.me/5527995777297?text=${encodeURIComponent(msg)}`;
-        openExternalWhatsAppWithFallback(waUrl, msg, 'Abrindo WhatsApp com o evento formatado...');
-        closeModal('event-suggest-modal');
+        if (openExternalWhatsAppWithFallback(waUrl, msg, 'Abrindo WhatsApp com o evento formatado...')) {
+          closeModal('event-suggest-modal');
+        }
       });
       document.getElementById('trigger-native-install')?.addEventListener('click', async () => {
         if (!deferredInstallPrompt) return;
@@ -4596,7 +6057,22 @@
         closeModal('share-modal');
       });
 
+      document.getElementById('share-copy-roteiro-link-btn')?.addEventListener('click', async () => {
+        const favObjs = getShareableRoteiroEvents();
+        if (!favObjs.length) return closeModal('share-modal');
+        await copyTextToClipboard(buildRoteiroUrl(favObjs), 'Link do roteiro copiado!', '🔗');
+        closeModal('share-modal');
+      });
+
       document.getElementById('share-copy-whatsapp-btn')?.addEventListener('click', async () => {
+        if (shareModalMode === 'roteiro') {
+          const favObjs = getShareableRoteiroEvents();
+          if (favObjs.length) {
+            await copyTextToClipboard(buildRoteiroWhatsAppText(favObjs), 'Roteiro copiado! Agora é só colar no WhatsApp.', SVG_ICONS.chat);
+          }
+          closeModal('share-modal');
+          return;
+        }
         if (!activeShareEventId) return;
         const ev = state.events.find(x => x.id === activeShareEventId) || state.favoriteSnapshots[activeShareEventId];
         if (!ev) return;
@@ -4705,6 +6181,7 @@
       document.addEventListener('click', (e) => {
         const catBtn = e.target.closest('.filter-pill');
         if (catBtn) {
+          if (document.getElementById('category-filters')?.dataset.suppressClick === '1') return;
           const val = catBtn.dataset.filter;
           state.activeCategory = (state.activeCategory === val && val !== 'all') ? 'all' : val;
           renderApp();
@@ -4740,6 +6217,12 @@
         if (weekdayBtn) {
           const val = weekdayBtn.dataset.weekday;
           state.activeWeekday = (state.activeWeekday === val && val !== 'all') ? 'all' : val;
+          renderApp();
+          return;
+        }
+        const scopeBtn = e.target.closest('.scope-btn');
+        if (scopeBtn) {
+          setScope(scopeBtn.dataset.scope);
           renderApp();
           return;
         }
@@ -4794,19 +6277,9 @@
         renderApp();
         showToast('Meu Roteiro limpo!', '🗑️');
       });
-      const shareFavsFn = async () => {
+      const shareFavsFn = () => {
         trackGoal('click-compartilhar-roteiro');
-        const favObjs = getAllFavoriteEventObjects();
-        if (!favObjs.length) return showToast('Nenhum evento salvo no roteiro.', '⚠️');
-        const blocks = favObjs.map(ev => formatEventToWhatsAppBlock(ev, true)).join('\n\n');
-        const idsParam = favObjs.map(ev => encodeURIComponent(ev.id)).join(',');
-        const roteiroUrl = `${window.location.origin}${window.location.pathname}#roteiro=${idsParam}`;
-        const text = `⭐ *Meu Roteiro no Forró Capixaba*\n\n${blocks}\n\n🔗 Abrir meu roteiro no site: ${roteiroUrl}`.normalize('NFC');
-        await copyTextToClipboard(
-          text,
-          'Roteiro copiado com link interativo! Agora é só colar no WhatsApp.',
-          SVG_ICONS.chat
-        );
+        openRoteiroShareModal();
       };
       const downloadFavsIcsFn = () => {
         trackGoal('click-exportar-ics');
@@ -4853,6 +6326,7 @@
         state.activeWeekday = 'all';
         state.onlyWorkshop = false;
         state.onlyFavorites = false;
+        setScope('national');
         searchInput.value = '';
         clearSearch.classList.add('hidden');
         hideSearchSuggestions();
@@ -4860,6 +6334,12 @@
         renderApp();
       };
       document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
+      document.getElementById('scope-hint-btn')?.addEventListener('click', () => {
+        const target = document.getElementById('scope-hint')?.dataset.targetScope || 'all';
+        setScope(target);
+        renderApp();
+        document.getElementById('events-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       document.getElementById('clear-advanced-filters-btn')?.addEventListener('click', resetAllFilters);
 
       document.getElementById('events-container').addEventListener('keydown', (e) => {
@@ -5231,6 +6711,7 @@
     loadState();
     initEvents();
     initMonthsScrollControls();
+    initCategoryScrollControls();
     renderApp();
     applyLanguage(currentLang, { persist: false });
     handleDeepLinkEventAnchor();
