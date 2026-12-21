@@ -77,6 +77,21 @@
     .brand-title{font-family:'Young Serif',serif;font-weight:400;font-size:30px;line-height:.98;margin:0;letter-spacing:0;color:#fff}
     @media (max-width:374px){.brand-title{font-size:27px}}
     @media (min-width:640px){.brand-title{font-size:40px}}
+    /* Folhinha de data nos cards */
+    .fc-date-row { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 4px; }
+    .fc-date-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-bottom: 2px; }
+    .fc-sheet-one, .fc-sheet-pair { flex: none; display: flex; }
+    .fc-sheet { width: 60px; border: 1px solid #ECE8E0; border-radius: 16px; overflow: hidden; background: #fff; text-align: center; box-shadow: 0 2px 0 #ECE8E0; }
+    .fc-sheet-wd { background: #E06C53; color: #fff; font: 800 10px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: 1.2px; padding: 5px 0 4px; }
+    .fc-sheet-dd { font: 400 28px/1 'Young Serif', serif; color: #12263A; padding-top: 6px; }
+    .fc-sheet-mm { font: 800 11px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: 1.5px; color: rgba(18, 38, 58, .65); padding: 3px 0 7px; }
+    .fc-sheet-pair .fc-sheet { width: 52px; }
+    .fc-sheet-pair .fc-sheet-dd { font-size: 24px; }
+    .fc-sheet-pair .fc-sheet:first-child { border-radius: 16px 0 0 16px; border-right: 1px dashed #D6CFC2; }
+    .fc-sheet-pair .fc-sheet:last-child { border-radius: 0 16px 16px 0; border-left: 0; }
+    .fc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .fc-date-side .rounded-full { white-space: nowrap; }
+    .fc-date-time { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 12px; font-weight: 600; color: #57534e; line-height: 1.3; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes targetPulse {
@@ -3316,29 +3331,30 @@
       });
     }
     // Mapa de logos padrão por evento/casa (usado automaticamente quando o flyer não existe em flyers/)
+    // Pasta: logos/eventos/<nome>.webp (logos de projetos ficam em logos/projetos/)
     const FALLBACK_LOGOS = [
       // Casas e eventos recorrentes (ES)
-      { match: /bombarcarioca|bombar\s*carioca/i, src: 'logos/bombar-carioca.webp' },
-      { match: /forrozada/i, src: 'logos/forrozada-boa.webp' },
-      { match: /recreio\s*dos\s*olhos/i, src: 'logos/recreio-dos-olhos.webp' },
-      { match: /mafua|parque\s*costeiro/i, src: 'logos/mafua.webp' },
-      { match: /forronobeco|forro\s*no\s*beco/i, src: 'logos/forro-no-beco.webp' },
-      { match: /acasamae|casa\s*mae/i, src: 'logos/casa-mae.webp' },
-      { match: /forrodocorreria|correria/i, src: 'logos/forro-do-correria.webp' },
-      { match: /forronamarina|marina\s*bay/i, src: 'logos/forro-na-marina.webp' },
-      { match: /aloha|laje027/i, src: 'logos/laje027.webp' },
-      { match: /forrodopraia|oasis\s*beach/i, src: 'logos/forro-do-praia.webp' },
-      { match: /forrodocanto|taiko/i, src: 'logos/forro-do-canto.webp' },
-      { match: /forrovixbotequim|vix\s*botequim/i, src: 'logos/forro-vix-botequim.webp' },
-      { match: /forrodeck16|deck\s*16/i, src: 'logos/forro-deck-16.webp' },
-      { match: /festdeck16/i, src: 'logos/fest-deck-16.webp' },
+      { match: /bombarcarioca|bombar\s*carioca/i, src: 'logos/eventos/bombar-carioca.webp' },
+      { match: /forrozada/i, src: 'logos/eventos/forrozada-boa.webp' },
+      { match: /recreio\s*dos\s*olhos/i, src: 'logos/eventos/recreio-dos-olhos.webp' },
+      { match: /mafua|parque\s*costeiro/i, src: 'logos/eventos/mafua.webp' },
+      { match: /forronobeco|forro\s*no\s*beco/i, src: 'logos/eventos/forro-no-beco.webp' },
+      { match: /acasamae|casa\s*mae/i, src: 'logos/eventos/casa-mae.webp' },
+      { match: /forrodocorreria|correria/i, src: 'logos/eventos/forro-do-correria.webp' },
+      { match: /forronamarina|marina\s*bay/i, src: 'logos/eventos/forro-na-marina.webp' },
+      { match: /aloha|laje027/i, src: 'logos/eventos/laje027.webp' },
+      { match: /forrodopraia|oasis\s*beach/i, src: 'logos/eventos/forro-do-praia.webp' },
+      { match: /forrodocanto|taiko/i, src: 'logos/eventos/forro-do-canto.webp' },
+      { match: /forrovixbotequim|vix\s*botequim/i, src: 'logos/eventos/forro-vix-botequim.webp' },
+      { match: /forrodeck16|deck\s*16/i, src: 'logos/eventos/forro-deck-16.webp' },
+      { match: /festdeck16/i, src: 'logos/eventos/fest-deck-16.webp' },
       // Festivais e viagens
-      { match: /benditoforro|bendito\s*forro/i, src: 'logos/bendito-forro.webp' },
-      { match: /oficialfenfit|bar\s*forro/i, src: 'logos/bar-forro-itaunas.webp' },
-      { match: /buracodotatu|paraiso\s*alucinado/i, src: 'logos/buraco-do-tatu.webp' },
-      { match: /festivaldealdeia|aldeia\s*velha/i, src: 'logos/aldeia-velha.webp' },
-      { match: /forrotripsp|praia\s*do\s*sono|forro\s*de\s*verao/i, src: 'logos/forro-de-verao.webp' },
-      { match: /forrodocantinho|cantinho/i, src: 'logos/forro-do-cantinho.webp' }
+      { match: /benditoforro|bendito\s*forro/i, src: 'logos/eventos/bendito-forro.webp' },
+      { match: /oficialfenfit|bar\s*forro/i, src: 'logos/eventos/bar-forro-itaunas.webp' },
+      { match: /buracodotatu|paraiso\s*alucinado/i, src: 'logos/eventos/buraco-do-tatu.webp' },
+      { match: /festivaldealdeia|aldeia\s*velha/i, src: 'logos/eventos/aldeia-velha.webp' },
+      { match: /forrotripsp|praia\s*do\s*sono|forro\s*de\s*verao/i, src: 'logos/eventos/forro-de-verao.webp' },
+      { match: /forrodocantinho|cantinho/i, src: 'logos/eventos/forro-do-cantinho.webp' }
     ];
 
     function getFallbackLogo(ev) {
@@ -3357,6 +3373,13 @@
     }
 
     function handleFlyerError(imgEl) {
+      // Transição: se a logo ainda estiver na pasta antiga (logos/ sem subpasta), tenta lá antes de desistir
+      const currentSrc = imgEl.getAttribute('src') || '';
+      if (/(^|\/)logos\/eventos\//.test(currentSrc) && imgEl.getAttribute('data-legacy-tried') !== '1') {
+        imgEl.setAttribute('data-legacy-tried', '1');
+        imgEl.src = currentSrc.replace('logos/eventos/', 'logos/');
+        return;
+      }
       const fallback = imgEl.getAttribute('data-fallback-src');
       const alreadyTriedFallback = imgEl.getAttribute('data-fallback-tried') === '1';
 
@@ -3984,6 +4007,40 @@
         };
       }
       return null;
+    }
+
+    // ===== Folhinha de data nos cards (para voltar à pílula antiga, troque para false) =====
+    const USE_DATE_SHEET = true;
+    const SHEET_WEEKDAYS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+    const SHEET_MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+    function buildDateSheet(ev) {
+      const start = parseIsoDate(ev && ev.isoStart);
+      if (!start || isNaN(start.getTime())) return null;
+      const end = parseIsoDate(ev.isoEnd);
+      const dayMs = 86400000;
+      const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      let endDay = null;
+      if (end && !isNaN(end.getTime())) {
+        const e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+        const diff = Math.round((e - startDay) / dayMs);
+        // Varar a madrugada (termina no dia seguinte antes do meio-dia) não conta como evento de vários dias
+        const overnight = diff === 1 && end.getHours() < 12;
+        if (diff >= 1 && !overnight) endDay = e;
+      }
+      const leaf = d => `<div class="fc-sheet"><div class="fc-sheet-wd">${SHEET_WEEKDAYS[d.getDay()]}</div><div class="fc-sheet-dd">${String(d.getDate()).padStart(2, '0')}</div><div class="fc-sheet-mm">${SHEET_MONTHS[d.getMonth()]}</div></div>`;
+      const sheetHtml = endDay
+        ? `<div class="fc-sheet-pair" aria-hidden="true">${leaf(startDay)}${leaf(endDay)}</div>`
+        : `<div class="fc-sheet-one" aria-hidden="true">${leaf(startDay)}</div>`;
+      const clean = cleanDisplayDateText(ev.dateText || '').replace(/\s*[\u{1F550}-\u{1F567}]?\s*sem informa[çc][ãa]o\s*/giu, ' ');
+      const times = clean.match(/\d{1,2}h\d{0,2}/g) || [];
+      const clockSvg = '<svg class="w-3.5 h-3.5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+      let timeInner;
+      if (!times.length) timeInner = '<span>Horário a confirmar</span>';
+      else if (endDay) timeInner = `<span>Abre</span> ${times[0]}${times[1] ? ` · <span>fecha</span> ${times[1]}` : ''}`;
+      else timeInner = times[1] ? `<span>${times[0]} às ${times[1]}</span>` : times[0];
+      // Texto completo para leitores de tela (a folhinha é decorativa)
+      const srText = `<span class="fc-sr">${escapeHtml(clean.replace(/[\u{1F550}-\u{1F567}]/gu, '').replace(/\s+/g, ' ').trim())}</span>`;
+      return { sheetHtml, timeHtml: `<p class="fc-date-time">${clockSvg}${timeInner}${srText}</p>` };
     }
 
     function formatDatePillHtml(dateText) {
@@ -4695,13 +4752,15 @@
           <div class="p-4 sm:p-5 flex-1 space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>
-                  ${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ''}
+                ${(() => {
+                  const sheet = USE_DATE_SHEET ? buildDateSheet(ev) : null;
+                  const tagsHtml = `${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ''}
                   ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ''}
                   ${isIntl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-forest-900/10 text-forest-900 border border-forest-900/20"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : ''}
-                  ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}
-                </div>
+                  ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ''}`;
+                  if (!sheet) return `<div class="flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>${tagsHtml}</div>`;
+                  return `<div class="fc-date-row">${sheet.sheetHtml}<div class="fc-date-side">${tagsHtml.trim() ? `<div class="flex flex-wrap items-center gap-1.5">${tagsHtml}</div>` : ''}${sheet.timeHtml}</div></div>`;
+                })()}
                 ${(() => { const hint = getViewerTimeHint(ev); return hint ? `<p class="viewer-time-hint inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500"><svg class="w-3 h-3 shrink-0 text-ochre-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${escapeHtml(hint)}</span></p>` : ''; })()}
                 <h3 class="font-display text-lg sm:text-xl font-bold text-forest-900 leading-snug pt-0.5">${escapeHtml(ev.title)}</h3>
                 <p class="text-xs sm:text-sm font-medium text-stone-600 flex items-start gap-1"><span class="mt-0.5">${SVG_ICONS.venue}</span><span>${escapeHtml(ev.venue)}</span></p>
@@ -5129,6 +5188,8 @@
       if (!modal) return;
       modal.querySelectorAll('.wa-fallback-banner').forEach(el => el.remove());
       modalLastFocusedEl = document.activeElement;
+      modalOpenStack = modalOpenStack.filter(id => id !== modalId);
+      modalOpenStack.push(modalId);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
@@ -5136,9 +5197,52 @@
       if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
       const focusables = getFocusableEls(modal);
       requestAnimationFrame(() => (focusables[0] || panel).focus({ preventScroll: true }));
+      ensureModalHistoryEntry();
     }
 
-    function closeModal(modalId) {
+    // Botão "voltar" do celular fecha o modal aberto em vez de sair do app.
+    // Uma entrada extra no histórico fica ativa enquanto houver modal aberto.
+    let modalOpenStack = [];
+    // Modal do topo = o último aberto (a ordem no HTML não serve: o de confirmação vem antes do admin)
+    function getTopOpenModal() {
+      modalOpenStack = modalOpenStack.filter(id => document.getElementById(id)?.classList.contains('flex'));
+      if (modalOpenStack.length) return document.getElementById(modalOpenStack[modalOpenStack.length - 1]);
+      return [...document.querySelectorAll('.app-modal')].reverse().find(m => m.classList.contains('flex')) || null;
+    }
+    let modalHistoryEntry = false;
+    let modalHistoryBackPending = false;
+    let modalHistoryRepush = false;
+    function ensureModalHistoryEntry() {
+      if (modalHistoryBackPending) { modalHistoryRepush = true; return; }
+      if (modalHistoryEntry) return;
+      try {
+        history.pushState({ fcModal: true }, '', window.location.href);
+        modalHistoryEntry = true;
+      } catch (_) {}
+    }
+    function releaseModalHistoryEntry() {
+      if (!modalHistoryEntry || document.querySelector('.app-modal.flex')) return;
+      modalHistoryEntry = false;
+      modalHistoryBackPending = true;
+      try { history.back(); } catch (_) { modalHistoryBackPending = false; }
+    }
+    window.addEventListener('popstate', () => {
+      if (modalHistoryBackPending) {
+        modalHistoryBackPending = false;
+        if (modalHistoryRepush) {
+          modalHistoryRepush = false;
+          if (document.querySelector('.app-modal.flex')) ensureModalHistoryEntry();
+        }
+        return;
+      }
+      modalHistoryEntry = false;
+      const topModal = getTopOpenModal();
+      if (!topModal) return;
+      closeModal(topModal.id, { fromHistory: true });
+      if (document.querySelector('.app-modal.flex')) ensureModalHistoryEntry();
+    });
+
+    function closeModal(modalId, { fromHistory = false } = {}) {
       const modal = document.getElementById(modalId);
       if (!modal) return;
       modal.classList.add('hidden');
@@ -5155,6 +5259,7 @@
         }
         modalLastFocusedEl = null;
       }
+      if (!fromHistory) releaseModalHistoryEntry();
     }
 
     // Prende o Tab (e Shift+Tab) dentro do modal aberto no topo
@@ -5186,6 +5291,7 @@
       const flyerImg = document.getElementById('flyer-modal-img');
       if (flyerImg) flyerImg.src = '';
       document.body.classList.remove('overflow-hidden');
+      releaseModalHistoryEntry();
     }
 
     function openShareModal(evId) {
@@ -5701,6 +5807,12 @@
 
     const MAIN_TEXT_ROWS = [["Onde:", "Where:", "Dónde:"], ["Quando:", "When:", "Cuándo:"], ["Nacionais", "Brazil", "Nacionales"], ["Internacionais", "International", "Internacionales"], ["Nacionais + Internacionais", "Brazil + International", "Nacionales + Internacionales"], ["Passaporte", "Passport", "Pasaporte"], ["Abrangência dos eventos", "Event scope", "Alcance de los eventos"], ["Copiar link do roteiro", "Copy itinerary link", "Copiar enlace del itinerario"], ["Link do roteiro copiado!", "Itinerary link copied!", "¡Enlace del itinerario copiado!"], ["Roteiro copiado! Agora é só colar no WhatsApp.", "Itinerary copied! Just paste it on WhatsApp.", "¡Itinerario copiado! Solo pégalo en WhatsApp."], ["Você já tinha todos os bailes deste roteiro.", "You already had all events from this itinerary.", "Ya tenías todos los bailes de este itinerario."], ["1 baile do roteiro compartilhado foi adicionado ao seu roteiro.", "1 event from the shared itinerary was added to yours.", "1 baile del itinerario compartido se añadió al tuyo."], ["Pop-up bloqueado: texto copiado. Use o botão para abrir o WhatsApp.", "Pop-up blocked: text copied. Use the button to open WhatsApp.", "Ventana bloqueada: texto copiado. Usa el botón para abrir WhatsApp."], ["Voltar ao topo", "Back to top", "Volver arriba"], ["Ver data da última atualização", "See last update date", "Ver fecha de la última actualización"], ["Menu principal", "Main menu", "Menú principal"], ["Agenda", "Schedule", null], ["Projetos", "Projects", "Proyectos"], ["Sobre", "About", "Acerca de"], ["Comunidade", "Community", "Comunidad"], ["Instalar App", "Install App", "Instalar app"], ["Abrir menu", "Open menu", "Abrir menú"], ["Limpar busca", "Clear search", "Limpiar búsqueda"], ["Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados"], ["Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario"], ["Lista", "List", null], ["Casas", "Venues", null], ["Preço:", "Price:", "Precio:"], ["Até R$30", "Up to R$30", "Hasta R$30"], ["Com Aulão", "With group class", "Con clase grupal"], ["Início:", "Start:", "Inicio:"], ["Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59"], ["Dia", "Day", "Día"], ["Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59"], ["Matinê", "Matinee", "Matiné"], ["Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h"], ["Noite", "Evening", "Noche"], ["Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda"], ["Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha"], ["Filtrando por:", "Filtering by:", null], ["Filtros ativos", "Active filters", "Filtros activos"], ["Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros"], ["Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos"], ["Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo."], ["Ver todos os eventos", "See all events", "Ver todos los eventos"], ["Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario"], ["Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario."], ["Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular"], ["Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp."], ["Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos"], ["Nenhum forró encontrado", "No forró found", "Ningún forró encontrado"], ["Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio."], ["Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES"], ["Curadoria voluntária de eventos e festivais de forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de forró"], ["Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?"], ["Entre em contato!", "Get in touch!", "¡Ponte en contacto!"], ["— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados."], ["Versão:", "Version:", "Versión:"], ["Acontecendo agora", "Happening now", "Ocurriendo ahora"], ["Hoje", "Today", "Hoy"], ["Amanhã", "Tomorrow", "Mañana"], ["Nesta semana", "This week", "Esta semana"], ["Encerrado", "Ended", "Finalizado"], ["Adicionar à agenda", "Add to calendar", "Añadir al calendario"], ["Data a confirmar", "Date TBC", "Fecha por confirmar"], ["Ver flyer", "View flyer", null], ["Reportar atualização", "Report an update", "Reportar actualización"], ["Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo"], ["Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar"], ["Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)"], ["Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario"], ["Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario"], ["Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos"], ["Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador."], ["Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!"], ["Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto."], ["Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento."], ["Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!"], ["Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!"], ["Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario."], ["Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario."], ["Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario"], ["Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!"], ["Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!"], ["Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!"], ["Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!"], ["Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..."], ["Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..."]];
     MAIN_TEXT_ROWS.forEach(([pt, en, es]) => { TEXT_MAP.en[pt] = en; if (es) TEXT_MAP.es[pt] = es; });
+    // Folhinha de data: dias da semana e meses abreviados
+    [['DOM','SUN','DOM'],['SEG','MON','LUN'],['TER','TUE','MAR'],['QUA','WED','MIÉ'],['QUI','THU','JUE'],['SEX','FRI','VIE'],['SÁB','SAT','SÁB'],
+     ['FEV','FEB','FEB'],['ABR','APR','ABR'],['MAI','MAY','MAY'],['AGO','AUG','AGO'],['SET','SEP','SEP'],['OUT','OCT','OCT'],['DEZ','DEC','DIC'],['JAN','JAN','ENE'],
+     ['Abre','Opens','Abre'],['fecha','closes','cierra'],['Horário a confirmar','Time TBC','Horario por confirmar']
+    ].forEach(([pt, en, es]) => { TEXT_MAP.en[pt] = en; TEXT_MAP.es[pt] = es; });
+
 
     const RULE_WORDS = {
       en: { ev: ['event', 'events'], saved: ['saved', 'saved'], to: 'to', at: 'at', on: 'on',
@@ -5897,7 +6009,7 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           try {
-            const openModalEl = [...document.querySelectorAll('.app-modal')].reverse().find(m => m.classList.contains('flex'));
+            const openModalEl = getTopOpenModal();
             if (openModalEl) {
               closeModal(openModalEl.id);
               return;
