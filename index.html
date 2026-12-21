@@ -2748,6 +2748,8 @@
 
       try {
         const iconDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(PWA_LOGO_SVG)}`;
+        // Ícone "any" (cantos arredondados) é o que aparece na tela de abertura; fundo azul igual ao do ícone para não parecer recortado
+        const anyIconUri = document.getElementById('favicon-link')?.href || iconDataUri;
         const manifest = {
           name: 'Forró Capixaba — Agenda do Pé de Serra',
           short_name: 'Forró Capixaba',
@@ -2756,20 +2758,20 @@
           scope: './',
           display: 'standalone',
           orientation: 'portrait',
-          background_color: '#F6F4EF',
+          background_color: '#12263A',
           theme_color: '#12263A',
           icons: [
             {
-              src: iconDataUri,
-              sizes: '192x192',
+              src: anyIconUri,
+              sizes: '192x192 512x512',
               type: 'image/svg+xml',
               purpose: 'any'
             },
             {
               src: iconDataUri,
-              sizes: '512x512',
+              sizes: '192x192 512x512',
               type: 'image/svg+xml',
-              purpose: 'any maskable'
+              purpose: 'maskable'
             }
           ]
         };
@@ -2805,7 +2807,7 @@
     const PROJECTS_DATA = [
       { city: 'VITÓRIA', name: 'Autonomi.n.a', venue: 'Pedra da Cebola (Jardim da Penha/Vitória)', address: '', schedule: 'Segunda ⏰ 18h30', teachers: 'Grasi Teodoro', price: 'Turmas a partir de R$100 | Oficinas a partir de R$30', links: ['instagram.com/autonomi.n.a'] },
       { city: 'VITÓRIA', name: "Forró N'Onofre", venue: 'Ao lado da Cantina do CCHN/UFES (Campus Goiabeiras/Vitória)', address: '', schedule: 'Sexta ⏰ 17h30', teachers: 'Jorge Feres | Marcos Sanches', price: 'Gratuito', links: ['instagram.com/forronoonofre'] },
-      { city: 'VITÓRIA', name: 'Forrozén', venue: 'Marina Manguezal (Maria Ortiz/Vitória)', address: '', schedule: 'Terça ⏰ 19h | Quinta ⏰ 19h | Sexta ⏰ 19h', teachers: 'João Ferrari | Alice Gomes', price: 'Mensalidade R$100 | Turma gratuita (quinta 19h)', links: ['instagram.com/forrozen__', 'instagram.com/joao.forrozen'] },
+      { city: 'VITÓRIA', name: 'Forrozén', venue: 'Marina Manguezal (Maria Ortiz/Vitória)', address: '', schedule: 'Terça ⏰ 19h | Quinta ⏰ 19h | Sexta ⏰ 19h', teachers: 'João Ferrari | Alice Gomes', price: 'Mensalidade R$100 | Turma gratuita (quinta 19h)', links: ['instagram.com/forrozen_aulas', 'instagram.com/joao.forrozen'] },
       { city: 'CARIACICA', name: 'Meu Baião', venue: 'Quadra do REAME (Cariacica)', address: '', schedule: 'Terça ⏰ 19h', teachers: 'Grasi Teodoro', price: 'Contribuição solidária', links: ['instagram.com/projetomeubaiao'] },
       { city: 'SERRA', name: 'Forró Serrano', venue: 'Centro Comunitário de Novo Horizonte (Novo Horizonte/Serra)', address: 'Rua Maitaca, 310 - Novo Horizonte, Serra/ES', schedule: 'Quarta ⏰ 19h30', teachers: 'Laisnara Maia', price: 'Gratuito', links: ['instagram.com/forro.serrano'] },
       { city: 'SERRA', name: 'Movimento & Sabor', venue: 'Espaço Movimento & Sabor (Bairro de Fátima/Serra)', address: 'Av. Mário Batalha, 317 - Bairro de Fátima, Serra/ES', schedule: 'Terça ⏰ 20h30 (iniciantes) | Quarta ⏰ 20h (iniciadas)', teachers: 'Brenda Barcellos', price: 'Turmas a partir de R$150 | Aulas avulsas a partir de R$15', links: ['instagram.com/brendabarc'] },
@@ -3141,6 +3143,27 @@
       }
     }
 
+    // Logo do projeto: logos/projetos/<nome-do-projeto>.webp (ou campo "logo" no projeto). Sem arquivo, mostra as iniciais.
+    function getProjectLogoSlug(name) {
+      return normalizeText(name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+    function getProjectInitials(name) {
+      const words = String(name || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(w => w.length > 2 || /^\p{Lu}/u.test(w));
+      return (words.slice(0, 2).map(w => w[0]).join('') || String(name || '?')[0]).toUpperCase();
+    }
+    function handleProjectLogoError(img) {
+      const wrap = img.parentElement;
+      img.remove();
+      if (wrap) wrap.querySelector('.project-logo-initials')?.classList.remove('hidden');
+    }
+    function renderProjectLogo(p) {
+      const src = p.logo || `logos/projetos/${getProjectLogoSlug(p.name)}.webp`;
+      return `<div class="project-logo relative w-11 h-11 shrink-0 rounded-full overflow-hidden bg-forest-900 border border-sand-200 shadow-xs">
+        <span class="project-logo-initials hidden absolute inset-0 flex items-center justify-center font-display text-sm font-bold text-ochre-400" aria-hidden="true">${escapeHtml(getProjectInitials(p.name))}</span>
+        <img src="${escapeHtml(src)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover bg-white" onerror="handleProjectLogoError(this)">
+      </div>`;
+    }
+
     function renderProjectsModal() {
       const cityBar = document.getElementById('projects-city-filters');
       const container = document.getElementById('projects-list-container');
@@ -3195,7 +3218,10 @@
                 <span class="px-2 py-0.5 rounded-full bg-forest-900/10 text-forest-900 text-[10px] font-bold">${escapeHtml(p.city)}</span>
                 ${isFree ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Gratuito</span>' : ''}
               </div>
-              <h3 class="font-display text-base font-bold text-forest-900 leading-snug">${escapeHtml(p.name)}</h3>
+              <div class="flex items-center gap-2.5">
+                ${renderProjectLogo(p)}
+                <h3 class="font-display text-base font-bold text-forest-900 leading-snug min-w-0">${escapeHtml(p.name)}</h3>
+              </div>
               <p class="text-xs text-stone-600 flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.venue}</span><span>${escapeHtml(p.venue)}</span></p>
               ${p.address ? `<p class="text-[11px] text-stone-500 flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.pin}</span><span>${escapeHtml(p.address)}</span></p>` : ''}
               <p class="text-xs text-stone-700 font-medium flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.calendar}</span><span>${escapeHtml(p.schedule.replace(/⏰/g, 'às'))}</span></p>
