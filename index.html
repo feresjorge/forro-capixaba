@@ -4108,6 +4108,12 @@
     function syncFavoriteSnapshots() {
       // Descarta ids que não existem na agenda nem no histórico salvo (ex.: link de roteiro antigo)
       state.favorites = state.favorites.filter(id => state.events.some(e => e.id === id) || state.favoriteSnapshots[id]);
+      // Eventos salvos que já terminaram (de ontem para trás) saem do roteiro: a agenda também os esconde,
+      // e mantê-los fazia o contador mostrar favoritos que a pessoa não conseguia ver
+      state.favorites = state.favorites.filter(id => {
+        const ev = state.events.find(e => e.id === id) || state.favoriteSnapshots[id];
+        return !(ev && isEventFromPreviousDay(ev) && isEventPast(ev));
+      });
       if (pendingSharedRoteiroIds) {
         const added = pendingSharedRoteiroIds.filter(id => state.favorites.includes(id)).length;
         pendingSharedRoteiroIds = null;
@@ -4239,7 +4245,14 @@
     function getFilteredEvents(scopeOverride) {
       const q = normalizeText(state.searchQuery);
       const scope = scopeOverride || state.scope;
-      return state.events.filter(ev => {
+      // No roteiro, entram também os salvos que saíram da lista (ficam guardados como cópia no aparelho)
+      const source = state.onlyFavorites
+        ? state.events.concat(state.favorites
+            .filter(id => !state.events.some(e => e.id === id))
+            .map(id => state.favoriteSnapshots[id])
+            .filter(Boolean))
+        : state.events;
+      return source.filter(ev => {
         if (state.hidePast && isEventFromPreviousDay(ev) && isEventPast(ev)) return false;
         if (state.onlyFavorites && !state.favorites.includes(ev.id)) return false;
         // No Meu Roteiro aparecem todos os salvos, de qualquer abrangência
