@@ -39,7 +39,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style id="fc-folds-css">
+    <style id="fc-near-css">
+    .fc-near-btn { display: inline-flex; align-items: center; gap: .375rem; height: 2.125rem; padding: 0 .75rem; border-radius: .75rem; border: 1px solid #CBC4B6; background: #fff; color: #12263A; font-size: .75rem; font-weight: 600; white-space: nowrap; transition: background-color .15s, color .15s; }
+    .fc-near-btn:hover { background: #ECE8E0; }
+    .fc-near-btn svg { width: .875rem; height: .875rem; flex-shrink: 0; color: #E06C53; }
+    .fc-near-btn.is-active { background: #12263A; border-color: #12263A; color: #fff; }
+    .fc-near-btn.is-active svg { color: #DFB15B; }
+    .fc-near-btn.is-loading { opacity: .65; cursor: progress; }
+    .fc-near-btn.is-loading svg { animation: fc-near-spin 1.2s linear infinite; }
+    @keyframes fc-near-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .fc-near-btn.is-loading svg { animation: none; } }
+    .fc-pill-new, .fc-pill-dist { display: inline-flex; align-items: center; gap: .25rem; padding: .125rem .5rem; border-radius: 999px; font-size: 10px; line-height: 1rem; font-weight: 700; white-space: nowrap; }
+    .fc-pill-new { background: #12263A; color: #fff; }
+    .fc-pill-new svg { width: .625rem; height: .625rem; color: #DFB15B; }
+    .fc-pill-dist { background: #fff; color: #12263A; border: 1px solid #12263A; }
+    .fc-footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1.25rem; padding: .375rem 0; }
+    .fc-footer-links button { padding: .25rem 0; }
+    @media (min-width: 640px) { .fc-footer-links { justify-content: flex-start; } }
+  </style>
+  <style id="fc-folds-css">
     .fc-chips:not(.is-open) .fc-chip-extra { display: none; }
     .fc-chips:not(.is-open) .fc-tail-less, .fc-chips.is-open .fc-tail-more .fc-chips-toggle { display: none; }
     .fc-chip-tail { display: inline-flex; align-items: center; gap: .375rem; max-width: 100%; }
@@ -526,9 +544,9 @@
           </svg>
         </div>
         <div>
-          <p class="text-xs sm:text-sm font-bold text-forest-900">Receba os avisos dos próximos forrós no celular</p>
+          <p class="text-xs sm:text-sm font-bold text-forest-900">Receba as novidades da agenda no celular</p>
           <p class="text-xs text-stone-600">
-            Entre na comunidade oficial do WhatsApp.
+            Aberturas de vendas, viradas de lote e avisos na comunidade do WhatsApp.
           </p>
         </div>
       </div>
@@ -540,7 +558,7 @@
       </a>
     </div>
 
-    <div id="results-toolbar" class="flex items-center justify-center mb-4">
+    <div id="results-toolbar" class="flex flex-wrap items-center justify-center gap-2 mb-4">
       <div class="inline-flex items-center bg-sand-200/70 p-1 rounded-xl border border-sand-300/60" role="tablist">
             <button type="button" data-view="cards" class="view-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white text-forest-900 shadow-xs">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
@@ -555,6 +573,11 @@
               <span>Casas</span>
             </button>
           </div>
+      <button type="button" id="near-me-btn" aria-pressed="false" class="fc-near-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/></svg>
+        <span>Perto de mim</span>
+      </button>
+      <p id="near-me-note" class="hidden w-full text-center text-[11px] text-stone-500">Distâncias aproximadas, em linha reta. Sua localização fica só no seu aparelho.</p>
     </div>
 
     <div id="events-container" class="space-y-8"></div>
@@ -588,17 +611,15 @@
       <div class="text-center sm:text-left space-y-1">
         <p id="footer-brand-title" class="font-semibold text-white text-sm select-none cursor-pointer touch-manipulation">Forró Capixaba — Agenda Oficial do Pé de Serra no ES</p>
         <p>Curadoria voluntária de eventos e festivais de forró</p>
-        <p class="text-sand-300/70">
-          Dúvidas ou sugestões?
-          <button type="button" id="footer-contact-btn" class="text-ochre-400 hover:underline font-medium">Entre em contato!</button>
-        </p>
-        <p class="text-sand-300/70">
+        <nav class="fc-footer-links" aria-label="Links do rodapé">
+          <button type="button" id="footer-contact-btn" class="text-ochre-400 hover:underline font-medium">Contato</button>
           <button type="button" id="footer-support-btn" class="fc-support-link inline-flex items-center gap-1 text-ochre-400 hover:underline font-medium"><svg class="w-3.5 h-3.5 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Apoie o projeto</span></button>
-        </p>
+          <button type="button" id="footer-privacy-btn" class="text-ochre-400 hover:underline font-medium">Privacidade</button>
+        </nav>
         <p class="text-[11px] text-sand-300/60">
           © 2026 <a href="https://forrocapixaba.com.br/" class="text-ochre-400/90 hover:underline">forrocapixaba.com.br</a> — Todos os direitos reservados.
         </p>
-        <p class="text-[11px] text-sand-300/50 pt-0.5 font-mono">
+        <p class="text-[11px] text-sand-300/50 font-mono">
           Versão: <span id="footer-app-version">v1.0.0</span>
         </p>
       </div>
@@ -1038,6 +1059,56 @@
     </div>
   </div>
 
+    <div id="privacy-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
+      <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-6 text-ochre-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="min-w-0">
+            <h2 class="font-display text-lg sm:text-xl font-bold truncate">Privacidade</h2>
+            <p class="text-xs text-sand-200 truncate">Como a agenda cuida dos seus dados</p>
+          </div>
+        </div>
+        <button data-close-modal="privacy-modal" type="button" aria-label="Fechar privacidade" class="p-2 rounded-xl hover:bg-white/10 text-sand-200 hover:text-white transition-colors shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-3.5 text-sm flex-1">
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Sem cadastro</h3>
+          <p class="text-stone-600 leading-relaxed">O Forró Capixaba não pede cadastro, nome ou e-mail para usar a agenda.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">O que fica no seu aparelho</h3>
+          <p class="text-stone-600 leading-relaxed">Favoritos, idioma e preferências ficam salvos só no seu navegador. Para apagar, limpe os dados do site.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Localização</h3>
+          <p class="text-stone-600 leading-relaxed">O “Perto de mim” só funciona se você permitir. A posição é usada no seu aparelho para calcular as distâncias: não é salva nem enviada para nós.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Estatísticas</h3>
+          <p class="text-stone-600 leading-relaxed">Contamos visitas e cliques de forma agregada, sem cookies, com o GoatCounter, para saber o que melhorar.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Serviços externos</h3>
+          <p class="text-stone-600 leading-relaxed">A hospedagem do site e as fontes do Google recebem dados técnicos do acesso, como o endereço IP. Links de ingressos, mapas e redes sociais seguem as regras de cada site.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Sugestões pelo WhatsApp</h3>
+          <p class="text-stone-600 leading-relaxed">Se você enviar uma sugestão, recebemos seu número e a mensagem, usados só para responder e atualizar a agenda.</p>
+        </section>
+        <section class="space-y-1">
+          <h3 class="font-bold text-forest-900">Dúvidas ou exclusão de dados</h3>
+          <p class="text-stone-600 leading-relaxed">Escreva para contato@forrocapixaba.com.br.</p>
+        </section>
+      </div>
+
+      <div class="px-6 py-3.5 bg-sand-50 border-t border-sand-200 flex justify-end shrink-0">
+        <button data-close-modal="privacy-modal" type="button" class="px-5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition-colors">Fechar</button>
+      </div>
+    </div>
+  </div>
+
     <div id="event-suggest-modal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sand-200 overflow-hidden">
       <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between gap-3 shrink-0">
@@ -1236,67 +1307,9 @@
     <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-23T17:50:00-v1.1.1",
-  "defaultLastUpdated": "23/12/26 às 14:50",
+  "dataVersion": "2026-12-24T07:00:00-v1.2.2",
+  "defaultLastUpdated": "23/12/26 às 14:57",
   "events": [
-    {
-      "month": "DEZEMBRO 2026",
-      "dateText": "Domingo 20/12 🕙 10h às 20h",
-      "type": "festival",
-      "title": "Bendito Forró - 8ª Edição",
-      "venue": "Recanto 3G Vó Dirce (Itu/SP)",
-      "bands": [
-        "Banda Severina",
-        "Duda Stéfano",
-        "Moinho D'água"
-      ],
-      "djs": [
-        "DJ Nego",
-        "DJ Paty Nascimento",
-        "DJ Mandy",
-        "Coletivo Trinca de Vinil"
-      ],
-      "workshop": "Workshops: Escola Corpo de Forró, Camila e Joyce, Camile",
-      "price": "Consultar valor no link da bio (lotes limitados)",
-      "tickets": "Venda de ingressos no link da bio",
-      "extras": [],
-      "links": [
-        "instagram.com/benditoforro"
-      ],
-      "id": "ev-5",
-      "isoStart": "20261220T100000",
-      "isoEnd": "20261220T200000",
-      "image": "flyers/2026-12-20-bendito-forro-8-edicao.webp"
-    },
-    {
-      "month": "DEZEMBRO 2026",
-      "dateText": "Domingo 20/12 🕓 16h às 22h",
-      "type": "local",
-      "title": "Forró na Marina",
-      "venue": "Marina Bay (Santa Luiza/Vitória)",
-      "bands": [
-        "Ale Alves (SP)",
-        "Joabe Oliveira",
-        "Maik Clandestino",
-        "Convidados"
-      ],
-      "djs": [
-        "DJ Rasta"
-      ],
-      "workshop": "Aulão com DJ Rasta (17h)",
-      "price": "Consultar valor no link da bio",
-      "tickets": "Venda de ingressos no link da bio",
-      "extras": [
-        "📍 Rua Vitalino dos Santos Valadares, 175 - Santa Luiza, Vitória/ES"
-      ],
-      "links": [
-        "instagram.com/forronamarinavix"
-      ],
-      "id": "ev-5b",
-      "isoStart": "20261220T160000",
-      "isoEnd": "20261220T220000",
-      "image": "flyers/2026-12-20-forro-na-marina.webp"
-    },
     {
       "month": "DEZEMBRO 2026",
       "dateText": "Quarta 23/12 🕕 18h",
@@ -1361,7 +1374,9 @@
       "title": "Forró do Canto - Edição Forró Natalino",
       "venue": "Taikô Beach Club (Praia do Canto/Vitória)",
       "bands": [
-        "Trio Arrumadinho (Maik Sulivan, Marcos Miranda e Alexandre Domingos)",
+        "Maik Sulivan",
+        "Marcos Miranda",
+        "Alexandre Domingos",
         "André Prando (participação especial)"
       ],
       "djs": [
@@ -1540,7 +1555,7 @@
       "links": [
         "instagram.com/forrodapadariaitaunas"
       ],
-      "id": "ev-padaria-2027",
+      "id": "ev-padaria-2027", "addedAt": "2026-12-22",
       "isoStart": "20261226T170000",
       "isoEnd": "20270103T235900",
       "image": "flyers/2026-12-26-festival-verao-tradicao-forro-da-padaria.webp"
@@ -1596,7 +1611,7 @@
       "links": [
         "instagram.com/vibezinharoots"
       ],
-      "id": "ev-vibezinha-roots-na-praia-20261226",
+      "id": "ev-vibezinha-roots-na-praia-20261226", "addedAt": "2026-12-23",
       "isoStart": "20261226T000000",
       "isoEnd": "20261226T235900",
       "image": "flyers/2026-12-26-vibezinha-roots-na-praia.webp"
@@ -1621,7 +1636,7 @@
         "instagram.com/quintaldoconteiner",
         "instagram.com/forroraizoficial"
       ],
-      "id": "ev-quintal-2712",
+      "id": "ev-quintal-2712", "addedAt": "2026-12-22",
       "isoStart": "20261227T130000",
       "isoEnd": "20261227T190000",
       "image": "flyers/2026-12-27-forro-raiz-no-quintal-do-conteiner.webp"
@@ -1655,7 +1670,7 @@
       "links": [
         "instagram.com/forronamarinavix"
       ],
-      "id": "ev-marina-2712",
+      "id": "ev-marina-2712", "addedAt": "2026-12-22",
       "isoStart": "20261227T160000",
       "isoEnd": "20261227T220000",
       "image": "flyers/2026-12-27-forro-na-marina-esquenta-itaunas.webp"
@@ -1686,7 +1701,7 @@
       "links": [
         "www.forro-projeto.de/silvester"
       ],
-      "id": "ev-silvester-forro-tage-20261229",
+      "id": "ev-silvester-forro-tage-20261229", "addedAt": "2026-12-23",
       "isoStart": "20261229T140000",
       "isoEnd": "20270101T040000",
       "image": "flyers/2026-12-29-silvester-forro-tage.webp"
@@ -1716,7 +1731,7 @@
         "instagram.com/forrozin.vix",
         "instagram.com/brizz.vitoria"
       ],
-      "id": "ev-forrozin-de-verao-20261229",
+      "id": "ev-forrozin-de-verao-20261229", "addedAt": "2026-12-23",
       "isoStart": "20261229T180000",
       "isoEnd": "20261229T235900",
       "image": "flyers/2026-12-29-forrozin-de-verao.webp"
@@ -1787,7 +1802,7 @@
         "linktr.ee/baiaodavirada",
         "instagram.com/baiaodavirada"
       ],
-      "id": "ev-festival-baiao-da-virada-20261230",
+      "id": "ev-festival-baiao-da-virada-20261230", "addedAt": "2026-12-23",
       "isoStart": "20261230T150000",
       "isoEnd": "20270102T120000",
       "image": "flyers/2026-12-30-festival-baiao-da-virada.webp"
@@ -1837,7 +1852,7 @@
       "links": [
         "instagram.com/zacimba.soundsystem"
       ],
-      "id": "ev-reggae-e-forro-mare-alta-20270101",
+      "id": "ev-reggae-e-forro-mare-alta-20270101", "addedAt": "2026-12-23",
       "isoStart": "20270101T000000",
       "isoEnd": "20270101T235900",
       "image": "flyers/2027-01-01-reggae-e-forro-no-mare-alta.webp"
@@ -1875,7 +1890,9 @@
       "venue": "Café Brasil (Itaúnas/Conceição da Barra/ES)",
       "bands": [
         "Moinho D'água",
-        "Arrumadinho de Ouro (Jorge do Rojão, Alex Corrente e Pingo)",
+        "Jorge do Rojão",
+        "Alex Corrente",
+        "Pingo",
         "Fogumano",
         "Forró Menino"
       ],
@@ -1895,7 +1912,7 @@
       "links": [
         "instagram.com/alegriaofc_itaunas"
       ],
-      "id": "ev-baile-da-alegria-20270103",
+      "id": "ev-baile-da-alegria-20270103", "addedAt": "2026-12-22",
       "isoStart": "20270103T190000",
       "isoEnd": "20270104T100000",
       "image": "flyers/2027-01-03-baile-da-alegria.webp"
@@ -1924,7 +1941,7 @@
       "links": [
         "instagram.com/forrozen_aulas"
       ],
-      "id": "ev-intensivo-forrozen-xviii-20270105",
+      "id": "ev-intensivo-forrozen-xviii-20270105", "addedAt": "2026-12-22",
       "isoStart": "20270105T190000",
       "isoEnd": "20270107T235900",
       "image": "flyers/2027-01-05-intensivo-forrozen-xviii.webp"
@@ -1964,7 +1981,7 @@
       "links": [
         "instagram.com/festivalforronorio"
       ],
-      "id": "ev-festival-verao-forro-no-rio-20270108",
+      "id": "ev-festival-verao-forro-no-rio-20270108", "addedAt": "2026-12-22",
       "isoStart": "20270108T163000",
       "isoEnd": "20270110T235900",
       "image": "flyers/2027-01-08-1-festival-de-verao-forro-no-rio.webp"
@@ -2080,7 +2097,7 @@
       "links": [
         "www.forrovemvem.be/dance"
       ],
-      "id": "ev-vinil-de-inverno-winter-vinyl-weekend-20270122",
+      "id": "ev-vinil-de-inverno-winter-vinyl-weekend-20270122", "addedAt": "2026-12-23",
       "isoStart": "20270122T190000",
       "isoEnd": "20270125T020000",
       "image": "flyers/2027-01-22-vinil-de-inverno-winter-vinyl-weekend.webp"
@@ -2110,7 +2127,7 @@
       "links": [
         "instagram.com/forrodadrome"
       ],
-      "id": "ev-forro-d-hiver-20270129",
+      "id": "ev-forro-d-hiver-20270129", "addedAt": "2026-12-23",
       "isoStart": "20270129T190000",
       "isoEnd": "20270131T190000",
       "image": "flyers/2027-01-29-forro-d-hiver.webp"
@@ -2137,7 +2154,7 @@
       "links": [
         "instagram.com/forrodevitrola"
       ],
-      "id": "ev-carnavitrola-20270207",
+      "id": "ev-carnavitrola-20270207", "addedAt": "2026-12-23",
       "isoStart": "20270207T000000",
       "isoEnd": "20270209T235900",
       "image": "flyers/2027-02-07-carnavitrola.webp"
@@ -2169,7 +2186,7 @@
       "links": [
         "instagram.com/vinilemparis"
       ],
-      "id": "ev-vinil-em-paris-20270211",
+      "id": "ev-vinil-em-paris-20270211", "addedAt": "2026-12-23",
       "isoStart": "20270211T203000",
       "isoEnd": "20270214T230000",
       "image": "flyers/2027-02-11-vinil-em-paris.webp"
@@ -2249,7 +2266,7 @@
       "links": [
         "instagram.com/bomdemais.vinil"
       ],
-      "id": "ev-bom-demais-vinil-20270226",
+      "id": "ev-bom-demais-vinil-20270226", "addedAt": "2026-12-23",
       "isoStart": "20270226T180000",
       "isoEnd": "20270228T235900",
       "image": "flyers/2027-02-26-bom-demais-vinil.webp"
@@ -2281,7 +2298,7 @@
       "links": [
         "instagram.com/brava_entretenimento"
       ],
-      "id": "ev-vila-do-reggae-festival-20270227",
+      "id": "ev-vila-do-reggae-festival-20270227", "addedAt": "2026-12-22",
       "isoStart": "20270227T140000",
       "isoEnd": "20270227T235900",
       "image": "flyers/2027-02-27-vila-do-reggae-festival.webp"
@@ -2380,7 +2397,7 @@
         "festivaldeforrodorosa.com.br",
         "instagram.com/festivaldeforrodorosa"
       ],
-      "id": "ev-festival-forro-do-rosa-20270311",
+      "id": "ev-festival-forro-do-rosa-20270311", "addedAt": "2026-12-22",
       "isoStart": "20270311T210000",
       "isoEnd": "20270314T183000",
       "image": "flyers/2027-03-11-festival-de-forro-do-rosa-5-edicao.webp"
@@ -2488,7 +2505,7 @@
       "links": [
         "instagram.com/festivalforronorio"
       ],
-      "id": "ev-festival-forro-no-rio-20270322",
+      "id": "ev-festival-forro-no-rio-20270322", "addedAt": "2026-12-22",
       "isoStart": "20270322T000000",
       "isoEnd": "20270328T235900",
       "image": "flyers/2027-03-22-4-festival-forro-no-rio.webp"
@@ -2893,7 +2910,7 @@
         "forro.dance-events-app.com/event/994d5318-2b35-41b7-b8a7-2512329d06e7",
         "forrowelt.com"
       ],
-      "id": "ev-forro-wochenende-konstanz-20270521",
+      "id": "ev-forro-wochenende-konstanz-20270521", "addedAt": "2026-12-23",
       "isoStart": "20270521T180000",
       "isoEnd": "20270523T170000",
       "image": "flyers/2027-05-21-forro-wochenende-konstanz.webp"
@@ -2920,7 +2937,7 @@
       "links": [
         "instagram.com/forronailha"
       ],
-      "id": "ev-festival-forro-na-ilha-20270527",
+      "id": "ev-festival-forro-na-ilha-20270527", "addedAt": "2026-12-23",
       "isoStart": "20270527T153000",
       "isoEnd": "20270530T033000",
       "image": "flyers/2027-05-27-festival-forro-na-ilha.webp"
@@ -3218,7 +3235,7 @@
       "links": [
         "www.pucacultural.com/en/general-8-3"
       ],
-      "id": "ev-jeri-forro-camp-festival-5-edicao-20270727",
+      "id": "ev-jeri-forro-camp-festival-5-edicao-20270727", "addedAt": "2026-12-23",
       "isoStart": "20270727T000000",
       "isoEnd": "20270801T235900",
       "image": "flyers/2027-07-27-jeri-forro-camp-festival-5-edicao.webp"
@@ -3403,7 +3420,7 @@
       "links": [
         "instagram.com/stuttgartforrofestival"
       ],
-      "id": "ev-stuttgart-forro-festival-20270917",
+      "id": "ev-stuttgart-forro-festival-20270917", "addedAt": "2026-12-23",
       "isoStart": "20270917T000000",
       "isoEnd": "20270919T235900",
       "image": "flyers/2027-09-17-stuttgart-forro-festival.webp"
@@ -3507,7 +3524,7 @@
       "links": [
         "instagram.com/festivalvivaluiz"
       ],
-      "id": "ev-festival-viva-luiz-20271112",
+      "id": "ev-festival-viva-luiz-20271112", "addedAt": "2026-12-22",
       "isoStart": "20271112T000000",
       "isoEnd": "20271114T235900",
       "image": "flyers/2027-11-12-festival-viva-luiz-5-edicao.webp"
@@ -3542,7 +3559,7 @@
       "links": [
         "instagram.com/rootstockbrasil"
       ],
-      "id": "ev-festival-rootstock-brasil-20271112",
+      "id": "ev-festival-rootstock-brasil-20271112", "addedAt": "2026-12-23",
       "isoStart": "20271112T200000",
       "isoEnd": "20271115T235900",
       "image": "flyers/2027-11-12-festival-rootstock-brasil-2027-25-anos.webp"
@@ -3689,15 +3706,6 @@ const STORAGE_FAVORITES_DATA_KEY = "forro_capixaba_favorites_snapshot_v1";
 
 const PROJECTS_DATA = [ {
   city: "VITÓRIA",
-  name: "Autonomi.n.a",
-  venue: "Pedra da Cebola (Jardim da Penha/Vitória)",
-  address: "",
-  schedule: "Segunda ⏰ 18h30",
-  teachers: "Grasi Teodoro",
-  price: "Turmas a partir de R$100 | Oficinas a partir de R$30",
-  links: [ "instagram.com/autonomina_" ]
-}, {
-  city: "VITÓRIA",
   name: "Forró N'Onofre",
   venue: "Ao lado da Cantina do CCHN/UFES (Campus Goiabeiras/Vitória)",
   address: "",
@@ -3708,11 +3716,11 @@ const PROJECTS_DATA = [ {
 }, {
   city: "VITÓRIA",
   name: "Forrozén",
-  venue: "Marina Manguezal (Maria Ortiz/Vitória)",
-  address: "",
-  schedule: "Terça ⏰ 19h | Quinta ⏰ 19h | Sexta ⏰ 19h",
+  venue: "Ubuntu (Bairro República/Vitória)",
+  address: "Rua Presidente Rodrigues Alves (em frente ao nº 23) - República, Vitória/ES",
+  schedule: "Terça das 19h30 às 21h30 | Quinta das 19h30 às 21h30",
   teachers: "João Ferrari | Alice Gomes",
-  price: "Mensalidade R$100 | Turma gratuita (quinta 19h)",
+  price: "Mensalidade a partir de R$80 | Turma gratuita (quinta 19h30)",
   links: [ "instagram.com/forrozen_aulas", "instagram.com/joao.forrozen" ]
 }, {
   city: "CARIACICA",
@@ -3732,15 +3740,6 @@ const PROJECTS_DATA = [ {
   teachers: "Laisnara Maia",
   price: "Gratuito",
   links: [ "instagram.com/forro.serrano" ]
-}, {
-  city: "SERRA",
-  name: "Movimento & Sabor",
-  venue: "Espaço Movimento & Sabor (Bairro de Fátima/Serra)",
-  address: "Av. Mário Batalha, 317 - Bairro de Fátima, Serra/ES",
-  schedule: "Terça ⏰ 20h30 (iniciantes) | Quarta ⏰ 20h (iniciadas)",
-  teachers: "Brenda Barcellos",
-  price: "Turmas a partir de R$150 | Aulas avulsas a partir de R$15",
-  links: [ "instagram.com/brendabarc" ]
 }, {
   city: "SERRA",
   name: "Oficina de Forró",
@@ -4536,7 +4535,323 @@ function isAllDayEvent(ev) {
   return !/\d{1,2}h/i.test(String(ev?.dateText || ""));
 }
 
+const NEW_EVENT_DAYS = 7;
+
+function isNewEvent(ev) {
+  const m = String(ev?.addedAt || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m || ev.status === "cancelado" || isEventPast(ev)) return false;
+  const age = Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+  return age >= 0 && age < NEW_EVENT_DAYS * 864e5;
+}
+
+function buildNewEventPillHtml(ev, short = false) {
+  return isNewEvent(ev) ? '<span class="fc-pill-new" title="Entrou na agenda nos últimos dias"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>' + (short ? "Novo" : "Novo na agenda") + "</span></span>" : "";
+}
+
+const PLACE_COORDS = {
+  barcelona: [ 41.389, 2.159 ],
+  lisboa: [ 38.725, -9.15 ],
+  porto: [ 41.148, -8.611 ],
+  brighton: [ 50.828, -.139 ],
+  turim: [ 45.07, 7.687 ],
+  "byron bay": [ -28.65, 153.612 ],
+  bruxelas: [ 50.85, 4.349 ],
+  lacanau: [ 44.979, -1.08 ],
+  "chatillon-en-diois": [ 44.692, 5.475 ],
+  vaumarcus: [ 46.875, 6.757 ],
+  konstanz: [ 47.66, 9.176 ],
+  bonn: [ 50.734, 7.095 ],
+  hamburgo: [ 53.551, 9.993 ],
+  londres: [ 51.509, -.126 ],
+  peguera: [ 39.538, 2.448 ],
+  "ilha de lefkada": [ 38.83, 20.704 ],
+  kalamata: [ 37.039, 22.113 ],
+  leisnig: [ 51.157, 12.928 ],
+  landshut: [ 48.53, 12.162 ],
+  lyon: [ 45.749, 4.848 ],
+  berlim: [ 52.524, 13.411 ],
+  milao: [ 45.464, 9.19 ],
+  oslo: [ 59.913, 10.746 ],
+  valencia: [ 39.474, -.38 ],
+  "saint-nazaire": [ 47.275, -2.218 ],
+  genebra: [ 46.202, 6.146 ],
+  "aouste-sur-sye": [ 44.718, 5.054 ],
+  sevilha: [ 37.383, -5.973 ],
+  stuttgart: [ 48.782, 9.177 ],
+  berna: [ 46.948, 7.447 ],
+  zurique: [ 47.367, 8.55 ],
+  dresden: [ 51.051, 13.738 ],
+  paris: [ 48.853, 2.349 ],
+  aljezur: [ 37.317, -8.801 ],
+  atenas: [ 37.984, 23.728 ],
+  galicia: [ 42.433, -8.144 ],
+  madri: [ 40.416, -3.703 ],
+  munique: [ 48.137, 11.575 ],
+  colonia: [ 50.933, 6.95 ],
+  freiburg: [ 47.996, 7.852 ],
+  amsterda: [ 52.374, 4.89 ],
+  dublin: [ 53.333, -6.249 ],
+  viena: [ 48.208, 16.372 ],
+  toulouse: [ 43.604, 1.444 ],
+  marselha: [ 43.297, 5.381 ],
+  lille: [ 50.634, 3.055 ],
+  bordeaux: [ 44.841, -.58 ],
+  nantes: [ 47.217, -1.553 ],
+  montpellier: [ 43.611, 3.876 ],
+  basileia: [ 47.558, 7.573 ],
+  lausanne: [ 46.516, 6.633 ],
+  roma: [ 41.892, 12.511 ],
+  bolonha: [ 44.494, 11.339 ],
+  coimbra: [ 40.207, -8.42 ],
+  faro: [ 37.019, -7.927 ],
+  praga: [ 50.088, 14.421 ],
+  varsovia: [ 52.23, 21.012 ],
+  copenhague: [ 55.676, 12.566 ],
+  estocolmo: [ 59.329, 18.069 ],
+  frankfurt: [ 50.116, 8.684 ],
+  heidelberg: [ 49.408, 8.691 ],
+  boston: [ 42.358, -71.06 ],
+  toronto: [ 43.706, -79.399 ],
+  sydney: [ -33.868, 151.207 ],
+  melbourne: [ -37.814, 144.963 ],
+  toquio: [ 35.69, 139.692 ],
+  "afonso claudio": [ -20.078, -41.126 ],
+  "agua doce do norte": [ -18.548, -40.985 ],
+  "aguia branca": [ -18.985, -40.744 ],
+  alegre: [ -20.758, -41.538 ],
+  "alfredo chaves": [ -20.64, -40.754 ],
+  "alto rio novo": [ -19.062, -41.021 ],
+  anchieta: [ -20.796, -40.642 ],
+  apiaca: [ -21.152, -41.569 ],
+  aracruz: [ -19.82, -40.276 ],
+  "atilio vivacqua": [ -20.913, -41.199 ],
+  "baixo guandu": [ -19.521, -41.011 ],
+  "barra de sao francisco": [ -18.755, -40.897 ],
+  "boa esperanca": [ -18.54, -40.303 ],
+  "bom jesus do norte": [ -21.117, -41.673 ],
+  brejetuba: [ -20.14, -41.295 ],
+  "cachoeiro de itapemirim": [ -20.846, -41.12 ],
+  cariacica: [ -20.263, -40.416 ],
+  castelo: [ -20.603, -41.203 ],
+  colatina: [ -19.549, -40.627 ],
+  "conceicao da barra": [ -18.588, -39.736 ],
+  "conceicao do castelo": [ -20.364, -41.242 ],
+  "divino de sao lourenco": [ -20.623, -41.694 ],
+  "domingos martins": [ -20.36, -40.659 ],
+  "dores do rio preto": [ -20.693, -41.84 ],
+  ecoporanga: [ -18.37, -40.836 ],
+  fundao: [ -19.937, -40.408 ],
+  "governador lindenberg": [ -19.186, -40.447 ],
+  guacui: [ -20.767, -41.673 ],
+  guarapari: [ -20.677, -40.509 ],
+  ibatiba: [ -20.235, -41.509 ],
+  ibiracu: [ -19.837, -40.373 ],
+  ibitirama: [ -20.547, -41.667 ],
+  iconha: [ -20.791, -40.813 ],
+  irupi: [ -20.35, -41.644 ],
+  itaguacu: [ -19.802, -40.86 ],
+  itapemirim: [ -21.009, -40.831 ],
+  itarana: [ -19.875, -40.875 ],
+  iuna: [ -20.353, -41.533 ],
+  jaguare: [ -18.907, -40.076 ],
+  "jeronimo monteiro": [ -20.799, -41.395 ],
+  "joao neiva": [ -19.758, -40.386 ],
+  "laranja da terra": [ -19.899, -41.062 ],
+  linhares: [ -19.395, -40.064 ],
+  mantenopolis: [ -18.859, -41.124 ],
+  marataizes: [ -21.04, -40.838 ],
+  "marechal floriano": [ -20.416, -40.67 ],
+  marilandia: [ -19.411, -40.546 ],
+  "mimoso do sul": [ -21.063, -41.361 ],
+  montanha: [ -18.13, -40.367 ],
+  mucurici: [ -18.096, -40.52 ],
+  "muniz freire": [ -20.465, -41.416 ],
+  muqui: [ -20.951, -41.346 ],
+  "nova venecia": [ -18.715, -40.405 ],
+  pancas: [ -19.223, -40.853 ],
+  "pedro canario": [ -18.3, -39.957 ],
+  pinheiros: [ -18.414, -40.217 ],
+  piuma: [ -20.833, -40.727 ],
+  "ponto belo": [ -18.125, -40.546 ],
+  "presidente kennedy": [ -21.096, -41.047 ],
+  "rio bananal": [ -19.272, -40.337 ],
+  "rio novo do sul": [ -20.856, -40.939 ],
+  "santa leopoldina": [ -20.1, -40.527 ],
+  "santa maria de jetiba": [ -20.025, -40.744 ],
+  "santa teresa": [ -19.936, -40.598 ],
+  "sao domingos do norte": [ -19.145, -40.628 ],
+  "sao gabriel da palha": [ -19.018, -40.536 ],
+  "sao jose do calcado": [ -21.027, -41.664 ],
+  "sao mateus": [ -18.721, -39.858 ],
+  "sao roque do canaa": [ -19.741, -40.653 ],
+  serra: [ -20.121, -40.307 ],
+  sooretama: [ -19.19, -40.097 ],
+  "vargem alta": [ -20.669, -41.018 ],
+  "venda nova do imigrante": [ -20.327, -41.136 ],
+  viana: [ -20.383, -40.493 ],
+  "vila pavao": [ -18.609, -40.609 ],
+  "vila valerio": [ -18.996, -40.385 ],
+  "vila velha": [ -20.342, -40.288 ],
+  vitoria: [ -20.316, -40.313 ],
+  aracaju: [ -10.909, -37.068 ],
+  belem: [ -1.455, -48.49 ],
+  "belo horizonte": [ -19.91, -43.927 ],
+  "boa vista": [ 2.824, -60.675 ],
+  brasilia: [ -15.78, -47.93 ],
+  "cabo frio": [ -22.889, -42.029 ],
+  campinas: [ -22.905, -47.066 ],
+  "campo grande": [ -20.449, -54.63 ],
+  "campos dos goytacazes": [ -21.762, -41.318 ],
+  caruaru: [ -8.285, -35.97 ],
+  cruz: [ -2.918, -40.176 ],
+  cuiaba: [ -15.601, -56.097 ],
+  curitiba: [ -25.419, -49.265 ],
+  "duque de caxias": [ -22.786, -43.305 ],
+  florianopolis: [ -27.595, -48.548 ],
+  fortaleza: [ -3.717, -38.542 ],
+  goiania: [ -16.686, -49.264 ],
+  ilhabela: [ -23.779, -45.355 ],
+  imbituba: [ -28.228, -48.666 ],
+  itu: [ -23.254, -47.293 ],
+  "jijoca de jericoacoara": [ -2.793, -40.513 ],
+  "joao pessoa": [ -7.115, -34.864 ],
+  "juiz de fora": [ -21.759, -43.34 ],
+  macapa: [ .035, -51.069 ],
+  maceio: [ -9.666, -35.735 ],
+  manaus: [ -3.119, -60.021 ],
+  natal: [ -5.794, -35.199 ],
+  niteroi: [ -22.883, -43.103 ],
+  "ouro preto": [ -20.38, -43.512 ],
+  palmas: [ -10.24, -48.356 ],
+  paraty: [ -23.222, -44.718 ],
+  "porto alegre": [ -30.032, -51.206 ],
+  "porto seguro": [ -16.444, -39.064 ],
+  "porto velho": [ -8.761, -63.9 ],
+  recife: [ -8.047, -34.877 ],
+  "rio branco": [ -9.975, -67.824 ],
+  "rio de janeiro": [ -22.913, -43.2 ],
+  salvador: [ -12.972, -38.501 ],
+  "sao luis": [ -2.539, -44.282 ],
+  "sao paulo": [ -23.533, -46.639 ],
+  "silva jardim": [ -22.657, -42.396 ],
+  teresina: [ -5.092, -42.803 ],
+  "praia do canto/vitoria": [ -20.2983, -40.2947 ],
+  "camburi/vitoria": [ -20.2711, -40.2759 ],
+  "jardim camburi/vitoria": [ -20.26, -40.2679 ],
+  "jardim da penha/vitoria": [ -20.2843, -40.2945 ],
+  "mata da praia/vitoria": [ -20.276, -40.294 ],
+  "enseada do sua/vitoria": [ -20.3133, -40.2922 ],
+  "santa luiza/vitoria": [ -20.2914, -40.3027 ],
+  "santa lucia/vitoria": [ -20.3028, -40.3006 ],
+  "republica/vitoria": [ -20.2699, -40.293 ],
+  "tabuazeiro/vitoria": [ -20.2945, -40.3229 ],
+  "ilha de santa maria/vitoria": [ -20.3145, -40.3181 ],
+  "centro/vitoria": [ -20.3219, -40.3394 ],
+  "maruipe/vitoria": [ -20.2963, -40.3198 ],
+  "goiabeiras/vitoria": [ -20.2706, -40.3029 ],
+  "itapua/vila velha": [ -20.3523, -40.2897 ],
+  "praia da costa/vila velha": [ -20.335, -40.2824 ],
+  "itaparica/vila velha": [ -20.3715, -40.3026 ],
+  "divino espirito santo/vila velha": [ -20.347, -40.2973 ],
+  "centro/vila velha": [ -20.3364, -40.2936 ],
+  "barra do jucu/vila velha": [ -20.4285, -40.3252 ],
+  "ponta da fruta/vila velha": [ -20.5078, -40.3615 ],
+  "manguinhos/serra": [ -20.1928, -40.198 ],
+  "jacaraipe/serra": [ -20.15, -40.189 ],
+  "castelandia/serra": [ -20.1625, -40.1861 ],
+  "laranjeiras/serra": [ -20.2001, -40.252 ],
+  "nova almeida/serra": [ -20.0585, -40.196 ],
+  itaunas: [ -18.42, -39.7086 ],
+  "vila de regencia": [ -19.6462, -39.8296 ],
+  "praia do sono": [ -23.3342, -44.6326 ],
+  "praia do rosa": [ -28.1288, -48.6456 ],
+  "aldeia velha": [ -22.4626, -42.3058 ],
+  xerem: [ -22.5757, -43.3063 ],
+  "olhos d'agua": [ -19.99, -43.9631 ]
+};
+
+const venueCoordsCache = new Map;
+
+function getVenueCoords(venue) {
+  const key = String(venue || "");
+  if (venueCoordsCache.has(key)) return venueCoordsCache.get(key);
+  const inner = (key.match(/\(([^()]*)\)\s*$/) || [])[1] || "";
+  const parts = `${inner}/${key.replace(/\([^()]*\)\s*$/, "")}`.split(/[\/,]/).map(p => normalizeText(p).trim()).filter(Boolean);
+  const candidates = parts.slice(0, -1).map((p, i) => `${p}/${parts[i + 1]}`).concat(parts);
+  const hit = candidates.find(c => Object.prototype.hasOwnProperty.call(PLACE_COORDS, c));
+  const coords = hit ? PLACE_COORDS[hit] : null;
+  venueCoordsCache.set(key, coords);
+  return coords;
+}
+
+function getEventDistanceKm(ev) {
+  if (!state.nearMe || !state.userPos) return null;
+  const c = getVenueCoords(ev?.venue);
+  if (!c) return null;
+  const rad = d => d * Math.PI / 180;
+  const [lat, lng] = state.userPos;
+  const h = Math.sin(rad(c[0] - lat) / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(c[0])) * Math.sin(rad(c[1] - lng) / 2) ** 2;
+  return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+function buildDistancePillHtml(ev) {
+  const km = getEventDistanceKm(ev);
+  if (km === null) return "";
+  const lang = typeof currentLang === "string" ? currentLang : "pt";
+  const label = km < 1.5 ? "1" : Math.round(km).toLocaleString(lang === "en" ? "en-US" : lang === "es" ? "es-ES" : "pt-BR");
+  return `<span class="fc-pill-dist" title="Distância aproximada, em linha reta">≈ ${label} km</span>`;
+}
+
+function sortByDistance(list) {
+  return list.map((ev, i) => ({
+    ev: ev,
+    i: i,
+    km: getEventDistanceKm(ev)
+  })).sort((a, b) => (a.km === null) - (b.km === null) || Math.round(a.km || 0) - Math.round(b.km || 0) || a.i - b.i).map(x => x.ev);
+}
+
+function syncNearMeButton(loading = false) {
+  const btn = document.getElementById("near-me-btn");
+  if (!btn) return;
+  btn.classList.toggle("is-active", state.nearMe);
+  btn.classList.toggle("is-loading", loading);
+  btn.disabled = loading;
+  btn.setAttribute("aria-pressed", String(state.nearMe));
+  document.getElementById("near-me-note")?.classList.toggle("hidden", !state.nearMe);
+}
+
+function toggleNearMe() {
+  if (state.nearMe) {
+    state.nearMe = false;
+    state.userPos = null;
+    syncNearMeButton();
+    renderApp();
+    return;
+  }
+  if (!navigator.geolocation) {
+    showToast("Este navegador não informa a localização.", SVG_ICONS.warning);
+    return;
+  }
+  syncNearMeButton(true);
+  navigator.geolocation.getCurrentPosition(pos => {
+    state.userPos = [ pos.coords.latitude, pos.coords.longitude ];
+    state.nearMe = true;
+    syncNearMeButton();
+    renderApp();
+    trackGoal("click-perto-de-mim");
+  }, err => {
+    syncNearMeButton();
+    showToast(err && err.code === 1 ? "Para ver os forrós mais perto, permita a localização no navegador." : "Não consegui encontrar sua localização. Tente de novo.", SVG_ICONS.warning);
+  }, {
+    enableHighAccuracy: false,
+    timeout: 12e3,
+    maximumAge: 3e5
+  });
+}
+
 let state = {
+  nearMe: false,
+  userPos: null,
   events: [],
   favorites: [],
   favoriteSnapshots: {},
@@ -5885,7 +6200,7 @@ function generateWeeklySummaryText() {
   });
   if (weekEvents.length === 0) return "Nenhum forró confirmado para os próximos 7 dias no momento.";
   const blocks = weekEvents.map(ev => formatEventToWhatsAppBlock(ev, false)).join("\n\n");
-  return `*🔥 Forrós desta semana no ES!*\n\`\`\`(Última atualização em ${state.lastUpdated})\`\`\`\n\n${blocks}\n\n👉 forrocapixaba.com.br\n🔗 Mais datas no grupo: chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi`;
+  return `*🔥 Forrós desta semana no ES!*\n\`\`\`(Última atualização em ${state.lastUpdated})\`\`\`\n\n${blocks}\n\n👉 Agenda completa: forrocapixaba.com.br\n🔗 Avisos e novidades: chat.whatsapp.com/HjCJj2eJQQUKWq9ew8hibi`;
 }
 
 function downloadIcsForEvents(eventsList, filename = "meu_roteiro_forro_capixaba.ics") {
@@ -6017,7 +6332,7 @@ function renderEventCard(ev) {
   const dateSheet = USE_DATE_SHEET ? buildDateSheet(ev) : null;
   return `\n        <article id="card-${escapeHtml(ev.id)}" class="${ev.status === "cancelado" ? "fc-ev-cancelled " : ""}${isIntl ? "bg-gradient-to-b from-[#FDF2F8]/80 via-white to-white border-sand-200" : isFest ? "bg-gradient-to-b from-amber-50/70 via-white to-white border-sand-200" : "bg-white border-sand-200"} rounded-3xl border shadow-xs hover:shadow-md transition-shadow overflow-hidden flex flex-col">\n          ${isIntl ? '<div class="h-1.5 w-full bg-gradient-to-r from-[#F9A8D4] via-[#9D2F5E] to-[#F9A8D4]"></div>' : isFest ? '<div class="h-1.5 w-full bg-gradient-to-r from-ochre-400 via-terracotta-500 to-ochre-400"></div>' : ""}\n          ${flyerHtml}\n          <div class="p-4 sm:p-5 flex-1 space-y-3">\n            <div class="flex items-start justify-between gap-3">\n              ${dateSheet ? dateSheet.sheetHtml : ""}\n              <div class="space-y-1 min-w-0 flex-1">\n                ${(() => {
     const sheet = dateSheet;
-    const tagsHtml = `${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ""}\n                  ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ""}\n                  ${isIntl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-forest-900/10 text-forest-900 border border-forest-900/20"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : ""}\n                  ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ""}`;
+    const tagsHtml = `${buildDistancePillHtml(ev)}${buildNewEventPillHtml(ev)}${isFree ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>` : ""}\n                  ${isFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ""}\n                  ${isIntl ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-forest-900/10 text-forest-900 border border-forest-900/20"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : ""}\n                  ${badge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ""}`;
     if (!sheet) return `<div class="flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center flex-wrap gap-x-1 gap-y-0.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-forest-900 text-sand-50 leading-snug max-w-full">${formatDatePillHtml(ev.dateText)}</span>${tagsHtml}</div>`;
     return tagsHtml.trim() ? `<div class="fc-date-tags flex flex-wrap items-center gap-1.5">${tagsHtml}</div>` : "";
   })()}\n                ${(() => {
@@ -6034,7 +6349,7 @@ function renderCompactRow(ev) {
   const rowIsFest = ev.type === "festival";
   const rowIsIntl = Boolean(getEventCountry(ev));
   const rowIsFree = isFreeEvent(ev);
-  return `\n        <div id="card-${escapeHtml(ev.id)}" class="${ev.status === "cancelado" ? "fc-ev-cancelled " : ""}${rowIsIntl ? "fc-row-intl " : rowIsFest ? "fc-row-fest " : ""}bg-white rounded-2xl border border-sand-200 p-3.5 flex items-center justify-between gap-3 hover:border-terracotta-500/50 transition-colors">\n          ${rowSheet ? `<div class="fc-row-sheet">${rowSheet.sheetHtml}</div>` : ""}\n          <div role="button" tabindex="0" data-open-card-id="${escapeHtml(ev.id)}" title="Ver card completo"\n            class="open-card-from-compact min-w-0 flex-1 space-y-0.5 cursor-pointer group">\n            <div class="${rowSheet ? "fc-row-tags " : ""}flex flex-wrap items-center gap-1.5">\n              ${rowSheet ? "" : `<span class="inline-flex items-center flex-wrap gap-x-1 text-[11px] font-bold text-terracotta-600 leading-snug">${formatDatePillHtml(ev.dateText)}</span>`}\n              ${rowIsFree ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>' : ""}\n              ${rowIsFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ""}\n              ${(() => {
+  return `\n        <div id="card-${escapeHtml(ev.id)}" class="${ev.status === "cancelado" ? "fc-ev-cancelled " : ""}${rowIsIntl ? "fc-row-intl " : rowIsFest ? "fc-row-fest " : ""}bg-white rounded-2xl border border-sand-200 p-3.5 flex items-center justify-between gap-3 hover:border-terracotta-500/50 transition-colors">\n          ${rowSheet ? `<div class="fc-row-sheet">${rowSheet.sheetHtml}</div>` : ""}\n          <div role="button" tabindex="0" data-open-card-id="${escapeHtml(ev.id)}" title="Ver card completo"\n            class="open-card-from-compact min-w-0 flex-1 space-y-0.5 cursor-pointer group">\n            <div class="${rowSheet ? "fc-row-tags " : ""}flex flex-wrap items-center gap-1.5">\n              ${rowSheet ? "" : `<span class="inline-flex items-center flex-wrap gap-x-1 text-[11px] font-bold text-terracotta-600 leading-snug">${formatDatePillHtml(ev.dateText)}</span>`}\n              ${buildDistancePillHtml(ev)}${buildNewEventPillHtml(ev, true)}\n              ${rowIsFree ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Gratuito</span>' : ""}\n              ${rowIsFest ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-ochre-400/30 text-forest-900 border border-ochre-500/40"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 10 4"/><path d="m5 20 9-16"/><path d="M3 20h18"/><path d="m12 15-3 5"/><path d="m12 15 3 5"/></svg><span>Festival</span></span>` : ""}\n              ${(() => {
     const country = getEventCountry(ev);
     return country ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-forest-900/10 text-forest-900"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${escapeHtml(country)}</span></span>` : "";
   })()}\n              ${badge ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${badge.cls}">${badge.label}</span>` : ""}\n            </div>\n            <p class="${rowSheet ? "fc-row-title " : "truncate "}text-sm font-bold text-forest-900 group-hover:text-terracotta-600 transition-colors">${escapeHtml(ev.title)}</p>\n            <p class="text-xs text-stone-500 truncate">${escapeHtml(ev.venue)}</p>\n            ${rowSheet ? rowSheet.timeHtml : ""}\n          </div>\n          <div class="flex items-center gap-1.5 shrink-0">\n            <button type="button" data-fav-id="${escapeHtml(ev.id)}" class="fav-btn w-9 h-9 rounded-2xl flex items-center justify-center border shrink-0 ${isFav ? "bg-amber-100 border-amber-400 text-amber-500" : "bg-sand-50 border-sand-200 text-stone-500"}">${getStarIconSvg(isFav)}</button>\n            <button type="button" data-share-id="${escapeHtml(ev.id)}" title="Compartilhar evento"\n              class="share-ev-btn w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-sand-100 text-stone-500 hover:text-forest-900 border border-sand-200 transition-colors">\n              ${SHARE_ICON_SVG}\n            </button>\n            <button type="button" data-report-id="${escapeHtml(ev.id)}" title="Reportar atualização" aria-label="Reportar atualização"\n              class="w-9 h-9 rounded-2xl flex items-center justify-center bg-sand-50 hover:bg-terracotta-500/10 text-stone-500 hover:text-terracotta-700 border border-sand-200 hover:border-terracotta-500/30 transition-colors">\n              <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>\n            </button>\n          </div>\n        </div>\n      `;
@@ -6594,7 +6909,7 @@ function renderApp() {
       artistBanner.classList.remove("flex");
     }
   }
-  const filtered = getFilteredEvents();
+  const filtered = state.nearMe ? sortByDistance(getFilteredEvents()) : getFilteredEvents();
   updateScopeHint();
   const counterEl = document.getElementById("events-counter");
   if (counterEl) {
@@ -6631,7 +6946,7 @@ function renderApp() {
   }
   const grouped = new Map;
   filtered.forEach(ev => {
-    const m = ev.month || "PRÓXIMOS";
+    const m = state.nearMe ? "Mais perto de você" : ev.month || "PRÓXIMOS";
     if (!grouped.has(m)) grouped.set(m, []);
     grouped.get(m).push(ev);
   });
@@ -7028,7 +7343,7 @@ const PH_PREFIX = {
 
 const TEXT_ORIG = new WeakMap;
 
-const MAIN_TEXT_ROWS = [ [ "Programação por dia", "Daily lineup", "Programación por día" ], [ "Locais e rotas", "Venues and directions", "Lugares y rutas" ], [ "Mais informações", "More information", "Más información" ], [ "Mostrar todos os nomes", "Show all names", "Mostrar todos los nombres" ], [ "Mostrar menos nomes", "Show fewer names", "Mostrar menos nombres" ], [ "Como chegar:", "Directions:", "Cómo llegar:" ], [ "Novo evento", "New event", "Nuevo evento" ], [ "Correção", "Correction", "Corrección" ], [ "Cancelado", "Cancelled", "Cancelado" ], [ "Adiado", "Postponed", "Aplazado" ], [ "Nova data e horário", "New date and time", "Nueva fecha y hora" ], [ "Ex.: Sábado 09/01 às 20h, ou a confirmar", "e.g.: Saturday 09/01 at 8pm, or TBC", "Ej.: Sábado 09/01 a las 20h, o por confirmar" ], [ "O que mudou?", "What changed?", "¿Qué cambió?" ], [ "Ex.: O horário mudou para 21h e entrou o Trio Potiguá.", "e.g.: The time changed to 9pm and Trio Potiguá joined.", "Ej.: El horario cambió a las 21h y se sumó Trio Potiguá." ], [ "Este evento foi cancelado.", "This event has been cancelled.", "Este evento fue cancelado." ], [ "Evento adiado.", "Event postponed.", "Evento aplazado." ], [ "Situação do projeto", "Project status", "Situación del proyecto" ], [ "Ativo (sem mudança)", "Active (no change)", "Activo (sin cambios)" ], [ "Em pausa", "On hold", "En pausa" ], [ "Encerrado", "Closed", "Cerrado" ], [ "Volta prevista (opcional)", "Expected return (optional)", "Regreso previsto (opcional)" ], [ "Ex.: fevereiro/2027", "e.g.: February 2027", "Ej.: febrero/2027" ], [ "6. DJs", "6. DJs", "6. DJs" ], [ "7. Aulão / Workshop", "7. Group class / Workshop", "7. Clase grupal / Taller" ], [ "8. Instagram / Link de ingressos", "8. Instagram / Ticket link", "8. Instagram / Enlace de entradas" ], [ "Ex.: DJ Lara Aredes; DJ Rasta", "e.g.: DJ Lara Aredes; DJ Rasta", "Ej.: DJ Lara Aredes; DJ Rasta" ], [ "Ex.: Camila e Joyce; Escola Corpo de Forró", "e.g.: Camila and Joyce; Escola Corpo de Forró", "Ej.: Camila y Joyce; Escola Corpo de Forró" ], [ "Falar no WhatsApp", "Message on WhatsApp", "Hablar por WhatsApp" ], [ "Entrar no grupo", "Join the group", "Unirse al grupo" ], [ "Ver Instagram", "View Instagram", "Ver Instagram" ], [ "Ver links", "See links", "Ver enlaces" ], [ "Fazer cadastro", "Sign up", "Registrarse" ], [ "Comprar ingresso", "Buy tickets", "Comprar entradas" ], [ "Abrir site", "Open website", "Abrir sitio" ], [ "Apoie o projeto", "Support the project", "Apoya el proyecto" ], [ "Apoie", "Support", "Apoya" ], [ "Ajude a manter a agenda no ar", "Help keep the calendar online", "Ayuda a mantener la agenda en línea" ], [ "O Forró Capixaba é gratuito, sem anúncios e feito de forma voluntária. Se a agenda te ajuda a achar forró, você pode contribuir com qualquer valor pelo Pix.", "Forró Capixaba is free, ad-free and run by volunteers. If the calendar helps you find forró, you can chip in any amount via Pix (Brazilian instant payment).", "Forró Capixaba es gratuito, sin anuncios y hecho de forma voluntaria. Si la agenda te ayuda a encontrar forró, puedes contribuir con cualquier valor por Pix." ], [ "O apoio ajuda a pagar o domínio e as ferramentas que mantêm o site no ar.", "Your support helps pay for the domain and the tools that keep the site running.", "El apoyo ayuda a pagar el dominio y las herramientas que mantienen el sitio en línea." ], [ "Aponte a câmera do app do seu banco", "Scan it with your banking app", "Escanéalo con la app de tu banco" ], [ "Chave Pix aleatória", "Random Pix key", "Clave Pix aleatoria" ], [ "Copiar chave Pix", "Copy Pix key", "Copiar clave Pix" ], [ "Copiar Pix copia e cola", "Copy Pix code", "Copiar código Pix" ], [ "O Pix vai para a conta pessoal de Jorge Feres, idealizador do projeto. Obrigado pelo apoio!", "The Pix goes to the personal account of Jorge Feres, the project's creator. Thank you for your support!", "El Pix va a la cuenta personal de Jorge Feres, creador del proyecto. ¡Gracias por tu apoyo!" ], [ "Apoie o projeto com Pix", "Support the project with Pix", "Apoya el proyecto con Pix" ], [ "Contribua com qualquer valor pelo Pix", "Chip in any amount via Pix", "Contribuye con cualquier valor por Pix" ], [ "Chave Pix copiada! Obrigado pelo apoio.", "Pix key copied! Thank you for your support.", "¡Clave Pix copiada! Gracias por tu apoyo." ], [ "Pix copia e cola copiado! Cole no app do seu banco.", "Pix code copied! Paste it in your banking app.", "¡Código Pix copiado! Pégalo en la app de tu banco." ], [ "Onde:", "Where:", "Dónde:" ], [ "Quando:", "When:", "Cuándo:" ], [ "Nacionais", "Brazil", "Nacionales" ], [ "Internacionais", "International", "Internacionales" ], [ "Nacionais + Internacionais", "Brazil + International", "Nacionales + Internacionales" ], [ "Passaporte", "Passport", "Pasaporte" ], [ "Abrangência dos eventos", "Event scope", "Alcance de los eventos" ], [ "Copiar link do roteiro", "Copy itinerary link", "Copiar enlace del itinerario" ], [ "Link do roteiro copiado!", "Itinerary link copied!", "¡Enlace del itinerario copiado!" ], [ "Roteiro copiado! Agora é só colar no WhatsApp.", "Itinerary copied! Just paste it on WhatsApp.", "¡Itinerario copiado! Solo pégalo en WhatsApp." ], [ "Você já tinha todos os bailes deste roteiro.", "You already had all events from this itinerary.", "Ya tenías todos los bailes de este itinerario." ], [ "1 baile do roteiro compartilhado foi adicionado ao seu roteiro.", "1 event from the shared itinerary was added to yours.", "1 baile del itinerario compartido se añadió al tuyo." ], [ "Pop-up bloqueado: texto copiado. Use o botão para abrir o WhatsApp.", "Pop-up blocked: text copied. Use the button to open WhatsApp.", "Ventana bloqueada: texto copiado. Usa el botón para abrir WhatsApp." ], [ "Voltar ao topo", "Back to top", "Volver arriba" ], [ "Ver data da última atualização", "See last update date", "Ver fecha de la última actualización" ], [ "Menu principal", "Main menu", "Menú principal" ], [ "Agenda", "Schedule", null ], [ "Projetos", "Projects", "Proyectos" ], [ "Sobre", "About", "Acerca de" ], [ "Comunidade", "Community", "Comunidad" ], [ "Instalar App", "Install App", "Instalar app" ], [ "Abrir menu", "Open menu", "Abrir menú" ], [ "Limpar busca", "Clear search", "Limpiar búsqueda" ], [ "Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados" ], [ "Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario" ], [ "Lista", "List", null ], [ "Casas", "Venues", null ], [ "Preço:", "Price:", "Precio:" ], [ "Até R$30", "Up to R$30", "Hasta R$30" ], [ "Com Aulão", "With group class", "Con clase grupal" ], [ "Início:", "Start:", "Inicio:" ], [ "Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59" ], [ "Dia", "Day", "Día" ], [ "Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59" ], [ "Matinê", "Matinee", "Matiné" ], [ "Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h" ], [ "Noite", "Evening", "Noche" ], [ "Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda" ], [ "Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha" ], [ "Filtrando por:", "Filtering by:", null ], [ "Filtros ativos", "Active filters", "Filtros activos" ], [ "Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros" ], [ "Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos" ], [ "Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo." ], [ "Ver todos os eventos", "See all events", "Ver todos los eventos" ], [ "Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario" ], [ "Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario." ], [ "Receba os avisos dos próximos forrós no celular", "Get alerts for upcoming forrós on your phone", "Recibe avisos de los próximos forrós en tu celular" ], [ "Entre na comunidade oficial do WhatsApp.", "Join the official WhatsApp community.", "Únete a la comunidad oficial de WhatsApp." ], [ "Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos" ], [ "Nenhum forró encontrado", "No forró found", "Ningún forró encontrado" ], [ "Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio." ], [ "Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES" ], [ "Curadoria voluntária de eventos e festivais de forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de forró" ], [ "Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?" ], [ "Entre em contato!", "Get in touch!", "¡Ponte en contacto!" ], [ "— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados." ], [ "Versão:", "Version:", "Versión:" ], [ "Acontecendo agora", "Happening now", "Ocurriendo ahora" ], [ "Hoje", "Today", "Hoy" ], [ "Amanhã", "Tomorrow", "Mañana" ], [ "Nesta semana", "This week", "Esta semana" ], [ "Encerrado", "Ended", "Finalizado" ], [ "Adicionar à agenda", "Add to calendar", "Añadir al calendario" ], [ "Data a confirmar", "Date TBC", "Fecha por confirmar" ], [ "Ver flyer", "View flyer", null ], [ "Reportar atualização", "Report an update", "Reportar actualización" ], [ "Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo" ], [ "Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar" ], [ "Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)" ], [ "Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario" ], [ "Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario" ], [ "Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos" ], [ "Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador." ], [ "Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!" ], [ "Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto." ], [ "Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento." ], [ "Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!" ], [ "Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!" ], [ "Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario." ], [ "Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario." ], [ "Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario" ], [ "Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!" ], [ "Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!" ], [ "Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!" ], [ "Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!" ], [ "Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..." ], [ "Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..." ] ];
+const MAIN_TEXT_ROWS = [ [ "Privacidade", "Privacy", "Privacidad" ], [ "Fechar privacidade", "Close privacy", "Cerrar privacidad" ], [ "Como a agenda cuida dos seus dados", "How the calendar handles your data", "Cómo la agenda cuida tus datos" ], [ "Links do rodapé", "Footer links", "Enlaces del pie de página" ], [ "Perto de mim", "Near me", "Cerca de mí" ], [ "Mais perto de você", "Closest to you", "Más cerca de ti" ], [ "Novo na agenda", "New", "Nuevo en la agenda" ], [ "Novo", "New", "Nuevo" ], [ "Entrou na agenda nos últimos dias", "Added to the calendar in the last few days", "Entró en la agenda en los últimos días" ], [ "Distância aproximada, em linha reta", "Approximate straight-line distance", "Distancia aproximada, en línea recta" ], [ "Distâncias aproximadas, em linha reta. Sua localização fica só no seu aparelho.", "Approximate straight-line distances. Your location stays on your device.", "Distancias aproximadas, en línea recta. Tu ubicación queda solo en tu dispositivo." ], [ "Este navegador não informa a localização.", "This browser does not provide location.", "Este navegador no informa la ubicación." ], [ "Para ver os forrós mais perto, permita a localização no navegador.", "To see the closest forrós, allow location in your browser.", "Para ver los forrós más cercanos, permite la ubicación en el navegador." ], [ "Não consegui encontrar sua localização. Tente de novo.", "Could not find your location. Please try again.", "No pude encontrar tu ubicación. Inténtalo de nuevo." ], [ "Sem cadastro", "No sign-up", "Sin registro" ], [ "O que fica no seu aparelho", "What stays on your device", "Lo que queda en tu dispositivo" ], [ "Localização", "Location", "Ubicación" ], [ "Estatísticas", "Statistics", "Estadísticas" ], [ "Serviços externos", "External services", "Servicios externos" ], [ "Sugestões pelo WhatsApp", "Suggestions via WhatsApp", "Sugerencias por WhatsApp" ], [ "Dúvidas ou exclusão de dados", "Questions or data deletion", "Dudas o eliminación de datos" ], [ "O Forró Capixaba não pede cadastro, nome ou e-mail para usar a agenda.", "Forró Capixaba does not ask for an account, name or email to use the calendar.", "Forró Capixaba no pide registro, nombre ni correo para usar la agenda." ], [ "Favoritos, idioma e preferências ficam salvos só no seu navegador. Para apagar, limpe os dados do site.", "Favorites, language and preferences are saved only in your browser. To delete them, clear the site data.", "Favoritos, idioma y preferencias se guardan solo en tu navegador. Para borrarlos, limpia los datos del sitio." ], [ "O “Perto de mim” só funciona se você permitir. A posição é usada no seu aparelho para calcular as distâncias: não é salva nem enviada para nós.", "“Near me” only works if you allow it. Your position is used on your device to calculate distances: it is not saved or sent to us.", "“Cerca de mí” solo funciona si lo permites. La posición se usa en tu dispositivo para calcular distancias: no se guarda ni se nos envía." ], [ "Contamos visitas e cliques de forma agregada, sem cookies, com o GoatCounter, para saber o que melhorar.", "We count visits and clicks in aggregate, without cookies, using GoatCounter, to know what to improve.", "Contamos visitas y clics de forma agregada, sin cookies, con GoatCounter, para saber qué mejorar." ], [ "A hospedagem do site e as fontes do Google recebem dados técnicos do acesso, como o endereço IP. Links de ingressos, mapas e redes sociais seguem as regras de cada site.", "The site’s hosting and Google Fonts receive technical access data, such as the IP address. Ticket, map and social media links follow each site’s own rules.", "El alojamiento del sitio y las fuentes de Google reciben datos técnicos del acceso, como la dirección IP. Los enlaces de entradas, mapas y redes sociales siguen las reglas de cada sitio." ], [ "Se você enviar uma sugestão, recebemos seu número e a mensagem, usados só para responder e atualizar a agenda.", "If you send a suggestion, we receive your number and the message, used only to reply and update the calendar.", "Si envías una sugerencia, recibimos tu número y el mensaje, usados solo para responder y actualizar la agenda." ], [ "Escreva para contato@forrocapixaba.com.br.", "Write to contato@forrocapixaba.com.br.", "Escribe a contato@forrocapixaba.com.br." ], [ "Programação por dia", "Daily lineup", "Programación por día" ], [ "Locais e rotas", "Venues and directions", "Lugares y rutas" ], [ "Mais informações", "More information", "Más información" ], [ "Mostrar todos os nomes", "Show all names", "Mostrar todos los nombres" ], [ "Mostrar menos nomes", "Show fewer names", "Mostrar menos nombres" ], [ "Como chegar:", "Directions:", "Cómo llegar:" ], [ "Novo evento", "New event", "Nuevo evento" ], [ "Correção", "Correction", "Corrección" ], [ "Cancelado", "Cancelled", "Cancelado" ], [ "Adiado", "Postponed", "Aplazado" ], [ "Nova data e horário", "New date and time", "Nueva fecha y hora" ], [ "Ex.: Sábado 09/01 às 20h, ou a confirmar", "e.g.: Saturday 09/01 at 8pm, or TBC", "Ej.: Sábado 09/01 a las 20h, o por confirmar" ], [ "O que mudou?", "What changed?", "¿Qué cambió?" ], [ "Ex.: O horário mudou para 21h e entrou o Trio Potiguá.", "e.g.: The time changed to 9pm and Trio Potiguá joined.", "Ej.: El horario cambió a las 21h y se sumó Trio Potiguá." ], [ "Este evento foi cancelado.", "This event has been cancelled.", "Este evento fue cancelado." ], [ "Evento adiado.", "Event postponed.", "Evento aplazado." ], [ "Situação do projeto", "Project status", "Situación del proyecto" ], [ "Ativo (sem mudança)", "Active (no change)", "Activo (sin cambios)" ], [ "Em pausa", "On hold", "En pausa" ], [ "Encerrado", "Closed", "Cerrado" ], [ "Volta prevista (opcional)", "Expected return (optional)", "Regreso previsto (opcional)" ], [ "Ex.: fevereiro/2027", "e.g.: February 2027", "Ej.: febrero/2027" ], [ "6. DJs", "6. DJs", "6. DJs" ], [ "7. Aulão / Workshop", "7. Group class / Workshop", "7. Clase grupal / Taller" ], [ "8. Instagram / Link de ingressos", "8. Instagram / Ticket link", "8. Instagram / Enlace de entradas" ], [ "Ex.: DJ Lara Aredes; DJ Rasta", "e.g.: DJ Lara Aredes; DJ Rasta", "Ej.: DJ Lara Aredes; DJ Rasta" ], [ "Ex.: Camila e Joyce; Escola Corpo de Forró", "e.g.: Camila and Joyce; Escola Corpo de Forró", "Ej.: Camila y Joyce; Escola Corpo de Forró" ], [ "Falar no WhatsApp", "Message on WhatsApp", "Hablar por WhatsApp" ], [ "Entrar no grupo", "Join the group", "Unirse al grupo" ], [ "Ver Instagram", "View Instagram", "Ver Instagram" ], [ "Ver links", "See links", "Ver enlaces" ], [ "Fazer cadastro", "Sign up", "Registrarse" ], [ "Comprar ingresso", "Buy tickets", "Comprar entradas" ], [ "Abrir site", "Open website", "Abrir sitio" ], [ "Apoie o projeto", "Support the project", "Apoya el proyecto" ], [ "Apoie", "Support", "Apoya" ], [ "Ajude a manter a agenda no ar", "Help keep the calendar online", "Ayuda a mantener la agenda en línea" ], [ "O Forró Capixaba é gratuito, sem anúncios e feito de forma voluntária. Se a agenda te ajuda a achar forró, você pode contribuir com qualquer valor pelo Pix.", "Forró Capixaba is free, ad-free and run by volunteers. If the calendar helps you find forró, you can chip in any amount via Pix (Brazilian instant payment).", "Forró Capixaba es gratuito, sin anuncios y hecho de forma voluntaria. Si la agenda te ayuda a encontrar forró, puedes contribuir con cualquier valor por Pix." ], [ "O apoio ajuda a pagar o domínio e as ferramentas que mantêm o site no ar.", "Your support helps pay for the domain and the tools that keep the site running.", "El apoyo ayuda a pagar el dominio y las herramientas que mantienen el sitio en línea." ], [ "Aponte a câmera do app do seu banco", "Scan it with your banking app", "Escanéalo con la app de tu banco" ], [ "Chave Pix aleatória", "Random Pix key", "Clave Pix aleatoria" ], [ "Copiar chave Pix", "Copy Pix key", "Copiar clave Pix" ], [ "Copiar Pix copia e cola", "Copy Pix code", "Copiar código Pix" ], [ "O Pix vai para a conta pessoal de Jorge Feres, idealizador do projeto. Obrigado pelo apoio!", "The Pix goes to the personal account of Jorge Feres, the project's creator. Thank you for your support!", "El Pix va a la cuenta personal de Jorge Feres, creador del proyecto. ¡Gracias por tu apoyo!" ], [ "Apoie o projeto com Pix", "Support the project with Pix", "Apoya el proyecto con Pix" ], [ "Contribua com qualquer valor pelo Pix", "Chip in any amount via Pix", "Contribuye con cualquier valor por Pix" ], [ "Chave Pix copiada! Obrigado pelo apoio.", "Pix key copied! Thank you for your support.", "¡Clave Pix copiada! Gracias por tu apoyo." ], [ "Pix copia e cola copiado! Cole no app do seu banco.", "Pix code copied! Paste it in your banking app.", "¡Código Pix copiado! Pégalo en la app de tu banco." ], [ "Onde:", "Where:", "Dónde:" ], [ "Quando:", "When:", "Cuándo:" ], [ "Nacionais", "Brazil", "Nacionales" ], [ "Internacionais", "International", "Internacionales" ], [ "Nacionais + Internacionais", "Brazil + International", "Nacionales + Internacionales" ], [ "Passaporte", "Passport", "Pasaporte" ], [ "Abrangência dos eventos", "Event scope", "Alcance de los eventos" ], [ "Copiar link do roteiro", "Copy itinerary link", "Copiar enlace del itinerario" ], [ "Link do roteiro copiado!", "Itinerary link copied!", "¡Enlace del itinerario copiado!" ], [ "Roteiro copiado! Agora é só colar no WhatsApp.", "Itinerary copied! Just paste it on WhatsApp.", "¡Itinerario copiado! Solo pégalo en WhatsApp." ], [ "Você já tinha todos os bailes deste roteiro.", "You already had all events from this itinerary.", "Ya tenías todos los bailes de este itinerario." ], [ "1 baile do roteiro compartilhado foi adicionado ao seu roteiro.", "1 event from the shared itinerary was added to yours.", "1 baile del itinerario compartido se añadió al tuyo." ], [ "Pop-up bloqueado: texto copiado. Use o botão para abrir o WhatsApp.", "Pop-up blocked: text copied. Use the button to open WhatsApp.", "Ventana bloqueada: texto copiado. Usa el botón para abrir WhatsApp." ], [ "Voltar ao topo", "Back to top", "Volver arriba" ], [ "Ver data da última atualização", "See last update date", "Ver fecha de la última actualización" ], [ "Menu principal", "Main menu", "Menú principal" ], [ "Agenda", "Schedule", null ], [ "Projetos", "Projects", "Proyectos" ], [ "Sobre", "About", "Acerca de" ], [ "Comunidade", "Community", "Comunidad" ], [ "Instalar App", "Install App", "Instalar app" ], [ "Abrir menu", "Open menu", "Abrir menú" ], [ "Limpar busca", "Clear search", "Limpiar búsqueda" ], [ "Abrir filtros avançados", "Open advanced filters", "Abrir filtros avanzados" ], [ "Ver eventos salvos no Meu Roteiro", "See events saved in My Itinerary", "Ver eventos guardados en Mi Itinerario" ], [ "Lista", "List", null ], [ "Casas", "Venues", null ], [ "Preço:", "Price:", "Precio:" ], [ "Até R$30", "Up to R$30", "Hasta R$30" ], [ "Com Aulão", "With group class", "Con clase grupal" ], [ "Início:", "Start:", "Inicio:" ], [ "Início até 11h59", "Starts until 11:59am", "Empieza hasta las 11:59" ], [ "Dia", "Day", "Día" ], [ "Início das 12h às 17h59", "Starts 12pm to 5:59pm", "Empieza de 12h a 17:59" ], [ "Matinê", "Matinee", "Matiné" ], [ "Início a partir das 18h", "Starts from 6pm", "Empieza desde las 18h" ], [ "Noite", "Evening", "Noche" ], [ "Rolar meses para a esquerda", "Scroll months left", "Desplazar meses a la izquierda" ], [ "Rolar meses para a direita", "Scroll months right", "Desplazar meses a la derecha" ], [ "Filtrando por:", "Filtering by:", null ], [ "Filtros ativos", "Active filters", "Filtros activos" ], [ "Limpar todos os filtros", "Clear all filters", "Limpiar todos los filtros" ], [ "Este é o seu roteiro de Bailes Favoritos", "This is your Favorite Events itinerary", "Este es tu itinerario de Bailes Favoritos" ], [ "Exibindo apenas os eventos que você marcou com estrela neste aparelho.", "Showing only the events you starred on this device.", "Mostrando solo los eventos que marcaste con estrella en este dispositivo." ], [ "Ver todos os eventos", "See all events", "Ver todos los eventos" ], [ "Próximos do seu Roteiro", "Coming up in your Itinerary", "Próximos de tu Itinerario" ], [ "Seus eventos marcados com estrela para não perder o horário.", "Your starred events, so you never miss the time.", "Tus eventos marcados con estrella para no perder el horario." ], [ "Receba as novidades da agenda no celular", "Get schedule news on your phone", "Recibe las novedades de la agenda en tu celular" ], [ "Aberturas de vendas, viradas de lote e avisos na comunidade do WhatsApp.", "Ticket releases, price changes and updates in our WhatsApp community.", "Apertura de ventas, cambios de lote y avisos en la comunidad de WhatsApp." ], [ "Entrar no Grupo de Avisos", "Join the Alerts Group", "Entrar al Grupo de Avisos" ], [ "Nenhum forró encontrado", "No forró found", "Ningún forró encontrado" ], [ "Tente limpar os filtros ou buscar por outro termo, banda ou bairro.", "Try clearing the filters or searching for another term, band or neighborhood.", "Intenta limpiar los filtros o buscar otro término, banda o barrio." ], [ "Forró Capixaba — Agenda Oficial do Pé de Serra no ES", "Forró Capixaba — Official Pé de Serra Schedule in ES", "Forró Capixaba — Agenda Oficial del Pé de Serra en ES" ], [ "Curadoria voluntária de eventos e festivais de forró", "Volunteer-curated forró events and festivals", "Curaduría voluntaria de eventos y festivales de forró" ], [ "Dúvidas ou sugestões?", "Questions or suggestions?", "¿Dudas o sugerencias?" ], [ "Entre em contato!", "Get in touch!", "¡Ponte en contacto!" ], [ "— Todos os direitos reservados.", "— All rights reserved.", "— Todos los derechos reservados." ], [ "Versão:", "Version:", "Versión:" ], [ "Acontecendo agora", "Happening now", "Ocurriendo ahora" ], [ "Hoje", "Today", "Hoy" ], [ "Amanhã", "Tomorrow", "Mañana" ], [ "Nesta semana", "This week", "Esta semana" ], [ "Encerrado", "Ended", "Finalizado" ], [ "Adicionar à agenda", "Add to calendar", "Añadir al calendario" ], [ "Data a confirmar", "Date TBC", "Fecha por confirmar" ], [ "Ver flyer", "View flyer", null ], [ "Reportar atualização", "Report an update", "Reportar actualización" ], [ "Clique para ver o flyer completo", "Click to view the full flyer", "Haz clic para ver el flyer completo" ], [ "Data ISO ainda não confirmada para exportar ao Google Agenda", "Date not confirmed yet, can’t export to Google Calendar", "Fecha aún no confirmada para exportar a Google Calendar" ], [ "Logo do evento (flyer em breve)", "Event logo (flyer coming soon)", "Logo del evento (flyer próximamente)" ], [ "Remover do Meu Roteiro", "Remove from My Itinerary", "Quitar de Mi Itinerario" ], [ "Salvar no Meu Roteiro", "Save to My Itinerary", "Guardar en Mi Itinerario" ], [ "Voltar para todos os eventos", "Back to all events", "Volver a todos los eventos" ], [ "Não foi possível copiar automaticamente neste navegador.", "Couldn’t copy automatically in this browser.", "No fue posible copiar automáticamente en este navegador." ], [ "Arquivo de agenda (.ics) baixado!", "Calendar file (.ics) downloaded!", "¡Archivo de agenda (.ics) descargado!" ], [ "Informe ao menos a cidade e o nome do projeto.", "Please enter at least the city and project name.", "Indica al menos la ciudad y el nombre del proyecto." ], [ "Informe nome, data/horário e local do evento.", "Please enter the event name, date/time and venue.", "Indica nombre, fecha/hora y lugar del evento." ], [ "Forró Capixaba instalado na tela inicial!", "Forró Capixaba installed on your home screen!", "¡Forró Capixaba instalado en la pantalla de inicio!" ], [ "Meu Roteiro limpo!", "My Itinerary cleared!", "¡Mi Itinerario limpio!" ], [ "Nenhum evento salvo no roteiro.", "No saved events in your itinerary.", "Ningún evento guardado en el itinerario." ], [ "Nenhum evento futuro salvo no roteiro.", "No upcoming saved events in your itinerary.", "Ningún evento futuro guardado en el itinerario." ], [ "Removido do Meu Roteiro", "Removed from My Itinerary", "Quitado de Mi Itinerario" ], [ "Salvo no Meu Roteiro!", "Saved to My Itinerary!", "¡Guardado en Mi Itinerario!" ], [ "Texto do evento copiado!", "Event text copied!", "¡Texto del evento copiado!" ], [ "Link do card copiado!", "Card link copied!", "¡Enlace de la tarjeta copiado!" ], [ "Texto para WhatsApp copiado!", "WhatsApp text copied!", "¡Texto para WhatsApp copiado!" ], [ "Abrindo WhatsApp com a sugestão formatada...", "Opening WhatsApp with the formatted suggestion...", "Abriendo WhatsApp con la sugerencia formateada..." ], [ "Abrindo WhatsApp com o evento formatado...", "Opening WhatsApp with the formatted event...", "Abriendo WhatsApp con el evento formateado..." ] ];
 
 MAIN_TEXT_ROWS.forEach(([pt, en, es]) => {
   TEXT_MAP.en[pt] = en;
@@ -7699,6 +8014,7 @@ function initEvents() {
       return;
     }
   });
+  document.getElementById("near-me-btn")?.addEventListener("click", toggleNearMe);
   document.getElementById("toggle-advanced-filters-btn").addEventListener("click", () => {
     const panel = document.getElementById("advanced-filters-panel");
     panel.classList.toggle("hidden");
@@ -7903,7 +8219,7 @@ function initEvents() {
     }
     const artistBtn = e.target.closest(".artist-chip");
     if (artistBtn) {
-      state.searchQuery = artistBtn.dataset.artist;
+      state.searchQuery = artistBtn.dataset.artist.replace(/\s*\([^)]*\)\s*$/, "") || artistBtn.dataset.artist;
       searchInput.value = state.searchQuery;
       clearSearch.classList.remove("hidden");
       hideSearchSuggestions();
@@ -7987,6 +8303,7 @@ function initEvents() {
     openModal("about-modal");
   });
   document.getElementById("nav-contact-btn")?.addEventListener("click", () => openModal("contact-modal"));
+  document.getElementById("footer-privacy-btn")?.addEventListener("click", () => openModal("privacy-modal"));
   document.getElementById("footer-contact-btn")?.addEventListener("click", () => openModal("contact-modal"));
   const PIX_KEY = "5e377c6b-dd77-403b-bf17-3530b385c861";
   const PIX_COPY_PASTE = "00020126580014br.gov.bcb.pix01365e377c6b-dd77-403b-bf17-3530b385c8615204000053039865802BR5911Jorge Feres6007VITORIA62070503***6304AB58";
@@ -8061,6 +8378,14 @@ function initEvents() {
     const updatedCount = parsed.filter(ev => existingIds.has(ev.id)).length;
     const newCount = parsed.length - updatedCount;
     const missingDateCount = parsed.filter(ev => !ev.isoStart).length;
+    const knownById = new Map(state.events.map(ev => [ ev.id, ev ]));
+    const today = new Date;
+    const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    parsed.forEach(ev => {
+      const known = knownById.get(ev.id);
+      const addedAt = known ? known.addedAt : todayIso;
+      if (addedAt) ev.addedAt = addedAt;
+    });
     state.events = parsed;
     saveState();
     syncFavoriteSnapshots();
@@ -8190,6 +8515,37 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+function parseLowestOfferPrice(priceText) {
+  const text = String(priceText || "").replace(/\([^()]*lotes? esgotados?[^()]*\)/gi, "");
+  if (/^\s*(entrada\s+)?(gratuit[ao]|gr[áa]tis|franca)\s*(\||$)/i.test(text)) return {
+    price: 0,
+    priceCurrency: "BRL"
+  };
+  const codes = {
+    R$: "BRL",
+    "AUD $": "AUD",
+    "€": "EUR",
+    "£": "GBP",
+    CHF: "CHF"
+  };
+  const found = [];
+  text.split(/[|;]/).forEach(part => {
+    if (/esgotad|encerrad|a confirmar|opcional|desconto|custos? a bordo|contribui/i.test(part)) return;
+    const clean = part.replace(/\+\s*(taxa de\s*)?(R\$|€|£)\s*\d+(?:[.,]\d+)*/gi, "");
+    const re = /(R\$|AUD \$|€|£)\s*(\d+(?:\.\d{3})*(?:,\d{1,2})?)|(\d+(?:\.\d{3})*(?:,\d{1,2})?)\s*(CHF)\b/g;
+    let m;
+    while (m = re.exec(clean)) {
+      const value = Number((m[2] || m[3]).replace(/\./g, "").replace(",", "."));
+      if (value > 0) found.push({
+        price: value,
+        priceCurrency: codes[m[1] || m[4]]
+      });
+    }
+  });
+  const same = found.filter(f => f.priceCurrency === found[0].priceCurrency);
+  return same.length ? same.reduce((a, b) => b.price < a.price ? b : a) : null;
+}
+
 function updateEventsStructuredData() {
   try {
     const SITE = "https://forrocapixaba.com.br/";
@@ -8203,14 +8559,14 @@ function updateEventsStructuredData() {
       adiado: "https://schema.org/EventPostponed"
     };
     const abs = src => /^https?:\/\//i.test(src) ? src : SITE + String(src).replace(/^\.?\//, "");
-    const items = list.map(ev => {
+    const items = list.map(getCardDisplayEvent).map(ev => {
       const performers = [ ...ev.bands || [], ...ev.djs || [] ].filter(Boolean).slice(0, 20).map(name => ({
         "@type": "PerformingGroup",
         name: name
       }));
       const addressExtra = (ev.extras || []).find(x => /^📍/u.test(x));
       const siteLinks = (ev.links || []).filter(l => !/instagram\.com/i.test(l));
-      const ticketMatch = String(ev.tickets || "").match(/((?:https?:\/\/)?(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?)/i);
+      const ticketMatch = String(ev.tickets || "").replace(/\S+@\S+/g, "").match(/((?:https?:\/\/)?(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?)/i);
       const offerUrl = ticketMatch ? ticketMatch[1] : siteLinks[0];
       const data = {
         "@type": "DanceEvent",
@@ -8230,10 +8586,27 @@ function updateEventsStructuredData() {
       if (desc) data.description = desc.slice(0, 500);
       if (ev.image) data.image = [ abs(getVersionedImageUrl(ev.image, ev.imageVersion)) ];
       if (performers.length) data.performer = performers;
-      if (offerUrl) data.offers = {
-        "@type": "Offer",
-        url: formatLinkHref(offerUrl),
-        availability: "https://schema.org/InStock"
+      const lowest = parseLowestOfferPrice(ev.price);
+      const saleText = `${ev.price || ""} ${ev.tickets || ""}`;
+      const saleUnclear = !lowest && /esgotad/i.test(saleText) || /a divulgar|a anunciar|a abrir|\babrem? em\b/i.test(saleText);
+      if (offerUrl || lowest) {
+        data.offers = {
+          "@type": "Offer",
+          ...lowest || {}
+        };
+        if (offerUrl) data.offers.url = formatLinkHref(offerUrl);
+        if (!saleUnclear) data.offers.availability = "https://schema.org/InStock";
+      }
+      const igHandles = (ev.links || []).map(l => String(l).match(/instagram\.com\/([\w.]+)/i)).filter(Boolean).map(m => m[1]);
+      const orgSite = siteLinks.find(l => !/linktr\.ee|allevents|dance-events-app|sympla/i.test(l));
+      if (igHandles.length) data.organizer = igHandles.map(h => ({
+        "@type": "Organization",
+        name: `@${h}`,
+        url: `https://www.instagram.com/${h}/`
+      })); else if (orgSite) data.organizer = {
+        "@type": "Organization",
+        name: formatLinkLabel(orgSite),
+        url: formatLinkHref(orgSite)
       };
       return data;
     });
