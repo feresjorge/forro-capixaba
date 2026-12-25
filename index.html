@@ -1369,8 +1369,8 @@
     <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-25T15:01:00-v1.3.0",
-  "defaultLastUpdated": "25/12/26 às 12:01",
+  "dataVersion": "2026-12-25T19:16:00-v1.3.1",
+  "defaultLastUpdated": "25/12/26 às 16:16",
   "events": [
     {
       "month": "DEZEMBRO 2026",
@@ -1488,15 +1488,15 @@
         "DJ Magno Carcará",
         "DJ PC"
       ],
-      "workshop": "Oficinas de forró (27 a 30/12, das 15h às 17h)",
+      "workshop": "Ricardo e Aline | Pia e PC | Letícia Antunes | Ícaro e Giovanna | Babi e Yan | Lucas Vieira e Rafaelly",
       "price": "Passaportes a partir de R$440 | Confira lotes no site",
       "tickets": "Venda de ingressos no link da bio",
       "extras": [
         "📍 Rua Ítalo Vasconcelos, 49 - Itaúnas, Conceição da Barra/ES",
         "📅 26/12: Coisa de Zé, Forrofiá, Trio Cristalino, DJ Nalla e DJ Lara Aredes",
-        "📅 27/12: Fogumano, Trio Potiguá, Lu Lima e Mestre Marrom, DJ Nalla e DJ Márcio | Workshops: Oficinas de forró (15h às 17h)",
-        "📅 28/12: Coisa de Zé, Quininho de Valente, Trio Sabiá, DJ Márcio e DJ Rata | Workshops: Oficinas de forró (15h às 17h)",
-        "📅 29/12: Trio Cristalino, Mestre Marrom, Nando do Acordeon, DJ Márcio e DJ Lara Aredes | Workshops: Oficinas de forró (15h às 17h)",
+        "📅 27/12: Fogumano, Trio Potiguá, Lu Lima e Mestre Marrom, DJ Nalla e DJ Márcio | Workshops: O Essencial em uma dança | 15h, Ricardo e Aline: base, peão e fundamento do Forró Roots | 16h, Pia e PC: deslocamentos com consciência e conforto",
+        "📅 28/12: Coisa de Zé, Quininho de Valente, Trio Sabiá, DJ Márcio e DJ Rata | Workshops: Forró é conexão | 15h, Letícia Antunes: contrapeso e conexão no giro com deslocamento | 16h, Ícaro e Giovanna: unindo movimentos à musicalidade",
+        "📅 29/12: Trio Cristalino, Mestre Marrom, Nando do Acordeon, DJ Márcio e DJ Lara Aredes | Workshops: Tradição e inovação | 15h, Babi e Yan: ressignificando giros tradicionais através de deslocamentos e novas conexões | 16h, Lucas Vieira e Rafaelly: ensinando o cruzado de Itaúnas",
         "📅 30/12: Forró Di Casa, Diego Oliveira, Quininho de Valente, DJ Márcio e DJ Rata | Workshops: Oficinas de forró (15h às 17h)",
         "📅 31/12: Trio Sabiá, Enok Virgulino, Diana do Sertão, DJ Magno Carcará e DJ Lara Aredes",
         "📅 01/01: Diego Oliveira, Nando do Acordeon, Trio Potiguá, DJ Magno Carcará e DJ Rata",
@@ -1635,7 +1635,7 @@
       ],
       "djs": [],
       "workshop": "",
-      "price": "Até R$20 (valor exato a confirmar)",
+      "price": "R$20",
       "tickets": "",
       "extras": [
         "📍 Rua da Castanheira, 96 - Manguinhos, Serra/ES"
@@ -2039,7 +2039,7 @@
       "djs": [
         "Sem informação"
       ],
-      "workshop": "Forromastê - Yoga em ritmo de xote (Tati Sunrise)",
+      "workshop": "Forromastê - Yoga em ritmo de xote com Tati Sunrise",
       "price": "Passaportes a partir de R$139 | Confira lotes no site",
       "tickets": "Venda de ingressos: uticket.com.br/evento/1-festival-de-verao-forro-no-rio/01MLW03MPPCEWU",
       "extras": [
@@ -2132,7 +2132,7 @@
         "DJ Xuxa",
         "DJ Fênix"
       ],
-      "workshop": "Workshop de forró (Prof. Fernanda)",
+      "workshop": "Workshop de forró com Fernanda",
       "price": "Kit Oficial a partir de R$50 (+ R$5 taxa) | Confira lotes no site",
       "tickets": "",
       "extras": [
@@ -2838,11 +2838,12 @@
         "Azul DJ (RJ)",
         "DJ André Barros"
       ],
-      "workshop": "Marinho (@marinhodanca) e Mari Brasil (@maribrasilforro)",
+      "workshop": "Marinho | Mari Brasil",
       "price": "Passaportes a partir de R$250 | Confira lotes no site",
       "tickets": "Venda de ingressos: onticket.com.br",
       "extras": [
         "📍 Av. Rômulo Castelo, 1001 – Castelândia, Serra – ES, CEP 29172-684",
+        "💬 Professores: @marinhodanca e @maribrasilforro",
         "🔞 Classificação: 18 anos"
       ],
       "links": [
@@ -5166,7 +5167,7 @@ function buildSearchSuggestions(query) {
   const scopedEvents = state.events.filter(ev => matchesScope(ev));
   const baseEvents = state.hidePast ? scopedEvents.filter(ev => !isEventPast(ev)) : scopedEvents;
   baseEvents.forEach(ev => {
-    (ev.bands || []).forEach(band => {
+    getConfirmedNames(ev.bands).filter(band => !isGenericLineupText(band)).forEach(band => {
       const bNorm = normalizeText(band);
       if (bNorm.includes(q) && !seen.has("band:" + bNorm)) {
         seen.add("band:" + bNorm);
@@ -6446,12 +6447,41 @@ function isNoInfoValue(v) {
   return normalizeText(String(v || "")).replace(/[^a-z ]/g, "").trim() === "sem informacao";
 }
 
+function getConfirmedNames(names) {
+  return (names || []).map(name => {
+    const base = String(name || "").replace(/\s*\([^()]*\ba confirmar\b[^()]*\)/gi, "").replace(/\s+e outr[oa]s$/i, "").trim();
+    if (!/\ba confirmar\b/i.test(base)) return base;
+    const detail = base.match(/\(([^()]+)\)\s*$/);
+    return detail ? detail[1].trim() : "";
+  }).filter(name => name && !isNoInfoValue(name));
+}
+
+function splitTeacherFromClass(text) {
+  const m = String(text || "").trim().match(/^(.+?)\s+com\s+(\p{Lu}[^()]*?)(?:\s*\(([^()]*)\))?$/u);
+  if (!m) return {
+    name: text,
+    note: ""
+  };
+  const [, what, teacher, detail = ""] = m;
+  if (/^\p{Lu}{2}$/u.test(detail)) return {
+    name: `${teacher} (${detail})`,
+    note: what
+  };
+  return {
+    name: teacher,
+    note: detail ? `${what}: ${detail}` : what
+  };
+}
+
+function isGenericLineupText(name) {
+  return /^(100% vinil|convidad[oa]s?( especia(l|is))?$|(musica|banda) ao vivo|mais de \d+|\d+ dias|oficinas? |aulas |professores)/.test(normalizeText(name).trim());
+}
+
 function getCardDisplayEvent(ev) {
-  const cleanList = arr => (arr || []).filter(x => !isNoInfoValue(x));
   return {
     ...ev,
-    bands: cleanList(ev.bands),
-    djs: cleanList(ev.djs),
+    bands: getConfirmedNames(ev.bands),
+    djs: getConfirmedNames(ev.djs),
     workshop: isNoInfoValue(ev.workshop) ? "" : ev.workshop,
     price: isNoInfoValue(ev.price) ? "" : ev.price,
     tickets: isNoInfoValue(ev.tickets) ? "" : ev.tickets,
@@ -6464,7 +6494,7 @@ function buildArtistChipsHtml(names, iconSvg, limit) {
   const q = normalizeText(state.searchQuery || "").trim();
   const hiddenNames = names.length > limit + 1 ? names.slice(limit) : [];
   const isOpen = Boolean(q) && hiddenNames.some(n => normalizeText(n).includes(q));
-  const chip = (n, extra) => `<button type="button" data-artist="${escapeHtml(n)}" class="artist-chip ${extra ? "fc-chip-extra " : ""}px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(n)}</button>`;
+  const chip = (n, extra) => isGenericLineupText(n) ? `<span class="fc-lineup-text ${extra ? "fc-chip-extra " : ""}py-0.5">${escapeHtml(n)}</span>` : `<button type="button" data-artist="${escapeHtml(n)}" class="artist-chip ${extra ? "fc-chip-extra " : ""}px-2 py-0.5 rounded-lg bg-sand-100 hover:bg-terracotta-500/15 hover:text-terracotta-700 border border-sand-200 font-medium transition-colors">${escapeHtml(n)}</button>`;
   const row = inner => `<div class="fc-chips${isOpen ? " is-open" : ""} flex flex-wrap items-center gap-1.5 text-xs text-stone-700"><span class="inline-flex items-center">${iconSvg}</span>${inner}</div>`;
   if (!hiddenNames.length) return row(names.map(n => chip(n, false)).join(""));
   const visible = names.slice(0, limit);
@@ -6472,8 +6502,9 @@ function buildArtistChipsHtml(names, iconSvg, limit) {
   return row(visible.slice(0, -1).map(n => chip(n, false)).join("") + tail(visible[visible.length - 1], false, "fc-tail-more", "Mostrar todos os nomes", `+${hiddenNames.length}`) + hiddenNames.slice(0, -1).map(n => chip(n, true)).join("") + tail(hiddenNames[hiddenNames.length - 1], true, "fc-tail-less", "Mostrar menos nomes", "−"));
 }
 
-function buildCardExtrasHtml(extras) {
-  if (!extras || !extras.length) return "";
+function buildCardExtrasHtml(extras, classNotes = []) {
+  extras = extras || [];
+  if (!extras.length && !classNotes.length) return "";
   const isAddr = ex => /^📍/u.test(String(ex).trim());
   const dayMatch = ex => String(ex).trim().match(/^📅\s*(\d{1,2}\/\d{1,2})\s*:\s*(.+)$/u);
   const line = ex => `<p class="text-xs text-stone-600 leading-relaxed">${replaceEmojisWithSvg(linkifyText(ex))}${isAddr(ex) ? buildRouteButtonsHtml(String(ex).replace(/^📍\s*/u, "")) : ""}</p>`;
@@ -6488,7 +6519,7 @@ function buildCardExtrasHtml(extras) {
     const [, date, text] = dayMatch(ex);
     return `<div class="fc-day"><span class="fc-day-date">${date}</span><div>${text.split(/\s*\|\s*/).map(part => `<p>${linkifyText(part)}</p>`).join("")}</div></div>`;
   }).join("");
-  const open = [ ...foldAddrs ? [] : addrs, ...foldDays ? [] : days, ...foldOthers ? [] : others ].map(line).join("");
+  const open = [ ...foldAddrs ? [] : addrs, ...classNotes.map(note => `🎓 ${note}`), ...foldDays ? [] : days, ...foldOthers ? [] : others ].map(line).join("");
   const folds = [ foldDays ? fold("programacao", SVG_ICONS.calendar, "Programação por dia", days.length, daysBody) : "", foldAddrs ? fold("locais", SVG_ICONS.pin, "Locais e rotas", addrs.length, addrs.map(line).join("")) : "", foldOthers ? fold("informacoes", FOLD_INFO_ICON, "Mais informações", 0, others.map(line).join("")) : "" ].join("");
   return `${open ? `<div class="space-y-1 pt-1">${open}</div>` : ""}${folds ? `<div class="fc-folds">${folds}</div>` : ""}`;
 }
@@ -6511,13 +6542,14 @@ function renderEventCard(ev) {
   const flyerFooterBtnHtml = ev.image ? `<button type="button" data-flyer-src="${escapeHtml(primaryImg)}" data-flyer-title="${escapeHtml(ev.title)}"\n            class="open-flyer-trigger flyer-footer-btn hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-sand-100 text-forest-900 border border-sand-200 text-xs font-semibold transition-colors">\n            <svg class="w-3.5 h-3.5 shrink-0 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>\n            <span>Ver flyer</span>\n          </button>` : "";
   const bandsHtml = buildArtistChipsHtml(ev.bands, SVG_ICONS.music, 5);
   const djsHtml = buildArtistChipsHtml(ev.djs, SVG_ICONS.headphones, 3);
-  const workshopHtml = ev.workshop ? buildArtistChipsHtml(splitBandsValue(String(ev.workshop).replace(/^workshops?\s*:\s*/i, ""), {
+  const workshopParts = splitBandsValue(String(ev.workshop || "").replace(/^workshops?\s*:\s*/i, ""), {
     commas: true
-  }), SVG_ICONS.workshop, 2) : "";
+  }).map(splitTeacherFromClass);
+  const workshopHtml = ev.workshop ? buildArtistChipsHtml(getConfirmedNames(workshopParts.map(part => part.name)), SVG_ICONS.workshop, 2) : "";
   const priceHtml = ev.price ? `<p class="text-xs text-stone-700 flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.price}</span><span>${linkifyText(ev.price)}</span></p>` : "";
   const ticketsHtml = ev.tickets ? `<p class="text-xs text-stone-700 flex items-start gap-1.5"><span class="mt-0.5">${SVG_ICONS.ticket}</span><span>${linkifyText(ev.tickets)}</span></p>` : "";
   const hasAddressLine = (ev.extras || []).some(ex => /^📍/u.test(String(ex).trim()));
-  const extrasHtml = buildCardExtrasHtml(ev.extras);
+  const extrasHtml = buildCardExtrasHtml(ev.extras, workshopParts.map(part => part.note).filter(Boolean));
   const routeOnlyHtml = !hasAddressLine && ev.venue && ev.status !== "cancelado" ? `<p class="text-xs text-stone-600 flex items-center flex-wrap gap-1.5"><span>${SVG_ICONS.pin}</span><span>Como chegar:</span>${buildRouteButtonsHtml(ev.venue)}</p>` : "";
   const usefulLinks = (ev.links || []).filter(l => !/^(https?:\/\/)?(www\.)?(instagram|facebook)\.com\/?$/i.test(String(l).trim()));
   const igLinks = usefulLinks.filter(l => formatLinkLabel(l).startsWith("@"));
@@ -8766,7 +8798,7 @@ function updateEventsStructuredData() {
     };
     const abs = src => /^https?:\/\//i.test(src) ? src : SITE + String(src).replace(/^\.?\//, "");
     const items = list.map(getCardDisplayEvent).map(ev => {
-      const performers = [ ...ev.bands || [], ...ev.djs || [] ].filter(Boolean).slice(0, 20).map(name => ({
+      const performers = [ ...ev.bands || [], ...ev.djs || [] ].filter(name => name && !isGenericLineupText(name)).slice(0, 20).map(name => ({
         "@type": "PerformingGroup",
         name: name
       }));
