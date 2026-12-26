@@ -6,7 +6,9 @@ const APP_SHELL = [ "./", "./index.html" ];
 
 self.addEventListener("install", event => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(path => new Request(path, {
+    cache: "no-cache"
+  })))).catch(() => {}));
 });
 
 self.addEventListener("activate", event => {
@@ -20,7 +22,9 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   const isAppShell = req.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname === "/";
   if (isAppShell) {
-    event.respondWith(fetch(req).then(res => {
+    event.respondWith((req.mode === "navigate" ? fetch(req, {
+      cache: "no-cache"
+    }) : fetch(req)).then(res => {
       if (res.ok) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
