@@ -71,12 +71,7 @@
     .fc-folds { border: 1px solid #DDD8CE; border-radius: .875rem; background: #fff; overflow: hidden; margin-top: .625rem; }
     
     
-    .fc-status-strip { display: none; }
-    @supports (-webkit-touch-callout: none) {
-      @media (display-mode: standalone) {
-        .fc-status-strip { display: block; position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 2147483647; pointer-events: none; background-color: #12263A; -webkit-background-clip: text; background-clip: text; }
-      }
-    }
+    .fc-ios-app header.fc-hero { position: sticky; top: -9999px; background-color: #12263A; }
     .fc-install-body { display: grid; gap: 1rem; align-content: start; }
     .fc-install > summary { display: flex; align-items: center; gap: .5rem; padding: 1rem; cursor: pointer; list-style: none; }
     .fc-install > summary::-webkit-details-marker { display: none; }
@@ -212,7 +207,6 @@
           async onload="fcAfterCount()" onerror="fcAfterCount()" src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="bg-sand-50 text-stone-800 antialiased min-h-screen flex flex-col selection:bg-terracotta-500 selection:text-white">
-  <div class="fc-status-strip" aria-hidden="true"></div>
 
     <div id="toast" style="z-index:9999" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-forest-900 text-sand-50 px-4 py-3 rounded-2xl shadow-xl border border-forest-800 flex items-center gap-3 max-w-sm">
@@ -233,7 +227,7 @@
     </svg>
   </button>
 
-    <header class="bg-gradient-to-br from-forest-900 via-[#1B3A52] to-forest-800 text-sand-50 relative z-40 shadow-md">
+    <header class="fc-hero bg-gradient-to-br from-forest-900 via-[#1B3A52] to-forest-800 text-sand-50 relative z-40 shadow-md">
     <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#DFB15B 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6 relative z-10">
@@ -380,6 +374,47 @@
       </div>
     </div>
   </header>
+  <script>
+(() => {
+  if (window.navigator.standalone !== true) return;
+  const root = document.documentElement;
+  const hero = document.querySelector(".fc-hero");
+  const refresh = () => {
+    root.classList.remove("fc-ios-app");
+    void hero.offsetHeight;
+    root.classList.add("fc-ios-app");
+    void hero.offsetHeight;
+  };
+  const refreshSoon = () => [ 0, 150, 500, 1200, 2500 ].forEach(ms => setTimeout(refresh, ms));
+  let touched = false;
+  window.addEventListener("touchstart", () => {
+    touched = true;
+  }, {
+    passive: true,
+    once: true
+  });
+  const nudge = () => {
+    if (touched || window.scrollY !== 0) return;
+    window.scrollTo(0, 1);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!touched && window.scrollY <= 1) window.scrollTo(0, 0);
+      refresh();
+    }));
+  };
+  root.classList.add("fc-ios-app");
+  refreshSoon();
+  window.addEventListener("load", () => {
+    refreshSoon();
+    setTimeout(nudge, 300);
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) refreshSoon();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshSoon();
+  });
+})();
+</script>
 
     <div class="sticky top-0 z-30 bg-sand-50/95 backdrop-blur-md border-b border-sand-200 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
@@ -1427,7 +1462,7 @@
     <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-26T01:40:00-v1.3.7",
+  "dataVersion": "2026-12-26T02:15:00-v1.3.9",
   "defaultLastUpdated": "25/12/26 às 16:16",
   "events": [
     {
