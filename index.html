@@ -1446,7 +1446,7 @@
     <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-27T12:58:00-v1.5.1",
+  "dataVersion": "2026-12-27T14:28:00-v1.5.2",
   "defaultLastUpdated": "27/12/26 às 09:58",
   "events": [
     {
@@ -6222,7 +6222,8 @@ function updateRadarPista() {
   const visibleEvents = state.hidePast ? scopedEvents.filter(ev => !(isEventFromPreviousDay(ev) && isEventPast(ev))) : scopedEvents;
   const todayCount = visibleEvents.filter(ev => {
     const s = parseIsoDate(ev.isoStart);
-    return s && s.getTime() >= todayStart && s.getTime() <= todayEnd;
+    if (!s || s.getTime() > todayEnd) return false;
+    return s.getTime() >= todayStart || !isEventPast(ev);
   }).length;
   const weekCount = visibleEvents.filter(ev => {
     const s = parseIsoDate(ev.isoStart);
