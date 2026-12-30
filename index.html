@@ -4,7 +4,7 @@
   Curadoria e desenvolvimento: Jorge Feres (https://forrocapixaba.com.br)
   Todos os direitos reservados. Reprodução ou republicação sem autorização é proibida.
 -->
-<html lang="pt-BR">
+<html lang="pt-BR" class="fc-booting">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,6 +65,8 @@
     
     .fc-row-bar > * { flex-shrink: 0; white-space: nowrap; }
     .fc-scope .scope-btn { white-space: nowrap; }
+    
+    .fc-booting * { transition: none !important; }
     #advanced-filters-panel .grid > * { min-width: 0; }
     @media (max-width: 639px) {
       .fc-scope { flex: 1 0 auto; }
@@ -483,7 +485,7 @@
           </div>
           </div>
                     <div id="category-fade-left" class="pointer-events-none absolute inset-y-0 left-0 md:left-6 w-8 bg-gradient-to-r from-sand-50 via-sand-50/80 to-transparent transition-opacity opacity-0" aria-hidden="true"></div>
-          <div id="category-fade-right" class="pointer-events-none absolute inset-y-0 right-0 md:right-6 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent transition-opacity" aria-hidden="true"></div>
+          <div id="category-fade-right" class="pointer-events-none absolute inset-y-0 right-0 md:right-6 w-8 bg-gradient-to-l from-sand-50 via-sand-50/80 to-transparent transition-opacity opacity-0" aria-hidden="true"></div>
           <button type="button" id="category-scroll-right" aria-label="Rolar filtros para a direita"
             class="hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white/95 hover:bg-sand-100 text-forest-900 border border-sand-300 shadow-xs transition-opacity opacity-0 pointer-events-none">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
@@ -504,6 +506,30 @@
           </button>
         </div>
       </div>
+
+            <script>
+function fcMarkSaved(selector, attr, key) {
+  try {
+    const saved = localStorage.getItem(key);
+    const buttons = [ ...document.querySelectorAll(selector) ];
+    const target = buttons.find(b => b.getAttribute(attr) === saved);
+    const current = buttons.find(b => b.classList.contains("bg-white"));
+    if (!target || !current || target === current) return;
+    [target.className, current.className] = [ current.className, target.className ];
+    if (current.hasAttribute("aria-pressed")) {
+      current.setAttribute("aria-pressed", "false");
+      target.setAttribute("aria-pressed", "true");
+    }
+  } catch (_) {}
+}
+
+fcMarkSaved(".scope-btn", "data-scope", "fc-scope");
+
+try {
+  const starred = JSON.parse(localStorage.getItem("forro_capixaba_favorites_v1") || "[]");
+  if (Array.isArray(starred)) document.getElementById("favorites-count-badge").textContent = starred.length;
+} catch (_) {}
+</script>
 
             <div id="advanced-filters-panel" class="hidden pt-2 border-t border-sand-200/80 space-y-2.5">
         <div class="flex items-start gap-2">
@@ -700,6 +726,9 @@
               <span>Casas</span>
             </button>
           </div>
+      <script>
+fcMarkSaved(".view-mode-btn", "data-view", "fc-visualizacao");
+</script>
       <button type="button" id="near-me-btn" aria-pressed="false" class="fc-near-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><line x1="12" y1="1.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22.5" y2="12"/></svg>
         <span>Perto de mim</span>
@@ -1481,7 +1510,7 @@
     <script id="app-config-data" type="application/json">
 {
   "curator": "Jorge Feres — forrocapixaba.com.br",
-  "dataVersion": "2026-12-30T05:29:00-v1.6.9",
+  "dataVersion": "2026-12-30T05:37:00-v1.6.10",
   "defaultLastUpdated": "29/12/26 às 22:42",
   "events": [
     {
@@ -10326,6 +10355,8 @@ if (resumed) {
 initSearchPlaceholders();
 
 initAutoRefresh();
+
+setTimeout(() => document.documentElement.classList.remove("fc-booting"), 300);
 
 const params = new URLSearchParams(window.location.search);
 
