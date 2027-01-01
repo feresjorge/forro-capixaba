@@ -167,8 +167,42 @@
     .fc-sound-head .fc-sound-play { width: 40px; margin-right: 4px; background: #DFB15B; color: #122538; }
     .fc-sound-panel { padding-top: 8px; }
     .fc-sound-panel.is-closed { height: 0; padding-top: 0; overflow: hidden; visibility: hidden; }
-    #sound-player iframe { display: block; width: 100%; height: min(300px, 42vh); border: 0; border-radius: 12px; background: #fff; }
-    .fc-sound-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0 0; font-size: 11px; font-weight: 600; color: #E9E4DA; }
+    
+    
+    .fc-sound-cover { display: none; width: 76px; height: 76px; flex: none; margin-right: 6px; border-radius: 14px; overflow: hidden; }
+    .fc-sound-cover img, .fc-sound-thumb img, .fc-sound-disc { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .fc-sound-bar.is-open .fc-sound-head { padding: 4px 0 0 4px; }
+    .fc-sound-bar.is-open .fc-sound-cover { display: block; }
+    .fc-sound-bar.is-open .fc-sound-head .fc-sound-play, .fc-sound-bar.is-open #sound-next-btn, .fc-sound-bar.is-open #sound-list-btn { display: none; }
+    .fc-sound-bar.is-open #sound-hide-btn { align-self: flex-start; }
+    .fc-sound-bar.is-open #sound-title { font-size: 15px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .fc-sound-seek { --fc-at: 0%; display: block; width: calc(100% - 12px); height: 24px; margin: 4px 6px 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none; }
+    .fc-sound-seek::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #DFB15B var(--fc-at), rgba(255,255,255,.2) var(--fc-at)); }
+    .fc-sound-seek::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #DFB15B var(--fc-at), rgba(255,255,255,.2) var(--fc-at)); }
+    .fc-sound-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%; background: #DFB15B; border: 0; }
+    .fc-sound-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #DFB15B; border: 0; }
+    .fc-sound-time { display: flex; justify-content: space-between; padding: 0 6px; font-size: 11px; color: #C9C2B4; font-variant-numeric: tabular-nums; }
+    .fc-sound-controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 0 10px; }
+    .fc-sound-controls button { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: rgba(255,255,255,.08); color: #E9E4DA; font-size: 12px; font-weight: 600; }
+    .fc-sound-controls .fc-sound-play { width: 52px; height: 52px; border-radius: 18px; background: #DFB15B; color: #122538; }
+    .fc-sound-list { max-height: clamp(116px, calc(100vh - 430px), 232px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+    .fc-sound-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 10px 6px 8px; border-radius: 12px; text-align: left; color: #C9C2B4; font-size: 11px; }
+    .fc-sound-row.is-now { background: rgba(255,255,255,.1); }
+    .fc-sound-row b { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fc-sound-row.is-now b { color: #DFB15B; }
+    .fc-sound-row > span:nth-child(2) { flex: 1; min-width: 0; }
+    .fc-sound-thumb { position: relative; width: 42px; height: 42px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden; }
+    .fc-sound-thumb .fc-sound-wave { position: static; display: flex; width: auto; height: auto; gap: 3px; background: none; border: 0; }
+    .fc-sound-thumb .fc-sound-wave i { width: 3px; height: 18px; background: #DFB15B; }
+    .fc-sound-bar:not(.is-playing) .fc-sound-wave i { animation-play-state: paused; }
+    
+    #sound-player.is-hidden { height: 0; overflow: hidden; visibility: hidden; }
+    #sound-player:not(.is-hidden) + #sound-deck { display: none; }
+    #sound-player { height: min(300px, 42vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 12px; }
+    #sound-player::-webkit-scrollbar { display: none; }
+    .fc-sound-head, .fc-sound-links, .fc-sound-time, .fc-sound-controls { touch-action: none; }
+    #sound-player iframe { display: block; width: 100%; height: calc(100% + 1px); min-height: 200px; border: 0; border-radius: 12px; background: #fff; }
+    .fc-sound-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 8px 0 0; font-size: 11px; font-weight: 600; color: #E9E4DA; }
     .fc-sound-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.1); }
     .fc-sound-reopen { position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; width: 44px; height: 44px; border-radius: 16px; background: #122538; color: #DFB15B; border: 1px solid rgba(223,177,91,.45); box-shadow: 0 6px 16px rgba(18,37,56,.28); display: flex; align-items: center; justify-content: center; }
     .fc-sound-reopen.hidden { display: none; }
@@ -298,6 +332,7 @@
 
     <section id="sound-bar" class="fc-sound-bar is-off" aria-label="Ouvir forró">
     <div class="fc-sound-head">
+      <span id="sound-cover" class="fc-sound-cover" aria-hidden="true"></span>
       <button type="button" id="sound-play-btn" class="fc-sound-play" aria-label="Tocar"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8z" fill="currentColor"/></svg></button>
       <div class="min-w-0 flex-1">
         <p id="sound-title" class="text-xs font-bold text-white leading-snug truncate" translate="no"></p>
@@ -309,7 +344,19 @@
     </div>
     <div id="sound-panel" class="fc-sound-panel is-closed">
       <p id="sound-hint" class="hidden text-[11px] text-sand-200 leading-snug px-1 pb-2">Se o som não começou, toque no botão do player abaixo.</p>
-      <div id="sound-player"></div>
+      <div id="sound-player" class="is-hidden"></div>
+      <div id="sound-deck">
+        <input type="range" id="sound-seek" class="fc-sound-seek" min="0" max="1" value="0" step="1" aria-label="Ponto do set" disabled>
+        <div class="fc-sound-time" aria-hidden="true"><span id="sound-at">0:00</span><span id="sound-total">0:00</span></div>
+        <div class="fc-sound-controls">
+          <button type="button" id="sound-prev-btn" aria-label="Set anterior" title="Set anterior"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 4-10 8 10 8z"/><path d="M5 5v14"/></svg></button>
+          <button type="button" id="sound-back-btn" aria-label="Voltar 30 segundos" title="Voltar 30 segundos">−30</button>
+          <button type="button" id="sound-play2-btn" class="fc-sound-play" aria-label="Tocar"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8z" fill="currentColor"/></svg></button>
+          <button type="button" id="sound-fwd-btn" aria-label="Avançar 30 segundos" title="Avançar 30 segundos">+30</button>
+          <button type="button" id="sound-next2-btn" aria-label="Próximo set" title="Próximo set"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></svg></button>
+        </div>
+        <div id="sound-list" class="fc-sound-list"></div>
+      </div>
       <div class="fc-sound-links">
         <a href="https://soundcloud.com/feresjorge/sets/pds-brabo" target="_blank" rel="noopener noreferrer"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></svg><span>SoundCloud</span> <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
         <a href="https://open.spotify.com/playlist/3U5TuPdzTwtJwo9FZ4Qvmq" target="_blank" rel="noopener noreferrer"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span>Mais músicas no Spotify</span> <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -8839,7 +8886,7 @@ const I18N = {
   }
 };
 
-const MODAL_TEXT_ROWS = [ [ "Ouvir forró", "Listen to forró", "Escuchar forró" ], [ "Tocar", "Play", "Reproducir" ], [ "Pausar", "Pause", "Pausar" ], [ "Próximo set", "Next set", "Siguiente set" ], [ "Ver a lista de sets", "See the set list", "Ver la lista de sets" ], [ "Esconder o player", "Hide player", "Ocultar el player" ], [ "Mais músicas no Spotify", "More songs on Spotify", "Más canciones en Spotify" ], [ "Se o som não começou, toque no botão do player abaixo.", "If the music did not start, tap the button in the player below.", "Si la música no empezó, toca el botón del player de abajo." ], [ "Carregando…", "Loading…", "Cargando…" ], [ "Toque no play para continuar", "Tap play to continue", "Toca play para continuar" ], [ "Novidades", "What’s new", "Novedades" ], [ "O que melhorou na agenda", "What has improved in the calendar", "Lo que mejoró en la agenda" ], [ "Fechar novidades", "Close what’s new", "Cerrar novedades" ], [ "Dezembro de 2026", "December 2026", "Diciembre de 2026" ], [ "Avise o que mudou", "Tell us what changed", "Avisa qué cambió" ], [ "Toque no lápis de um evento ou projeto para corrigir dados ou avisar que foi cancelado, adiado, pausado ou encerrado.", "Tap the pencil on an event or project to fix details or report that it was cancelled, postponed, put on hold or closed.", "Toca el lápiz de un evento o proyecto para corregir datos o avisar que fue cancelado, aplazado, pausado o cerrado." ], [ "Filtros por cidade e país", "Filters by city and country", "Filtros por ciudad y país" ], [ "Escolha entre nacionais e internacionais e abra os filtros para ver só uma cidade, um país ou os festivais.", "Switch between national and international, then open the filters to see a single city, a country or just festivals.", "Elige entre nacionales e internacionales y abre los filtros para ver solo una ciudad, un país o los festivales." ], [ "Busca por DJ e professor", "Search by DJ and teacher", "Búsqueda por DJ y profesor" ], [ "Além de bandas e casas, a busca sugere DJs e quem dá os aulões.", "Besides bands and venues, the search now suggests DJs and workshop teachers.", "Además de bandas y lugares, la búsqueda sugiere DJs y quienes dan los talleres." ], [ "Eventos de fora em inglês e espanhol", "Events abroad in English and Spanish", "Eventos del exterior en inglés y español" ], [ "Os detalhes dos eventos de fora do Brasil acompanham o idioma escolhido no site.", "Details of events outside Brazil follow the language you choose on the site.", "Los detalles de los eventos fuera de Brasil siguen el idioma elegido en el sitio." ], [ "Horário no seu fuso", "Times in your time zone", "Horario en tu zona" ], [ "Se o evento é em outro fuso, a hora de início aparece também no seu horário.", "If the event is in another time zone, the start time also appears in yours.", "Si el evento es en otra zona horaria, la hora de inicio también aparece en la tuya." ], [ "Programação por dia", "Day-by-day schedule", "Programación por día" ], [ "Nos festivais, cada dia mostra as atrações musicais separadas dos workshops.", "For festivals, each day lists the music separately from the workshops.", "En los festivales, cada día muestra las atracciones musicales separadas de los talleres." ], [ "O site lembra do seu jeito", "The site remembers your view", "El sitio recuerda tu vista" ], [ "Escolha Cards, Lista ou Casas: na próxima visita, ele abre igual.", "Choose Cards, List or Venues and it opens the same way next time.", "Elige Cards, Lista o Casas: en la próxima visita se abre igual." ], [ "Banda / Atração", "Band / Act", "Banda / Atracción" ], [ "Local / Casa", "Venue", "Lugar / Casa" ], [ "Professor(a) / Aulão", "Teacher / Workshop", "Profesor(a) / Clase" ], [ "Compartilhar evento", "Share event", "Compartir evento" ], [ "Copiar link direto do card", "Copy direct link to card", "Copiar enlace directo de la tarjeta" ], [ "Copiar texto para WhatsApp", "Copy text for WhatsApp", null ], [ "Projetos de Forró Ativos", "Active Forró Projects", "Proyectos de Forró Activos" ], [ "Escolas, treinos livres e grupos regulares no ES", "Schools, open practice sessions and regular groups in ES", "Escuelas, entrenamientos libres y grupos regulares en ES" ], [ "Buscar projeto, professor, bairro ou cidade...", "Search project, teacher, neighborhood or city...", "Buscar proyecto, profesor, barrio o ciudad..." ], [ "Filtros", "Filters", null ], [ "Acesso:", "Access:", "Acceso:" ], [ "Todos", "All", null ], [ "Gratuito", "Free", null ], [ "Contribuição", "Donation-based", "Contribución" ], [ "Mensalidade / Avulso", "Monthly / Drop-in", "Mensualidad / Suelto" ], [ "Dia:", "Day:", "Día:" ], [ "Cidade:", "City:", "Ciudad:" ], [ "Tipo:", "Type:", "Tipo:" ], [ "Qualquer data", "Any date", "Cualquier fecha" ], [ "Hoje / Semana", "Today / Week", "Hoy / Semana" ], [ "País:", "Country:", "País:" ], [ "Todas as cidades", "All cities", "Todas las ciudades" ], [ "Todos os países", "All countries", "Todos los países" ], [ "Qualquer lugar", "Anywhere", "Cualquier lugar" ], [ "Qualquer", "Any", "Cualquiera" ], [ "Seg", "Mon", "Lun" ], [ "Ter", "Tue", "Mar" ], [ "Qua", "Wed", "Mié" ], [ "Qui", "Thu", "Jue" ], [ "Sex", "Fri", "Vie" ], [ "Sáb", "Sat", null ], [ "Limpar filtros", "Clear filters", "Limpiar filtros" ], [ "Sugerir novo projeto", "Suggest a new project", "Sugerir nuevo proyecto" ], [ "Sugerir Projeto", "Suggest a Project", "Sugerir Proyecto" ], [ "Atualizar Projeto", "Update Project", "Actualizar Proyecto" ], [ "Atualizar Evento", "Update Event", "Actualizar Evento" ], [ "Altere o que mudou e envie", "Edit what changed and send", "Edita lo que cambió y envía" ], [ "Preencha os campos para enviar formatado no WhatsApp", "Fill in the fields to send it formatted via WhatsApp", "Completa los campos para enviarlo formateado por WhatsApp" ], [ "Tipo de envio", "Submission type", "Tipo de envío" ], [ "Novo projeto", "New project", "Nuevo proyecto" ], [ "Atualização", "Update", "Actualización" ], [ "1. Cidade *", "1. City *", "1. Ciudad *" ], [ "Projeto existente (opcional para preencher base)", "Existing project (optional, to pre-fill)", "Proyecto existente (opcional, para rellenar la base)" ], [ "Selecione um projeto para atualizar...", "Select a project to update...", "Selecciona un proyecto para actualizar..." ], [ "2. Nome do projeto *", "2. Project name *", "2. Nombre del proyecto *" ], [ "3a. Local / Espaço", "3a. Venue / Space", "3a. Lugar / Espacio" ], [ "3b. Endereço completo (se tiver)", "3b. Full address (if available)", "3b. Dirección completa (si la tienes)" ], [ "4. Dias e horários", "4. Days and times", "4. Días y horarios" ], [ "5. Professor(es) / responsável(eis)", "5. Teacher(s) / person(s) in charge", "5. Profesor(es) / responsable(s)" ], [ "6. Acesso / valor", "6. Access / price", "6. Acceso / valor" ], [ "O que mudou? (atualização)", "What changed? (update)", "¿Qué cambió? (actualización)" ], [ "Prévia formatada para WhatsApp", "Formatted WhatsApp preview", "Vista previa formateada para WhatsApp" ], [ "Copiar texto", "Copy text", null ], [ "Cancelar", "Cancel", null ], [ "Enviar pelo WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp" ], [ "Sobre o Forró Capixaba", "About Forró Capixaba", "Acerca de Forró Capixaba" ], [ "Desde 2017 conectando quem dança pé de serra no ES", "Connecting pé de serra dancers in ES since 2017", "Conectando desde 2017 a quienes bailan pé de serra en ES" ], [ "O que é", "What it is", "Qué es" ], [ "História & Curadoria", "History & Curation", "Historia y Curaduría" ], [ "Fechar", "Close", "Cerrar" ], [ "Instalar Forró Capixaba", "Install Forró Capixaba", null ], [ "Acesse a agenda como um app na tela inicial", "Access the schedule as an app on your home screen", "Accede a la agenda como una app en la pantalla de inicio" ], [ "Seu navegador permite instalar o app com um toque.", "Your browser lets you install the app with one tap.", "Tu navegador permite instalar la app con un toque." ], [ "Instalar agora", "Install now", "Instalar ahora" ], [ "No iPhone (Safari):", "On iPhone (Safari):", "En iPhone (Safari):" ], [ "No Android (Chrome):", "On Android (Chrome):", "En Android (Chrome):" ], [ "Compartilhar", "Share", "Compartir" ], [ "“Adicionar à Tela de Início”", "“Add to Home Screen”", "“Añadir a pantalla de inicio”" ], [ "Adicionar", "Add", "Añadir" ], [ "“Instalar aplicativo”", "“Install app”", "“Instalar aplicación”" ], [ "ou", "or", "o" ], [ "“Adicionar à tela inicial”", "“Add to Home screen”", "“Añadir a pantalla de inicio”" ], [ "Entendi!", "Got it!", "¡Entendido!" ], [ "Contato", "Contact", "Contacto" ], [ "Dúvidas, parcerias ou sugestões para a agenda", "Questions, partnerships or suggestions for the schedule", "Dudas, alianzas o sugerencias para la agenda" ], [ "Sugerir Evento", "Suggest Event", "Sugerir evento" ], [ "Preencha os dados para enviar formatado no WhatsApp", "Fill in the details to send it formatted via WhatsApp", "Completa los datos para enviarlo formateado por WhatsApp" ], [ "1. Nome do evento *", "1. Event name *", "1. Nombre del evento *" ], [ "2. Data e horário *", "2. Date and time *", "2. Fecha y hora *" ], [ "3. Local / Cidade *", "3. Venue / City *", "3. Lugar / Ciudad *" ], [ "4. Valor / Ingressos", "4. Price / Tickets", "4. Valor / Entradas" ], [ "5. Bandas / Atrações", "5. Bands / Acts", "5. Bandas / Atracciones" ], [ "6. DJs / Aulão", "6. DJs / Group dance class", "6. DJs / Clase grupal" ], [ "7. Instagram / Link de ingressos", "7. Instagram / Ticket link", "7. Instagram / Enlace de entradas" ], [ "Observações (endereço, promoções, etc.)", "Notes (address, promotions, etc.)", "Observaciones (dirección, promociones, etc.)" ], [ "Limpar Meu Roteiro?", "Clear My Itinerary?", "¿Limpiar Mi Itinerario?" ], [ "Isso vai remover todos os eventos que você marcou com estrela neste aparelho. Deseja continuar?", "This will remove all events you starred on this device. Do you want to continue?", "Esto eliminará todos los eventos que marcaste con estrella en este dispositivo. ¿Deseas continuar?" ], [ "Sim, limpar tudo", "Yes, clear everything", "Sí, limpiar todo" ], [ "Ex.: Terça 19h | Quinta 19h", "e.g.: Tuesday 7pm | Thursday 7pm", "Ej.: Martes 19h | Jueves 19h" ], [ "Ex.: Gratuito, contribuição, mensalidade, avulso", "e.g.: Free, donation-based, monthly, drop-in", "Ej.: Gratuito, contribución, mensualidad, suelto" ], [ "Ex.: Sábado 26/12 às 20h", "e.g.: Saturday 26/12 at 8pm", "Ej.: Sábado 26/12 a las 20h" ], [ "Ex.: Gratuito, R$20 antecipado", "e.g.: Free, R$20 in advance", "Ej.: Gratuito, R$20 anticipada" ], [ "Ex.: DJ Lara Aredes; Aulão às 19h", "e.g.: DJ Lara Aredes; group class at 7pm", "Ej.: DJ Lara Aredes; clase grupal a las 19h" ] ];
+const MODAL_TEXT_ROWS = [ [ "Set anterior", "Previous set", "Set anterior" ], [ "Voltar 30 segundos", "Back 30 seconds", "Retroceder 30 segundos" ], [ "Avançar 30 segundos", "Forward 30 seconds", "Avanzar 30 segundos" ], [ "Ponto do set", "Position in the set", "Punto del set" ], [ "Recolher a lista", "Collapse the list", "Contraer la lista" ], [ "Ouvir forró", "Listen to forró", "Escuchar forró" ], [ "Tocar", "Play", "Reproducir" ], [ "Pausar", "Pause", "Pausar" ], [ "Próximo set", "Next set", "Siguiente set" ], [ "Ver a lista de sets", "See the set list", "Ver la lista de sets" ], [ "Esconder o player", "Hide player", "Ocultar el player" ], [ "Mais músicas no Spotify", "More songs on Spotify", "Más canciones en Spotify" ], [ "Se o som não começou, toque no botão do player abaixo.", "If the music did not start, tap the button in the player below.", "Si la música no empezó, toca el botón del player de abajo." ], [ "Carregando…", "Loading…", "Cargando…" ], [ "Toque no play para continuar", "Tap play to continue", "Toca play para continuar" ], [ "Novidades", "What’s new", "Novedades" ], [ "O que melhorou na agenda", "What has improved in the calendar", "Lo que mejoró en la agenda" ], [ "Fechar novidades", "Close what’s new", "Cerrar novedades" ], [ "Dezembro de 2026", "December 2026", "Diciembre de 2026" ], [ "Avise o que mudou", "Tell us what changed", "Avisa qué cambió" ], [ "Toque no lápis de um evento ou projeto para corrigir dados ou avisar que foi cancelado, adiado, pausado ou encerrado.", "Tap the pencil on an event or project to fix details or report that it was cancelled, postponed, put on hold or closed.", "Toca el lápiz de un evento o proyecto para corregir datos o avisar que fue cancelado, aplazado, pausado o cerrado." ], [ "Filtros por cidade e país", "Filters by city and country", "Filtros por ciudad y país" ], [ "Escolha entre nacionais e internacionais e abra os filtros para ver só uma cidade, um país ou os festivais.", "Switch between national and international, then open the filters to see a single city, a country or just festivals.", "Elige entre nacionales e internacionales y abre los filtros para ver solo una ciudad, un país o los festivales." ], [ "Busca por DJ e professor", "Search by DJ and teacher", "Búsqueda por DJ y profesor" ], [ "Além de bandas e casas, a busca sugere DJs e quem dá os aulões.", "Besides bands and venues, the search now suggests DJs and workshop teachers.", "Además de bandas y lugares, la búsqueda sugiere DJs y quienes dan los talleres." ], [ "Eventos de fora em inglês e espanhol", "Events abroad in English and Spanish", "Eventos del exterior en inglés y español" ], [ "Os detalhes dos eventos de fora do Brasil acompanham o idioma escolhido no site.", "Details of events outside Brazil follow the language you choose on the site.", "Los detalles de los eventos fuera de Brasil siguen el idioma elegido en el sitio." ], [ "Horário no seu fuso", "Times in your time zone", "Horario en tu zona" ], [ "Se o evento é em outro fuso, a hora de início aparece também no seu horário.", "If the event is in another time zone, the start time also appears in yours.", "Si el evento es en otra zona horaria, la hora de inicio también aparece en la tuya." ], [ "Programação por dia", "Day-by-day schedule", "Programación por día" ], [ "Nos festivais, cada dia mostra as atrações musicais separadas dos workshops.", "For festivals, each day lists the music separately from the workshops.", "En los festivales, cada día muestra las atracciones musicales separadas de los talleres." ], [ "O site lembra do seu jeito", "The site remembers your view", "El sitio recuerda tu vista" ], [ "Escolha Cards, Lista ou Casas: na próxima visita, ele abre igual.", "Choose Cards, List or Venues and it opens the same way next time.", "Elige Cards, Lista o Casas: en la próxima visita se abre igual." ], [ "Banda / Atração", "Band / Act", "Banda / Atracción" ], [ "Local / Casa", "Venue", "Lugar / Casa" ], [ "Professor(a) / Aulão", "Teacher / Workshop", "Profesor(a) / Clase" ], [ "Compartilhar evento", "Share event", "Compartir evento" ], [ "Copiar link direto do card", "Copy direct link to card", "Copiar enlace directo de la tarjeta" ], [ "Copiar texto para WhatsApp", "Copy text for WhatsApp", null ], [ "Projetos de Forró Ativos", "Active Forró Projects", "Proyectos de Forró Activos" ], [ "Escolas, treinos livres e grupos regulares no ES", "Schools, open practice sessions and regular groups in ES", "Escuelas, entrenamientos libres y grupos regulares en ES" ], [ "Buscar projeto, professor, bairro ou cidade...", "Search project, teacher, neighborhood or city...", "Buscar proyecto, profesor, barrio o ciudad..." ], [ "Filtros", "Filters", null ], [ "Acesso:", "Access:", "Acceso:" ], [ "Todos", "All", null ], [ "Gratuito", "Free", null ], [ "Contribuição", "Donation-based", "Contribución" ], [ "Mensalidade / Avulso", "Monthly / Drop-in", "Mensualidad / Suelto" ], [ "Dia:", "Day:", "Día:" ], [ "Cidade:", "City:", "Ciudad:" ], [ "Tipo:", "Type:", "Tipo:" ], [ "Qualquer data", "Any date", "Cualquier fecha" ], [ "Hoje / Semana", "Today / Week", "Hoy / Semana" ], [ "País:", "Country:", "País:" ], [ "Todas as cidades", "All cities", "Todas las ciudades" ], [ "Todos os países", "All countries", "Todos los países" ], [ "Qualquer lugar", "Anywhere", "Cualquier lugar" ], [ "Qualquer", "Any", "Cualquiera" ], [ "Seg", "Mon", "Lun" ], [ "Ter", "Tue", "Mar" ], [ "Qua", "Wed", "Mié" ], [ "Qui", "Thu", "Jue" ], [ "Sex", "Fri", "Vie" ], [ "Sáb", "Sat", null ], [ "Limpar filtros", "Clear filters", "Limpiar filtros" ], [ "Sugerir novo projeto", "Suggest a new project", "Sugerir nuevo proyecto" ], [ "Sugerir Projeto", "Suggest a Project", "Sugerir Proyecto" ], [ "Atualizar Projeto", "Update Project", "Actualizar Proyecto" ], [ "Atualizar Evento", "Update Event", "Actualizar Evento" ], [ "Altere o que mudou e envie", "Edit what changed and send", "Edita lo que cambió y envía" ], [ "Preencha os campos para enviar formatado no WhatsApp", "Fill in the fields to send it formatted via WhatsApp", "Completa los campos para enviarlo formateado por WhatsApp" ], [ "Tipo de envio", "Submission type", "Tipo de envío" ], [ "Novo projeto", "New project", "Nuevo proyecto" ], [ "Atualização", "Update", "Actualización" ], [ "1. Cidade *", "1. City *", "1. Ciudad *" ], [ "Projeto existente (opcional para preencher base)", "Existing project (optional, to pre-fill)", "Proyecto existente (opcional, para rellenar la base)" ], [ "Selecione um projeto para atualizar...", "Select a project to update...", "Selecciona un proyecto para actualizar..." ], [ "2. Nome do projeto *", "2. Project name *", "2. Nombre del proyecto *" ], [ "3a. Local / Espaço", "3a. Venue / Space", "3a. Lugar / Espacio" ], [ "3b. Endereço completo (se tiver)", "3b. Full address (if available)", "3b. Dirección completa (si la tienes)" ], [ "4. Dias e horários", "4. Days and times", "4. Días y horarios" ], [ "5. Professor(es) / responsável(eis)", "5. Teacher(s) / person(s) in charge", "5. Profesor(es) / responsable(s)" ], [ "6. Acesso / valor", "6. Access / price", "6. Acceso / valor" ], [ "O que mudou? (atualização)", "What changed? (update)", "¿Qué cambió? (actualización)" ], [ "Prévia formatada para WhatsApp", "Formatted WhatsApp preview", "Vista previa formateada para WhatsApp" ], [ "Copiar texto", "Copy text", null ], [ "Cancelar", "Cancel", null ], [ "Enviar pelo WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp" ], [ "Sobre o Forró Capixaba", "About Forró Capixaba", "Acerca de Forró Capixaba" ], [ "Desde 2017 conectando quem dança pé de serra no ES", "Connecting pé de serra dancers in ES since 2017", "Conectando desde 2017 a quienes bailan pé de serra en ES" ], [ "O que é", "What it is", "Qué es" ], [ "História & Curadoria", "History & Curation", "Historia y Curaduría" ], [ "Fechar", "Close", "Cerrar" ], [ "Instalar Forró Capixaba", "Install Forró Capixaba", null ], [ "Acesse a agenda como um app na tela inicial", "Access the schedule as an app on your home screen", "Accede a la agenda como una app en la pantalla de inicio" ], [ "Seu navegador permite instalar o app com um toque.", "Your browser lets you install the app with one tap.", "Tu navegador permite instalar la app con un toque." ], [ "Instalar agora", "Install now", "Instalar ahora" ], [ "No iPhone (Safari):", "On iPhone (Safari):", "En iPhone (Safari):" ], [ "No Android (Chrome):", "On Android (Chrome):", "En Android (Chrome):" ], [ "Compartilhar", "Share", "Compartir" ], [ "“Adicionar à Tela de Início”", "“Add to Home Screen”", "“Añadir a pantalla de inicio”" ], [ "Adicionar", "Add", "Añadir" ], [ "“Instalar aplicativo”", "“Install app”", "“Instalar aplicación”" ], [ "ou", "or", "o" ], [ "“Adicionar à tela inicial”", "“Add to Home screen”", "“Añadir a pantalla de inicio”" ], [ "Entendi!", "Got it!", "¡Entendido!" ], [ "Contato", "Contact", "Contacto" ], [ "Dúvidas, parcerias ou sugestões para a agenda", "Questions, partnerships or suggestions for the schedule", "Dudas, alianzas o sugerencias para la agenda" ], [ "Sugerir Evento", "Suggest Event", "Sugerir evento" ], [ "Preencha os dados para enviar formatado no WhatsApp", "Fill in the details to send it formatted via WhatsApp", "Completa los datos para enviarlo formateado por WhatsApp" ], [ "1. Nome do evento *", "1. Event name *", "1. Nombre del evento *" ], [ "2. Data e horário *", "2. Date and time *", "2. Fecha y hora *" ], [ "3. Local / Cidade *", "3. Venue / City *", "3. Lugar / Ciudad *" ], [ "4. Valor / Ingressos", "4. Price / Tickets", "4. Valor / Entradas" ], [ "5. Bandas / Atrações", "5. Bands / Acts", "5. Bandas / Atracciones" ], [ "6. DJs / Aulão", "6. DJs / Group dance class", "6. DJs / Clase grupal" ], [ "7. Instagram / Link de ingressos", "7. Instagram / Ticket link", "7. Instagram / Enlace de entradas" ], [ "Observações (endereço, promoções, etc.)", "Notes (address, promotions, etc.)", "Observaciones (dirección, promociones, etc.)" ], [ "Limpar Meu Roteiro?", "Clear My Itinerary?", "¿Limpiar Mi Itinerario?" ], [ "Isso vai remover todos os eventos que você marcou com estrela neste aparelho. Deseja continuar?", "This will remove all events you starred on this device. Do you want to continue?", "Esto eliminará todos los eventos que marcaste con estrella en este dispositivo. ¿Deseas continuar?" ], [ "Sim, limpar tudo", "Yes, clear everything", "Sí, limpiar todo" ], [ "Ex.: Terça 19h | Quinta 19h", "e.g.: Tuesday 7pm | Thursday 7pm", "Ej.: Martes 19h | Jueves 19h" ], [ "Ex.: Gratuito, contribuição, mensalidade, avulso", "e.g.: Free, donation-based, monthly, drop-in", "Ej.: Gratuito, contribución, mensualidad, suelto" ], [ "Ex.: Sábado 26/12 às 20h", "e.g.: Saturday 26/12 at 8pm", "Ej.: Sábado 26/12 a las 20h" ], [ "Ex.: Gratuito, R$20 antecipado", "e.g.: Free, R$20 in advance", "Ej.: Gratuito, R$20 anticipada" ], [ "Ex.: DJ Lara Aredes; Aulão às 19h", "e.g.: DJ Lara Aredes; group class at 7pm", "Ej.: DJ Lara Aredes; clase grupal a las 19h" ] ];
 
 const TEXT_MAP = {
   en: {},
@@ -9901,8 +9948,11 @@ function initEvents() {
   const syncSoundHeight = () => document.documentElement.style.setProperty("--fc-sound-h", `${soundEl("bar").offsetHeight}px`);
   const setSoundPlaying = playing => {
     soundPlaying = playing;
-    soundEl("play-btn").setAttribute("aria-label", translateText(playing ? "Pausar" : "Tocar"));
-    soundEl("play-btn").querySelector("svg").innerHTML = playing ? '<path d="M8 5v14"/><path d="M16 5v14"/>' : '<path d="m7 4 13 8-13 8z" fill="currentColor"/>';
+    soundEl("bar").classList.toggle("is-playing", playing);
+    [ "play-btn", "play2-btn" ].forEach(name => {
+      soundEl(name).setAttribute("aria-label", translateText(playing ? "Pausar" : "Tocar"));
+      soundEl(name).querySelector("svg").innerHTML = playing ? '<path d="M8 5v14"/><path d="M16 5v14"/>' : '<path d="m7 4 13 8-13 8z" fill="currentColor"/>';
+    });
     soundEl("reopen-btn").classList.toggle("is-on", playing);
   };
   const setSoundText = (title, artist) => {
@@ -9911,8 +9961,81 @@ function initEvents() {
   };
   const showSoundList = open => {
     soundEl("panel").classList.toggle("is-closed", !open);
+    soundEl("bar").classList.toggle("is-open", open);
+    const hideLabel = translateText(open ? "Recolher a lista" : "Esconder o player");
+    soundEl("hide-btn").setAttribute("aria-label", hideLabel);
+    soundEl("hide-btn").title = hideLabel;
+    if (open) {
+      loadSoundList();
+      const now = soundEl("list").querySelector(".is-now");
+      if (now) soundEl("list").scrollTop = now.offsetTop - soundEl("list").offsetTop;
+    }
     soundEl("list-btn").setAttribute("aria-expanded", String(open));
     syncSoundHeight();
+  };
+  const SOUND_DISC = '<svg class="fc-sound-disc" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#BA4E37"/><circle cx="50" cy="50" r="33" fill="#122538"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-opacity=".2"/><circle cx="50" cy="50" r="11" fill="#DFB15B"/><circle cx="50" cy="50" r="2.5" fill="#122538"/></svg>';
+  let soundSets = [];
+  const soundInfo = new Map;
+  let soundLength = 0;
+  let soundAt = 0;
+  let soundDragging = false;
+  let soundListHtml = "";
+  const soundClock = ms => {
+    const t = Math.max(0, Math.round(ms / 1e3)), h = Math.floor(t / 3600), two = n => String(n).padStart(2, "0");
+    return h ? `${h}:${two(Math.floor(t / 60) % 60)}:${two(t % 60)}` : `${Math.floor(t / 60)}:${two(t % 60)}`;
+  };
+  const soundArt = (sound, size) => {
+    const url = sound && (sound.artwork_url || sound.user && sound.user.avatar_url);
+    return /^https:\/\//.test(url || "") ? `<img src="${escapeHtml(url.replace("-large.", `-${size}.`))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : SOUND_DISC;
+  };
+  const showSoundTime = at => {
+    const seek = soundEl("seek");
+    seek.disabled = !soundLength;
+    seek.max = soundLength || 1;
+    seek.value = at;
+    seek.style.setProperty("--fc-at", `${soundLength ? Math.min(100, at / soundLength * 100) : 0}%`);
+    seek.setAttribute("aria-valuetext", soundClock(at));
+    soundEl("at").textContent = soundClock(at);
+    soundEl("total").textContent = soundClock(soundLength);
+  };
+  const renderSoundList = () => {
+    const html = soundSets.map((item, i) => {
+      const sound = soundInfo.get(item.id) || item;
+      const now = item.id === soundNow;
+      const thumb = now ? '<span class="fc-sound-wave"><i></i><i></i><i></i></span>' : soundArt(sound, "large");
+      return `<button type="button" class="fc-sound-row${now ? " is-now" : ""}" data-index="${i}"${now ? ' aria-current="true"' : ""}><span class="fc-sound-thumb" aria-hidden="true">${thumb}</span><span><b>${escapeHtml(sound.title || `Set ${i + 1}`)}</b>${escapeHtml(sound.user && sound.user.username || "SoundCloud")}</span>${sound.duration ? `<span>${soundClock(sound.duration)}</span>` : ""}</button>`;
+    }).join("");
+    if (html === soundListHtml) return;
+    soundListHtml = html;
+    const box = soundEl("list"), top = box.scrollTop, focused = box.contains(document.activeElement) ? document.activeElement.dataset.index : null;
+    box.innerHTML = html;
+    box.scrollTop = top;
+    if (focused !== null) box.querySelector(`[data-index="${focused}"]`)?.focus({
+      preventScroll: true
+    });
+    syncSoundHeight();
+  };
+  const keepSounds = sounds => {
+    soundSets = (sounds || []).filter(sound => sound && sound.id);
+    soundSets.forEach(sound => {
+      if (sound.title) soundInfo.set(sound.id, sound);
+    });
+    renderSoundList();
+  };
+  const loadSoundList = () => {
+    if (soundWidget) soundWidget.getSounds(keepSounds);
+  };
+  soundEl("bar").addEventListener("error", e => {
+    if (e.target.tagName === "IMG") e.target.outerHTML = SOUND_DISC;
+  }, true);
+  soundEl("cover").innerHTML = SOUND_DISC;
+  const seekSound = at => {
+    if (!soundWidget || !soundLength) return;
+    soundResume = null;
+    soundAt = Math.min(Math.max(0, at), Math.max(0, soundLength - 1e3));
+    soundWidget.seekTo(soundAt);
+    showSoundTime(soundAt);
+    saveSound(soundAt, true);
   };
   const SOUND_IDLE_MS = 5e3;
   let soundUsedAt = 0;
@@ -9970,6 +10093,7 @@ function initEvents() {
     } catch (_) {}
   };
   let soundNow = null;
+  let soundResume = null;
   let soundSavedAt = 0;
   const saveSound = (position, now = false) => {
     if (!soundNow || !now && Date.now() - soundSavedAt < 4e3) return;
@@ -9996,6 +10120,7 @@ function initEvents() {
     soundHintTimer = setTimeout(() => {
       if (soundPlaying || !soundEl("player").childElementCount) return;
       soundEl("hint").classList.remove("hidden");
+      soundEl("player").classList.remove("is-hidden");
       showSoundList(true);
     }, 6e3);
   };
@@ -10003,17 +10128,19 @@ function initEvents() {
     if (!frame.isConnected || !window.SC) return;
     const widget = window.SC.Widget(frame);
     const events = window.SC.Widget.Events;
-    let resume = readSound();
+    soundResume = readSound();
     widget.bind(events.READY, () => {
       if (!frame.isConnected || soundWidget === widget) return;
       soundWidget = widget;
-      if (!resume) {
+      if (!soundResume) {
+        loadSoundList();
         widget.play();
         return;
       }
       widget.getSounds(sounds => {
-        const index = (sounds || []).findIndex(sound => sound && sound.id === resume.id);
-        if (index < 0) resume = null;
+        keepSounds(sounds);
+        const index = (sounds || []).findIndex(sound => sound && sound.id === soundResume.id);
+        if (index < 0) soundResume = null;
         if (index > 0) widget.skip(index);
         widget.play();
       });
@@ -10022,42 +10149,53 @@ function initEvents() {
       if (!frame.isConnected) return;
       clearTimeout(soundHintTimer);
       soundEl("hint").classList.add("hidden");
+      soundEl("player").classList.add("is-hidden");
       setSoundPlaying(true);
       soundStarted = true;
       setSoundSession(true);
       widget.getCurrentSound(sound => {
         if (!sound || !frame.isConnected) return;
+        soundInfo.set(sound.id, sound);
+        if (soundNow !== sound.id) soundEl("cover").innerHTML = soundArt(sound, "t300x300");
         soundNow = sound.id;
+        soundLength = sound.duration || 0;
+        showSoundTime(soundResume && soundResume.id === sound.id ? soundResume.at : 0);
+        renderSoundList();
+        loadSoundList();
         setSoundText(sound.title || "PDS BRABO", sound.user && sound.user.username || "SoundCloud");
-        if (resume && resume.id === sound.id) widget.seekTo(resume.at);
+        if (soundResume && soundResume.id === sound.id) widget.seekTo(soundResume.at);
       });
     });
     widget.bind(events.PAUSE, () => {
       if (!frame.isConnected) return;
       setSoundPlaying(false);
       if (!leaving) setSoundSession(false);
-      if (!resume) widget.getPosition(at => saveSound(at, true));
+      if (!soundResume) widget.getPosition(at => saveSound(at, true));
     });
     let seekTries = 0;
     let seekAt = 0;
     widget.bind(events.PLAY_PROGRESS, e => {
       const position = e && e.currentPosition || 0;
-      if (!resume) {
+      if (!soundResume) {
+        soundAt = position;
+        if (!soundDragging) showSoundTime(position);
+      }
+      if (!soundResume) {
         if (position > 0) saveSound(position);
         return;
       }
-      if (soundNow !== resume.id) {
-        if (position > 5e3) resume = null;
+      if (soundNow !== soundResume.id) {
+        if (position > 5e3) soundResume = null;
         return;
       }
-      if (Math.abs(position - resume.at) < 8e3 || seekTries >= 8) {
-        resume = null;
+      if (Math.abs(position - soundResume.at) < 8e3 || seekTries >= 8) {
+        soundResume = null;
         return;
       }
       if (Date.now() - seekAt > 700) {
         seekAt = Date.now();
         seekTries++;
-        widget.seekTo(resume.at);
+        widget.seekTo(soundResume.at);
       }
     });
   };
@@ -10087,8 +10225,8 @@ function initEvents() {
     api.onerror = () => {
       api.remove();
       if (frame.isConnected) {
+        frame.remove();
         setSoundText("PDS BRABO", translateText("Sem conexão. Tente de novo."));
-        showSoundList(true);
       }
     };
     document.head.appendChild(api);
@@ -10099,7 +10237,7 @@ function initEvents() {
     showSoundBar(true);
   };
   [ "nav-sound-btn", "mobile-nav-sound-btn", "sound-reopen-btn" ].forEach(id => document.getElementById(id)?.addEventListener("click", openSound));
-  soundEl("play-btn").addEventListener("click", () => {
+  const toggleSound = () => {
     if (!soundEl("player").childElementCount) {
       startSound();
       return;
@@ -10109,14 +10247,55 @@ function initEvents() {
       soundWidget.play();
       waitForSound();
     }
+  };
+  const nextSound = () => {
+    if (soundWidget) {
+      soundResume = null;
+      soundWidget.next();
+    }
+  };
+  soundEl("play-btn").addEventListener("click", toggleSound);
+  soundEl("play2-btn").addEventListener("click", toggleSound);
+  soundEl("next-btn").addEventListener("click", nextSound);
+  soundEl("next2-btn").addEventListener("click", nextSound);
+  soundEl("prev-btn").addEventListener("click", () => {
+    if (!soundWidget) return;
+    if (soundAt > 5e3) {
+      seekSound(0);
+      return;
+    }
+    soundResume = null;
+    soundWidget.prev();
   });
-  soundEl("next-btn").addEventListener("click", () => {
-    if (soundWidget) soundWidget.next();
+  soundEl("back-btn").addEventListener("click", () => seekSound(soundAt - 3e4));
+  soundEl("fwd-btn").addEventListener("click", () => seekSound(soundAt + 3e4));
+  soundEl("seek").addEventListener("input", e => {
+    soundDragging = true;
+    showSoundTime(Number(e.target.value));
   });
-  soundEl("list-btn").addEventListener("click", () => showSoundList(soundEl("panel").classList.contains("is-closed")));
+  soundEl("seek").addEventListener("change", e => {
+    soundDragging = false;
+    seekSound(Number(e.target.value));
+  });
+  soundEl("list").addEventListener("click", e => {
+    const row = e.target.closest(".fc-sound-row");
+    if (!row || !soundWidget) return;
+    if (row.classList.contains("is-now")) {
+      toggleSound();
+      return;
+    }
+    soundResume = null;
+    soundWidget.skip(Number(row.dataset.index));
+    soundWidget.play();
+  });
+  soundEl("list-btn").addEventListener("click", () => {
+    showSoundList(true);
+    soundEl("play2-btn").focus({
+      preventScroll: true
+    });
+  });
   soundEl("hide-btn").addEventListener("click", () => {
-    showSoundList(false);
-    showSoundBar(false);
+    if (soundEl("bar").classList.contains("is-open")) showSoundList(false); else showSoundBar(false);
   });
   soundEl("bar").inert = true;
   try {
